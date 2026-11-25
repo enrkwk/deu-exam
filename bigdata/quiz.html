@@ -4,4 +4,14 @@ subject: bigdata
 mode: quiz
 permalink: /bigdata/quiz/
 ---
-<!-- 문제 데이터: _data/bigdata/quiz.json (아직 없음 → "준비 중" 표시) -->
+<!-- 문제 데이터: _data/bigdata/quiz.json (scripts/build_bigdata.py로 생성 · 이론 페이지의 형광 표시와 같은 곳이 빈칸) -->
+<div class="tips">
+  <h2>자주 틀리는 것</h2>
+  <ul>
+    <li><code>from matplotlib import pyplot as plt</code> = <code>import matplotlib.pyplot as plt</code> · 소문자 <code>wordcloud</code>(모듈) / 대문자 <code>WordCloud</code>(클래스)</li>
+    <li>모듈명 복수형: <code>neighbors</code>, <code>metrics</code>, <code>datasets</code> / <code>ensemble</code>, <code>svm</code>, <code>model_selection</code>, <code>preprocessing</code></li>
+    <li>파일 모드: <code>'w'</code> 새로 쓰기 · <code>'a'</code> 이어 쓰기 · <code>'r'</code> 읽기 · folium 좌표는 <code>[위도, 경도]</code></li>
+    <li>특성/레이블 자르기 숫자: 와인 13 · 특성 제거 후 10 · 화이트/레드 12 · 등급 11 · 심장 13</li>
+    <li>keras: 첫 층만 <code>input_dim=11</code> · 출력 <code>Dense(7, activation='softmax')</code> · <code>loss='categorical_crossentropy'</code></li>
+  </ul>
+</div>

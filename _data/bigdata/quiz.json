@@ -1,0 +1,2311 @@
+{
+ "key": "quiz-bigdata-final-v1",
+ "answers": {
+  "1": [
+   "seaborn"
+  ],
+  "2": [
+   "sns"
+  ],
+  "3": [
+   "matplotlib"
+  ],
+  "4": [
+   "pyplot"
+  ],
+  "5": [
+   "matplotlib.pyplot"
+  ],
+  "6": [
+   "plt"
+  ],
+  "7": [
+   "numpy"
+  ],
+  "8": [
+   "np"
+  ],
+  "9": [
+   "pandas"
+  ],
+  "10": [
+   "pd"
+  ],
+  "11": [
+   "collections"
+  ],
+  "12": [
+   "Counter"
+  ],
+  "13": [
+   "glob"
+  ],
+  "14": [
+   "font_manager"
+  ],
+  "15": [
+   "fm"
+  ],
+  "16": [
+   "wordcloud"
+  ],
+  "17": [
+   "WordCloud"
+  ],
+  "18": [
+   "PIL"
+  ],
+  "19": [
+   "Image"
+  ],
+  "20": [
+   "folium"
+  ],
+  "21": [
+   "requests"
+  ],
+  "22": [
+   "json_normalize"
+  ],
+  "23": [
+   "datasets"
+  ],
+  "24": [
+   "load_wine"
+  ],
+  "25": [
+   "model_selection"
+  ],
+  "26": [
+   "train_test_split"
+  ],
+  "27": [
+   "neighbors"
+  ],
+  "28": [
+   "KNeighborsClassifier"
+  ],
+  "29": [
+   "metrics"
+  ],
+  "30": [
+   "ensemble"
+  ],
+  "31": [
+   "RandomForestClassifier"
+  ],
+  "32": [
+   "svm"
+  ],
+  "33": [
+   "classification_report"
+  ],
+  "34": [
+   "f1_score"
+  ],
+  "35": [
+   "plotly.express"
+  ],
+  "36": [
+   "px"
+  ],
+  "37": [
+   "statsmodels"
+  ],
+  "38": [
+   "formula"
+  ],
+  "39": [
+   "ols"
+  ],
+  "40": [
+   "keras"
+  ],
+  "41": [
+   "models"
+  ],
+  "42": [
+   "Sequential"
+  ],
+  "43": [
+   "layers"
+  ],
+  "44": [
+   "Dense"
+  ],
+  "45": [
+   "preprocessing"
+  ],
+  "46": [
+   "LabelEncoder"
+  ],
+  "47": [
+   "np_utils"
+  ],
+  "48": [
+   "seaborn"
+  ],
+  "49": [
+   "sns"
+  ],
+  "50": [
+   "load_dataset"
+  ],
+  "51": [
+   "head"
+  ],
+  "52": [
+   "=="
+  ],
+  "53": [
+   "mean"
+  ],
+  "54": [
+   "set_theme"
+  ],
+  "55": [
+   "lmplot"
+  ],
+  "56": [
+   "col="
+  ],
+  "57": [
+   "hue="
+  ],
+  "58": [
+   "col_wrap="
+  ],
+  "59": [
+   "ci="
+  ],
+  "60": [
+   "matplotlib"
+  ],
+  "61": [
+   "pyplot"
+  ],
+  "62": [
+   "plot"
+  ],
+  "63": [
+   "color="
+  ],
+  "64": [
+   "marker="
+  ],
+  "65": [
+   "linestyle="
+  ],
+  "66": [
+   "title"
+  ],
+  "67": [
+   "ylabel"
+  ],
+  "68": [
+   "show"
+  ],
+  "69": [
+   "savefig"
+  ],
+  "70": [
+   "zip"
+  ],
+  "71": [
+   "enumerate"
+  ],
+  "72": [
+   "g-"
+  ],
+  "73": [
+   "label="
+  ],
+  "74": [
+   "r-."
+  ],
+  "75": [
+   "b"
+  ],
+  "76": [
+   "legend"
+  ],
+  "77": [
+   "loc="
+  ],
+  "78": [
+   "xlabel"
+  ],
+  "79": [
+   "-1"
+  ],
+  "80": [
+   "array"
+  ],
+  "81": [
+   "scatter"
+  ],
+  "82": [
+   "grid"
+  ],
+  "83": [
+   "xlim"
+  ],
+  "84": [
+   "ylim"
+  ],
+  "85": [
+   "arange"
+  ],
+  "86": [
+   "sin"
+  ],
+  "87": [
+   "annotate"
+  ],
+  "88": [
+   "xy="
+  ],
+  "89": [
+   "xytext="
+  ],
+  "90": [
+   "arrowprops="
+  ],
+  "91": [
+   "figure"
+  ],
+  "92": [
+   "figsize="
+  ],
+  "93": [
+   "subplot"
+  ],
+  "94": [
+   "bar"
+  ],
+  "95": [
+   "xticks"
+  ],
+  "96": [
+   "barh"
+  ],
+  "97": [
+   "yticks"
+  ],
+  "98": [
+   "width="
+  ],
+  "99": [
+   "collections"
+  ],
+  "100": [
+   "Counter"
+  ],
+  "101": [
+   "min"
+  ],
+  "102": [
+   "//"
+  ],
+  "103": [
+   "keys"
+  ],
+  "104": [
+   "values"
+  ],
+  "105": [
+   "edgecolor="
+  ],
+  "106": [
+   "axis"
+  ],
+  "107": [
+   "textcoords="
+  ],
+  "108": [
+   "pie"
+  ],
+  "109": [
+   "labels="
+  ],
+  "110": [
+   "autopct="
+  ],
+  "111": [
+   "colors="
+  ],
+  "112": [
+   "explode="
+  ],
+  "113": [
+   "shadow="
+  ],
+  "114": [
+   "open"
+  ],
+  "115": [
+   "w"
+  ],
+  "116": [
+   "write"
+  ],
+  "117": [
+   "close"
+  ],
+  "118": [
+   "a"
+  ],
+  "119": [
+   "input"
+  ],
+  "120": [
+   "break"
+  ],
+  "121": [
+   "\\t"
+  ],
+  "122": [
+   "\\n"
+  ],
+  "123": [
+   "glob"
+  ],
+  "124": [
+   "r"
+  ],
+  "125": [
+   "split"
+  ],
+  "126": [
+   "strip"
+  ],
+  "127": [
+   "append"
+  ],
+  "128": [
+   "Counter"
+  ],
+  "129": [
+   "sorted"
+  ],
+  "130": [
+   "items"
+  ],
+  "131": [
+   "key="
+  ],
+  "132": [
+   "lambda"
+  ],
+  "133": [
+   "reverse="
+  ],
+  "134": [
+   "DataFrame"
+  ],
+  "135": [
+   "columns"
+  ],
+  "136": [
+   "set_index"
+  ],
+  "137": [
+   "font_manager"
+  ],
+  "138": [
+   "fm"
+  ],
+  "139": [
+   "FontProperties"
+  ],
+  "140": [
+   "wordcloud"
+  ],
+  "141": [
+   "WordCloud"
+  ],
+  "142": [
+   "to_dict"
+  ],
+  "143": [
+   "font_path="
+  ],
+  "144": [
+   "generate_from_frequencies"
+  ],
+  "145": [
+   "imshow"
+  ],
+  "146": [
+   "background_color="
+  ],
+  "147": [
+   "colormap="
+  ],
+  "148": [
+   "PIL"
+  ],
+  "149": [
+   "Image"
+  ],
+  "150": [
+   "mask="
+  ],
+  "151": [
+   "axis"
+  ],
+  "152": [
+   "folium"
+  ],
+  "153": [
+   "Map"
+  ],
+  "154": [
+   "location="
+  ],
+  "155": [
+   "zoom_start="
+  ],
+  "156": [
+   "Marker"
+  ],
+  "157": [
+   "add_to"
+  ],
+  "158": [
+   "Popup"
+  ],
+  "159": [
+   "max_width="
+  ],
+  "160": [
+   "popup="
+  ],
+  "161": [
+   "save"
+  ],
+  "162": [
+   "requests"
+  ],
+  "163": [
+   "json_normalize"
+  ],
+  "164": [
+   "post"
+  ],
+  "165": [
+   "data="
+  ],
+  "166": [
+   "json"
+  ],
+  "167": [
+   "list"
+  ],
+  "168": [
+   "astype"
+  ],
+  "169": [
+   "datasets"
+  ],
+  "170": [
+   "load_wine"
+  ],
+  "171": [
+   "DESCR"
+  ],
+  "172": [
+   "data"
+  ],
+  "173": [
+   "target"
+  ],
+  "174": [
+   "data="
+  ],
+  "175": [
+   "feature_names"
+  ],
+  "176": [
+   "model_selection"
+  ],
+  "177": [
+   "train_test_split"
+  ],
+  "178": [
+   "astype"
+  ],
+  "179": [
+   "test_size="
+  ],
+  "180": [
+   "random_state="
+  ],
+  "181": [
+   "stratify="
+  ],
+  "182": [
+   ":13"
+  ],
+  "183": [
+   "13:"
+  ],
+  "184": [
+   "neighbors"
+  ],
+  "185": [
+   "KNeighborsClassifier"
+  ],
+  "186": [
+   "metrics"
+  ],
+  "187": [
+   "fit"
+  ],
+  "188": [
+   "predict"
+  ],
+  "189": [
+   "accuracy_score"
+  ],
+  "190": [
+   "Series"
+  ],
+  "191": [
+   "dtype="
+  ],
+  "192": [
+   "cat"
+  ],
+  "193": [
+   "rename_categories"
+  ],
+  "194": [
+   "target_names"
+  ],
+  "195": [
+   "pairplot"
+  ],
+  "196": [
+   "vars="
+  ],
+  "197": [
+   "ensemble"
+  ],
+  "198": [
+   "RandomForestClassifier"
+  ],
+  "199": [
+   "drop"
+  ],
+  "200": [
+   "labels="
+  ],
+  "201": [
+   "axis="
+  ],
+  "202": [
+   ":10"
+  ],
+  "203": [
+   "10:"
+  ],
+  "204": [
+   "n_estimators="
+  ],
+  "205": [
+   "read_csv"
+  ],
+  "206": [
+   "sep="
+  ],
+  "207": [
+   "1"
+  ],
+  "208": [
+   "0"
+  ],
+  "209": [
+   "concat"
+  ],
+  "210": [
+   ":12"
+  ],
+  "211": [
+   "12:"
+  ],
+  "212": [
+   "svm"
+  ],
+  "213": [
+   "classification_report"
+  ],
+  "214": [
+   "f1_score"
+  ],
+  "215": [
+   "SVC"
+  ],
+  "216": [
+   "kernel="
+  ],
+  "217": [
+   "C="
+  ],
+  "218": [
+   "gamma="
+  ],
+  "219": [
+   "plotly.express"
+  ],
+  "220": [
+   "px"
+  ],
+  "221": [
+   "histogram"
+  ],
+  "222": [
+   "heatmap"
+  ],
+  "223": [
+   "corr"
+  ],
+  "224": [
+   "annot="
+  ],
+  "225": [
+   "annot_kws="
+  ],
+  "226": [
+   "str"
+  ],
+  "227": [
+   "replace"
+  ],
+  "228": [
+   ":11"
+  ],
+  "229": [
+   "11:"
+  ],
+  "230": [
+   "statsmodels"
+  ],
+  "231": [
+   "formula"
+  ],
+  "232": [
+   "ols"
+  ],
+  "233": [
+   "~"
+  ],
+  "234": [
+   "fit"
+  ],
+  "235": [
+   "predict"
+  ],
+  "236": [
+   "int"
+  ],
+  "237": [
+   "keras"
+  ],
+  "238": [
+   "models"
+  ],
+  "239": [
+   "Sequential"
+  ],
+  "240": [
+   "layers"
+  ],
+  "241": [
+   "Dense"
+  ],
+  "242": [
+   "add"
+  ],
+  "243": [
+   "64"
+  ],
+  "244": [
+   "input_dim="
+  ],
+  "245": [
+   "11"
+  ],
+  "246": [
+   "activation="
+  ],
+  "247": [
+   "relu"
+  ],
+  "248": [
+   "7"
+  ],
+  "249": [
+   "softmax"
+  ],
+  "250": [
+   "summary"
+  ],
+  "251": [
+   "compile"
+  ],
+  "252": [
+   "loss="
+  ],
+  "253": [
+   "categorical_crossentropy"
+  ],
+  "254": [
+   "optimizer="
+  ],
+  "255": [
+   "adam"
+  ],
+  "256": [
+   "metrics="
+  ],
+  "257": [
+   "preprocessing"
+  ],
+  "258": [
+   "LabelEncoder"
+  ],
+  "259": [
+   "np_utils"
+  ],
+  "260": [
+   "transform"
+  ],
+  "261": [
+   "to_categorical"
+  ],
+  "262": [
+   "epochs="
+  ],
+  "263": [
+   "batch_size="
+  ],
+  "264": [
+   "evaluate"
+  ],
+  "265": [
+   "names="
+  ],
+  "266": [
+   "replace"
+  ],
+  "267": [
+   "nan"
+  ],
+  "268": [
+   "inplace="
+  ],
+  "269": [
+   "dropna"
+  ],
+  "270": [
+   "hist"
+  ],
+  "271": [
+   "bins="
+  ]
+ },
+ "sections": [
+  {
+   "id": "imp",
+   "title": "0. import 문 총정리",
+   "items": [
+    {
+     "desc": "시각화 기본",
+     "code": "import [[1]] as [[2]]\nfrom [[3]] import [[4]] as plt\nimport [[5]] as [[6]]\nimport [[7]] as [[8]]\nimport [[9]] as [[10]]",
+     "hints": [
+      [
+       1,
+       "통계 시각화 라이브러리"
+      ],
+      [
+       2,
+       "시본 별칭"
+      ],
+      [
+       3,
+       "대표 시각화 라이브러리 (패키지)"
+      ],
+      [
+       4,
+       "차트 그리는 모듈 (별칭 plt)"
+      ],
+      [
+       5,
+       "점으로 pyplot까지 들어가 가져오기"
+      ],
+      [
+       6,
+       "pyplot 별칭"
+      ],
+      [
+       7,
+       "배열과 수치 계산 라이브러리"
+      ],
+      [
+       8,
+       "넘파이 별칭"
+      ],
+      [
+       9,
+       "표(DataFrame) 라이브러리"
+      ],
+      [
+       10,
+       "판다스 별칭"
+      ]
+     ]
+    },
+    {
+     "desc": "워드 클라우드 · 지도",
+     "code": "from [[11]] import [[12]]\nimport [[13]]\nimport matplotlib.[[14]] as [[15]]\nfrom [[16]] import [[17]]\nfrom [[18]] import [[19]]\nimport [[20]]\nimport [[21]]\nfrom pandas.io.json import [[22]]",
+     "hints": [
+      [
+       11,
+       "Counter가 들어 있는 파이썬 기본 모듈"
+      ],
+      [
+       12,
+       "값마다 개수를 세는 딕셔너리"
+      ],
+      [
+       13,
+       "패턴에 맞는 파일 이름 목록 (*.txt = 모든 txt)"
+      ],
+      [
+       14,
+       "글꼴 관리 모듈"
+      ],
+      [
+       15,
+       "글꼴 관리 모듈 별칭"
+      ],
+      [
+       16,
+       "워드 클라우드 라이브러리 (소문자)"
+      ],
+      [
+       17,
+       "워드 클라우드 만드는 클래스 (대문자)"
+      ],
+      [
+       18,
+       "이미지 처리 라이브러리 (Pillow)"
+      ],
+      [
+       19,
+       "이미지 클래스"
+      ],
+      [
+       20,
+       "지도 시각화 라이브러리"
+      ],
+      [
+       21,
+       "웹 서버에 요청을 보내는 라이브러리"
+      ],
+      [
+       22,
+       "중첩된 JSON → 표 (지금은 pd.json_normalize)"
+      ]
+     ]
+    },
+    {
+     "desc": "사이킷런 (분류)",
+     "code": "from sklearn.[[23]] import [[24]]\nfrom sklearn.[[25]] import [[26]]\nfrom sklearn.[[27]] import [[28]]\nfrom sklearn import [[29]]\nfrom sklearn.[[30]] import [[31]]\nfrom sklearn import [[32]]\nfrom sklearn.metrics import [[33]]\nfrom sklearn.metrics import [[34]]",
+     "hints": [
+      [
+       23,
+       "내장 예제 데이터 모듈 (복수형)"
+      ],
+      [
+       24,
+       "와인 데이터 불러오기 (178개 · 특성 13 · 클래스 3)"
+      ],
+      [
+       25,
+       "데이터 나누기·검증 모듈"
+      ],
+      [
+       26,
+       "학습 / 테스트로 나누기"
+      ],
+      [
+       27,
+       "K-NN 모듈 (복수형)"
+      ],
+      [
+       28,
+       "K-NN 분류 (기본 k=5)"
+      ],
+      [
+       29,
+       "평가 모듈 (복수형)"
+      ],
+      [
+       30,
+       "여러 모델을 묶는 모듈"
+      ],
+      [
+       31,
+       "랜덤 포레스트 (트리 여러 개의 다수결)"
+      ],
+      [
+       32,
+       "서포트 벡터 머신 모듈"
+      ],
+      [
+       33,
+       "클래스별 정밀도·재현율·F1 표"
+      ],
+      [
+       34,
+       "F1 점수 (정밀도·재현율 조화평균)"
+      ]
+     ]
+    },
+    {
+     "desc": "예측 · 인공신경망",
+     "code": "import [[35]] as [[36]]\nfrom [[37]].[[38]].api import [[39]], glm\nfrom [[40]].[[41]] import [[42]]\nfrom keras.[[43]] import [[44]]\nfrom sklearn.[[45]] import [[46]]\nfrom keras.utils import [[47]]",
+     "hints": [
+      [
+       35,
+       "인터랙티브 차트 라이브러리"
+      ],
+      [
+       36,
+       "플롯리 익스프레스 별칭"
+      ],
+      [
+       37,
+       "통계 모델 라이브러리"
+      ],
+      [
+       38,
+       "공식(문자열)으로 모델 쓰는 api"
+      ],
+      [
+       39,
+       "최소자승법 회귀 (공식 문자열 방식)"
+      ],
+      [
+       40,
+       "딥러닝(인공신경망) 라이브러리"
+      ],
+      [
+       41,
+       "모형 틀 모듈"
+      ],
+      [
+       42,
+       "층을 순서대로 쌓는 신경망 틀"
+      ],
+      [
+       43,
+       "층 모듈"
+      ],
+      [
+       44,
+       "모든 뉴런이 연결된 층 (뉴런 수가 첫 인자)"
+      ],
+      [
+       45,
+       "전처리 모듈"
+      ],
+      [
+       46,
+       "레이블을 0부터 번호로 (3~9 → 0~6)"
+      ],
+      [
+       47,
+       "케라스 넘파이 도구 (지금은 keras.utils.to_categorical)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Ch12-1 데이터 시각화 소개",
+   "items": [
+    {
+     "desc": "1. 데이터 불러오기",
+     "code": "import [[48]] as [[49]]\nanscombe=sns.[[50]]('anscombe')\nanscombe.[[51]]()",
+     "hints": [
+      [
+       48,
+       "통계 시각화 라이브러리"
+      ],
+      [
+       49,
+       "시본 별칭"
+      ],
+      [
+       50,
+       "시본 내장 예제 데이터 불러오기"
+      ],
+      [
+       51,
+       "앞 5줄 보기"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 통계값 비교",
+     "code": "print(anscombe[anscombe['dataset'][[52]]'I']['x'].[[53]]())\nprint(anscombe[anscombe['dataset']=='II']['x'].mean())\nprint(anscombe[anscombe['dataset']=='III']['x'].mean())\nprint(anscombe[anscombe['dataset']=='IV']['x'].mean())",
+     "hints": [
+      [
+       52,
+       "같은가 (조건으로 행 고르기)"
+      ],
+      [
+       53,
+       "평균"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 그래프로 그려 보기",
+     "code": "import seaborn as sns\nsns.[[54]](style='ticks')\ndf_anscombe=sns.load_dataset('anscombe')\n\nsns.[[55]](\n    data=df_anscombe, x='x', y='y', [[56]]'dataset', [[57]]'dataset',\n    [[58]]2, palette='muted', [[59]]None,\n    height=4, scatter_kws={'s': 50, 'alpha': 1})",
+     "hints": [
+      [
+       54,
+       "그래프 전체 스타일 설정"
+      ],
+      [
+       55,
+       "산점도 + 회귀선"
+      ],
+      [
+       56,
+       "이 열 값마다 그래프를 따로 (칸 나누기)"
+      ],
+      [
+       57,
+       "이 열 값마다 색을 다르게"
+      ],
+      [
+       58,
+       "한 줄에 그래프 몇 개"
+      ],
+      [
+       59,
+       "신뢰구간 띠 (None = 안 그림)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Ch12-2① 맷플롯립 · 선형 차트",
+   "items": [
+    {
+     "desc": "1. 기본 선형 차트",
+     "code": "from [[60]] import [[61]] as plt\nyears=[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]\ngdp=[300, 543, 1075, 2862, 5979, 10289, 14958, 18320]\nplt.[[62]](years, gdp, [[63]]'green', [[64]]'o', [[65]]'solid')\nplt.[[66]]('GDP')\nplt.[[67]]('$')\nplt.[[68]]()\nplt.[[69]]('viz_gdp.png')",
+     "hints": [
+      [
+       60,
+       "대표 시각화 라이브러리 (패키지)"
+      ],
+      [
+       61,
+       "차트 그리는 모듈 (별칭 plt)"
+      ],
+      [
+       62,
+       "선형 차트 (선 그래프)"
+      ],
+      [
+       63,
+       "색"
+      ],
+      [
+       64,
+       "점 모양 (o 원 · ^ 삼각형 · s 사각형 · * 별)"
+      ],
+      [
+       65,
+       "선 종류 (solid - · dashed -- · dashdot -. · dotted :)"
+      ],
+      [
+       66,
+       "차트 제목"
+      ],
+      [
+       67,
+       "y축 이름"
+      ],
+      [
+       68,
+       "그림 화면에 보이기"
+      ],
+      [
+       69,
+       "그림 파일로 저장 (show 전에 해야 함)"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 계열별 선형 차트",
+     "code": "dataset=[[25, 100], [52, 256], [38, 152], [32, 140], [25, 150], [45, 183], [40, 175], [55, 203],\n[28, 152], [42, 198]]\nactual=[j[1] for j in dataset]\npredicted=[115, 242, 176, 148, 115, 209, 185, 256, 129, 195]\nerror=[(x - y) for x, y in [[70]](actual, predicted)]\nxs=[i for i, _ in [[71]](error)]\nplt.plot(xs, actual, '[[72]]', [[73]]'x') # 녹색 실선\nplt.plot(xs, predicted, '[[74]]', label='y') # 빨간색 점선\nplt.plot(xs, error, '[[75]]', label='error') # 파란색 점선\nplt.[[76]]([[77]]9) # 범례 표시: loc 숫자로 위치 설정\nplt.[[78]]('mode')\nplt.title('actual vs predicted')\nplt.show()",
+     "hints": [
+      [
+       70,
+       "같은 위치끼리 짝짓기"
+      ],
+      [
+       71,
+       "(번호, 값) 쌍으로 꺼내기"
+      ],
+      [
+       72,
+       "초록(g) 실선(-)"
+      ],
+      [
+       73,
+       "범례에 표시할 이름"
+      ],
+      [
+       74,
+       "빨강(r) 점-선(-.)"
+      ],
+      [
+       75,
+       "파랑(b), 선 종류 생략 = 실선"
+      ],
+      [
+       76,
+       "범례 표시"
+      ],
+      [
+       77,
+       "범례 위치 번호 (0 자동 · 1 오른쪽 위 · 2 왼쪽 위 · 9 위 가운데 · 10 가운데)"
+      ],
+      [
+       78,
+       "x축 이름"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 그리드 표시",
+     "code": "import matplotlib.pyplot as plt\nimport numpy as np\ndataset=[[25, 100], [52, 256], [38, 152], [32, 140], [25, 150], [45, 183], [40, 175], [55, 203],\n[28, 152], [42, 198]]\napt=[i[0] for i in dataset]\nkw=[i[[[79]]] for i in dataset]\nxpoints=np.[[80]](apt)\nypoints=np.array(kw)\nplt.xlabel('apt')\nplt.ylabel('kw')\nplt.title('apt vs kw')\nplt.[[81]](xpoints, ypoints)\nplt.[[82]]()\nplt.show()",
+     "hints": [
+      [
+       79,
+       "맨 마지막 값"
+      ],
+      [
+       80,
+       "리스트 → numpy 배열"
+      ],
+      [
+       81,
+       "산포도 (점 그래프)"
+      ],
+      [
+       82,
+       "격자(그리드) 표시"
+      ]
+     ]
+    },
+    {
+     "desc": "4. 구간 확대 및 축소",
+     "code": "plt.scatter(xpoints, ypoints)\nplt.[[83]](10, 70) # x축은 10부터 70까지 표시\nplt.[[84]](0, 300) # y축은 0부터 300까지 표시\nplt.grid()\nplt.show()",
+     "hints": [
+      [
+       83,
+       "x축 표시 범위"
+      ],
+      [
+       84,
+       "y축 표시 범위"
+      ]
+     ]
+    },
+    {
+     "desc": "5. 데이터 강조",
+     "code": "xpoints=np.[[85]](1, 10, 0.1)\nypoints1=xpoints*0.2\nypoints2=np.[[86]](xpoints)\nplt.plot(xpoints, ypoints1, label='first')\nplt.plot(xpoints, ypoints2, label='second')\nplt.[[87]]('annotate', [[88]](2, 1), [[89]](4, 1.5), [[90]]{'color':'green'})\nplt.show()",
+     "hints": [
+      [
+       85,
+       "시작~끝 전까지 간격만큼 배열 (소수 간격 가능)"
+      ],
+      [
+       86,
+       "사인 함수 값"
+      ],
+      [
+       87,
+       "점에 글자·화살표 달기 (데이터 강조)"
+      ],
+      [
+       88,
+       "가리킬 점 좌표"
+      ],
+      [
+       89,
+       "글자를 놓을 위치"
+      ],
+      [
+       90,
+       "화살표 설정 (딕셔너리)"
+      ]
+     ]
+    },
+    {
+     "desc": "6. 하위 차트 · 차트 크기",
+     "code": "x=np.arange(1, 10)\ny1=x*5\ny2=x*1\ny3=x*0.3\ny4=x*0.2\nplt.[[91]]([[92]](20,5))\n# 왼쪽 위에 표시\nplt.[[93]](2, 2, 1)\nplt.plot(x, y1)\n# 오른쪽 위에 표시\nplt.subplot(2, 2, 2)\nplt.plot(x, y2)\n# 왼쪽 아래 표시\nplt.subplot(2, 2, 3)\nplt.plot(x, y3)\n# 오른쪽 아래 표시\nplt.subplot(2, 2, 4)\nplt.plot(x, y4)\nplt.show()",
+     "hints": [
+      [
+       91,
+       "새 그림판 만들기"
+      ],
+      [
+       92,
+       "그림 크기 (가로, 세로) 인치"
+      ],
+      [
+       93,
+       "하위 차트 (행 수, 열 수, 몇 번째)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Ch12-2② 막대 · 히스토그램 · 산포도 · 원형",
+   "items": [
+    {
+     "desc": "1. 막대형 차트",
+     "code": "from matplotlib import pyplot as plt\nmovies=['cinema', 'avengers', 'squid game', '007', 'iron man']\nscore=[5, 10, 3, 8, 9]\nplt.[[94]](movies, score)\nplt.ylabel('score')\nplt.title('Movies')\nplt.[[95]]([i+0.1 for i, _ in enumerate(movies)], movies) # 0.1에서 막대형 차트 그리기 시작\nplt.show()",
+     "hints": [
+      [
+       94,
+       "세로 막대형 차트"
+      ],
+      [
+       95,
+       "x축 눈금 위치·이름"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 가로 막대 · 색과 폭",
+     "code": "plt.[[96]](movies,score)\nplt.ylabel('Movies')\nplt.title('score')\nplt.[[97]]([i + 0.1 for i, _ in enumerate(movies)], movies) # 0.1부터 y축 그리기 시작\nplt.show()\nplt.bar(movies, score, color='red', [[98]]0.3)\nplt.ylabel('score')\nplt.title('Movies')\nplt.xticks([i + 0.1 for i, _ in enumerate(movies)], movies)\nplt.show()",
+     "hints": [
+      [
+       96,
+       "가로 막대형 차트"
+      ],
+      [
+       97,
+       "y축 눈금 위치·이름"
+      ],
+      [
+       98,
+       "막대 폭 (기본 0.8)"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 히스토그램 (Counter로 직접)",
+     "code": "from [[99]] import [[100]]\ngrades=[83, 95, 91, 87, 70, 0, 85, 82, 100, 67, 73, 77, 0]\nhistogram=Counter([[101]](grade [[102]] 10 * 10, 90) for grade in grades)\nplt.bar([x+5 for x in histogram.[[103]]()], # 오른쪽으로 5만큼 이동해서 그리기 시작\nhistogram.[[104]](),\n10,\n[[105]](0, 0, 0))\nplt.[[106]]([-5, 105, 0, 5]) # x축 범위와 y축 범위 지정\nplt.xticks([10 * i for i in range(11)]) # x축 라벨 표시\nplt.xlabel('Decile')\nplt.ylabel('# of Students')\nplt.title('Distribution of Exam 1 Grades')\nplt.savefig('viz_grades.png') # 그림 파일 저장",
+     "hints": [
+      [
+       99,
+       "Counter가 들어 있는 파이썬 기본 모듈"
+      ],
+      [
+       100,
+       "값마다 개수를 세는 딕셔너리"
+      ],
+      [
+       101,
+       "가장 작은 값"
+      ],
+      [
+       102,
+       "나눈 몫 (소수점 버림)"
+      ],
+      [
+       103,
+       "딕셔너리의 키들"
+      ],
+      [
+       104,
+       "딕셔너리의 값들"
+      ],
+      [
+       105,
+       "막대 테두리 색 (RGB 0,0,0 = 검정)"
+      ],
+      [
+       106,
+       "[x최소, x최대, y최소, y최대] 범위 지정 · 'off'면 축 숨김"
+      ]
+     ]
+    },
+    {
+     "desc": "4. 산포도",
+     "code": "from matplotlib import pyplot as plt\nheight=[175, 170, 162, 171, 186, 175, 166, 169, 189, 178] # x 독립변수\nweight=[70, 65, 61, 63, 78, 64, 60, 64, 88, 76] # y 종속변수\nlabels=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'I', 'j']\nplt.scatter(height, weight)\nfor i, j, k in zip(labels, height, weight):\n  plt.annotate(i,\n               xy=(j, k), # 레이블 표시\n               xytext=(5, -5), # 텍스트 위치\n  [[107]]'offset points')\nplt.title('height vs. weight')\nplt.xlabel('height')\nplt.ylabel('weight')\nplt.show()",
+     "hints": [
+      [
+       107,
+       "xytext를 점에서 몇 포인트 떨어진 값으로 해석"
+      ]
+     ]
+    },
+    {
+     "desc": "5. 원형 차트",
+     "code": "import matplotlib.pyplot as plt\nrat=[55, 15, 14, 16]\ninsect=['butterflies', 'dragonflies', 'spiders', 'bees']\nplt.[[108]](rat, [[109]]insect, [[110]]'%.2f%%')\nplt.show()\ncolors=['lightpink', 'silver', 'lightblue', 'lightgray']\nexplode=[0.07, 0.07, 0.07, 0.07]\nplt.pie(rat, labels=insect, autopct='%.2f%%', [[111]]colors, [[112]]explode, [[113]]True)\nplt.show()",
+     "hints": [
+      [
+       108,
+       "원형 차트"
+      ],
+      [
+       109,
+       "조각마다 붙일 이름"
+      ],
+      [
+       110,
+       "조각에 비율(%) 표시 형식"
+      ],
+      [
+       111,
+       "조각 색 목록"
+      ],
+      [
+       112,
+       "조각을 중심에서 떼어 내는 정도"
+      ],
+      [
+       113,
+       "그림자"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Ch12-3 워드 클라우드",
+   "items": [
+    {
+     "desc": "1. 텍스트 파일 만들기",
+     "code": "# proverb.txt\ncontents=\"\"\" 작은 일에 성실한 사람은 큰일에도 성실하고,\n작은 일에 정직하지 못한 사람은 큰일에도 정직하지 못하다.\n누가복음 16:10\n변함없이 서로 사랑하는 이가 친구이며\n위급할 때 서로 돕는 이가 형제다.\n잠언 17:17\"\"\"\nfile=[[114]](\"./proverb.txt\", '[[115]]') #mode w\nfile.[[116]](contents)\nfile.[[117]]()\n# hello.txt\nfile=open(\"./hello.txt\",'[[118]]')\nwhile 1:\n  content=[[119]]()\n  if not content: [[120]]\n  file.write(content+ '\\n')\n  print(content)\nfile.close()\n# fruits.txt\nfruits=[\"apple\",\"apple\",\"apple\",\"banana\",\"banana\",\"orange\",\"mango\",\"orange\",\"orange\",\"orange\"]\nindex=len(fruits)\nfile=open(\"./fruits.txt\",'a')\nfor i in range(len(fruits)):\n  if i < (index-1):\n    file.write(fruits[i]+'[[121]]')\n  else:\n    file.write(fruits[i]+'[[122]]')\nfile.close()",
+     "hints": [
+      [
+       114,
+       "파일 열기 (모드: r 읽기 · w 쓰기 · a 이어 쓰기)"
+      ],
+      [
+       115,
+       "쓰기 모드 (있던 내용을 지우고 새로 씀)"
+      ],
+      [
+       116,
+       "파일에 문자열 쓰기"
+      ],
+      [
+       117,
+       "파일 닫기"
+      ],
+      [
+       118,
+       "이어 쓰기 모드 (기존 내용 뒤에 덧붙임)"
+      ],
+      [
+       119,
+       "키보드로 한 줄 입력받기"
+      ],
+      [
+       120,
+       "반복문 빠져나가기"
+      ],
+      [
+       121,
+       "탭 문자"
+      ],
+      [
+       122,
+       "줄바꿈 문자"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 파일 읽어 단어로 자르기",
+     "code": "import os\nimport [[123]]\nf1=[]\nfor file in glob.glob('*.txt'):\n  with open(file, '[[124]]', newline='') as filereader:\n    for row in filereader:\n      contents=row.[[125]]()\n      for i in contents:\n        contents=i.[[126]]('.').strip(',').strip('')\n        f1.[[127]](contents)\nf1",
+     "hints": [
+      [
+       123,
+       "패턴에 맞는 파일 이름 목록 (*.txt = 모든 txt)"
+      ],
+      [
+       124,
+       "읽기 모드"
+      ],
+      [
+       125,
+       "공백 기준으로 잘라 리스트로"
+      ],
+      [
+       126,
+       "양 끝에서 지정한 글자들 지우기 (단어가 아니라 글자 단위)"
+      ],
+      [
+       127,
+       "리스트 끝에 값 추가"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 불용어 · 조사 지우기",
+     "code": "f1=[]\nfor file in glob.glob('*.txt'):\n  with open(file, 'r', newline='') as filereader:\n    for row in filereader:\n      contents=row.split()\n      for i in contents:\n        contents=i.strip('.').strip(',').strip('').strip('를').strip('을').strip(\"''\")\n        contents=contents.strip('합니다').strip('하세요')\n        contents=contents.strip('에')\n        f1.append(contents)\nf1",
+     "hints": []
+    },
+    {
+     "desc": "4. 단어 빈도수 구하기",
+     "code": "from collections import Counter\nword_counts=[[128]](f1)\ndict(word_counts)\nwc=[[129]](word_counts.[[130]](),[[131]][[132]] count:count[1], [[133]]True)\nwc\nimport pandas as pd\nwcdf=pd.[[134]](wc)\nwcdf.[[135]]=['word', 'freq']\nwcdf1=wcdf.[[136]]('word')\nwcdf1.head()",
+     "hints": [
+      [
+       128,
+       "값마다 개수를 세는 딕셔너리"
+      ],
+      [
+       129,
+       "정렬한 새 리스트 만들기"
+      ],
+      [
+       130,
+       "(키, 값) 쌍들"
+      ],
+      [
+       131,
+       "정렬 기준을 정하는 함수"
+      ],
+      [
+       132,
+       "이름 없는 한 줄 함수 (입력: 결과)"
+      ],
+      [
+       133,
+       "True = 내림차순(큰 것부터)"
+      ],
+      [
+       134,
+       "표 만들기"
+      ],
+      [
+       135,
+       "열 이름 목록 (속성. 대입하면 이름이 바뀜)"
+      ],
+      [
+       136,
+       "그 열을 행 이름(인덱스)으로"
+      ]
+     ]
+    },
+    {
+     "desc": "5. 설치 · 한글 글꼴",
+     "code": "!pip install wordcloud\n!pip install konlpy\nimport pandas as pd\nimport numpy as np\nimport re\n# 한글 표현을 위해 폰트 설치\n%config InlineBackend.figure_format ='retina'\n!apt -qq -y install fonts-nanum > /dev/null\nimport matplotlib.[[137]] as [[138]]\n# 나눔바른고딕 사용\nfontpath='C:/Windows/Fonts/NanumGothic.ttf'\nfont=fm.[[139]](fname=fontpath, size=9)",
+     "hints": [
+      [
+       137,
+       "글꼴 관리 모듈"
+      ],
+      [
+       138,
+       "글꼴 관리 모듈 별칭"
+      ],
+      [
+       139,
+       "글꼴 파일로 글꼴 설정 만들기"
+      ]
+     ]
+    },
+    {
+     "desc": "6. 워드 클라우드 그리기",
+     "code": "import matplotlib.pyplot as plt\nfrom [[140]] import [[141]]\n\nword_freq=wcdf1['freq'].[[142]]()\nwordcloud=WordCloud([[143]]'NanumGothic.ttf', width=1000, height=1000).[[144]](word_freq)\nplt.[[145]](wordcloud)\nplt.show()\nwordcloud=WordCloud(font_path='NanumGothic.ttf', [[146]]'white', [[147]]'autumn').generate_from_frequencies(word_freq)\nplt.imshow(wordcloud)\nplt.title('Word Frequency', size=13) # 제목 지정\nplt.show()",
+     "hints": [
+      [
+       140,
+       "워드 클라우드 라이브러리 (소문자)"
+      ],
+      [
+       141,
+       "워드 클라우드 만드는 클래스 (대문자)"
+      ],
+      [
+       142,
+       "열 → {인덱스: 값} 딕셔너리"
+      ],
+      [
+       143,
+       "글꼴 파일 (한글은 꼭 지정)"
+      ],
+      [
+       144,
+       "{단어: 빈도} 딕셔너리로 그리기"
+      ],
+      [
+       145,
+       "이미지(워드 클라우드)를 화면에 그리기"
+      ],
+      [
+       146,
+       "배경색"
+      ],
+      [
+       147,
+       "글자 색 묶음(팔레트)"
+      ]
+     ]
+    },
+    {
+     "desc": "7. 모양(마스크) 넣기",
+     "code": "from [[148]] import [[149]]\nimport numpy as np\nim=Image.open('heart.png') # 이미지 파일 읽어오기\nmask_arr=np.array(im) # 픽셀 값 배열 형태 변환\nwordcloud=WordCloud(font_path='NanumGothic.ttf', background_color='white', colormap='autumn',width=700,height=700,random_state=43,[[150]]mask_arr,prefer_horizontal=True).generate_from_frequencies(word_freq)\nplt.figure(figsize=(6, 6))\nplt.imshow(wordcloud)\nplt.title('Word Frequency', size=13)\nplt.[[151]]('off')\nplt.show()",
+     "hints": [
+      [
+       148,
+       "이미지 처리 라이브러리 (Pillow)"
+      ],
+      [
+       149,
+       "이미지 클래스"
+      ],
+      [
+       150,
+       "이 모양(이미지 배열) 안에만 단어를 채움"
+      ],
+      [
+       151,
+       "[x최소, x최대, y최소, y최대] 범위 지정 · 'off'면 축 숨김"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Ch12-4 지도 시각화 · 폴리엄",
+   "items": [
+    {
+     "desc": "1. 지도 띄우고 마커 표시",
+     "code": "!pip install folium\nimport [[152]]\n# 서울시청 지도 좌표인 위도 37.5662952, 경도 126.9779451인 지점을 location에 추가\nfoliumMap=folium.[[153]]([[154]][37.5662952, 126.9779451], [[155]]16)\n# 지도에서 마커를 표시할 위치를 location 옵션에 위도와 경도로 추가\nfolium.[[156]](location=[37.5662952, 126.9779451]).[[157]](foliumMap)\npopup=folium.[[158]]('서울시청위치.', [[159]]300)\nfolium.Marker(location=[37.5662952, 126.9779451], [[160]]popup).add_to(foliumMap)\nfoliumMap.[[161]]('./foliumMap.html')\nfoliumMap",
+     "hints": [
+      [
+       152,
+       "지도 시각화 라이브러리"
+      ],
+      [
+       153,
+       "지도 만들기 (처음 화면)"
+      ],
+      [
+       154,
+       "[위도, 경도]"
+      ],
+      [
+       155,
+       "처음 확대 정도 (클수록 크게)"
+      ],
+      [
+       156,
+       "지도에 마커(핀)"
+      ],
+      [
+       157,
+       "만든 마커를 지도에 붙이기"
+      ],
+      [
+       158,
+       "마커를 누르면 뜨는 말풍선"
+      ],
+      [
+       159,
+       "말풍선 최대 너비"
+      ],
+      [
+       160,
+       "마커에 말풍선 연결"
+      ],
+      [
+       161,
+       "지도를 HTML 파일로 저장"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 매장 위치 데이터 받기",
+     "code": "import [[162]]\nimport folium\nfrom pandas.io.json import [[163]]\ntargetSite='https://www.starbucks.co.kr/store/getStore.do?r=8K3XF06R9Q'\nreq=requests.[[164]](targetSite, [[165]]{\n'ins_lat': 37.563398,\n'ins_lng': 126.9863309,\n'p_sido_cd': '01',\n'p_gugun_cd': '',\n'in_biz_cd': '',\n'iend': 600,\n'set_date': ''\n})\nstarbucks=req.[[166]]()\nprint(type(starbucks))",
+     "hints": [
+      [
+       162,
+       "웹 서버에 요청을 보내는 라이브러리"
+      ],
+      [
+       163,
+       "중첩된 JSON → 표 (지금은 pd.json_normalize)"
+      ],
+      [
+       164,
+       "POST 방식으로 데이터 보내고 응답 받기"
+      ],
+      [
+       165,
+       "요청과 함께 보낼 값 (딕셔너리)"
+      ],
+      [
+       166,
+       "응답(JSON 글자)을 파이썬 딕셔너리로"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 표로 바꾸고 필요한 열만",
+     "code": "starbucks_df=json_normalize(starbucks, '[[167]]')\nstarbucks_df\nstarbucks_df_map=starbucks_df[['s_name','sido_code','sido_name','gugun_code','gugun_name',\n'doro_address','lat','lot']]\nstarbucks_df_map\nstarbucks_df_map['lat']=starbucks_df_map['lat'].[[168]](float)\nstarbucks_df_map['lot']=starbucks_df_map['lot'].astype(float)",
+     "hints": [
+      [
+       167,
+       "JSON 안에서 매장 목록이 들어 있는 키 이름"
+      ],
+      [
+       168,
+       "자료형 바꾸기"
+      ]
+     ]
+    },
+    {
+     "desc": "4. 매장 마커 찍기",
+     "code": "starbucksMap=folium.Map(location=[37.5700249, 126.9836398], zoom_start=17)\npopup=folium.Popup('종각점', max_width=300)\nfolium.Marker(location=[37.569918, 126.984528], popup=popup).add_to(starbucksMap)\npopup=folium.Popup('종로관철점', max_width=300)\nfolium.Marker(location=[37.569058, 126.986013], popup=popup).add_to(starbucksMap)\npopup=folium.Popup('종로구청점', max_width=300)\nfolium.Marker(location=[37.572662, 126.981138], popup=popup).add_to(starbucksMap)\nstarbucksMap.save('./starMap1.html')\nstarbucksMap",
+     "hints": []
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "Ch11-2① 와인 경작자 분류 (K-NN · 랜덤 포레스트)",
+   "items": [
+    {
+     "desc": "1. 와인 데이터 확인 (11-1)",
+     "code": "from sklearn.[[169]] import [[170]]\nwine = load_wine()\nprint(wine.[[171]])",
+     "hints": [
+      [
+       169,
+       "내장 예제 데이터 모듈 (복수형)"
+      ],
+      [
+       170,
+       "와인 데이터 불러오기 (178개 · 특성 13 · 클래스 3)"
+      ],
+      [
+       171,
+       "데이터 설명 글 (속성, 대문자)"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 원시 데이터 → 학습 데이터 (11-2)",
+     "code": "import pandas as pd\nimport numpy as np\n\nwine_feature = wine.[[172]]\nwine_label = wine.[[173]]\n\ndf_wine = pd.DataFrame([[174]]wine_feature, columns=[wine.[[175]]])\ndf_wine['label'] = wine_label\ndf_wine",
+     "hints": [
+      [
+       172,
+       "특성 넘파이 배열"
+      ],
+      [
+       173,
+       "레이블(정답) 넘파이 배열"
+      ],
+      [
+       174,
+       "표로 쓸 데이터 지정"
+      ],
+      [
+       175,
+       "특성 이름 13개"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 학습 / 테스트 분할 (11-3)",
+     "code": "from sklearn.[[176]] import [[177]]\n\ndf_wine = df_wine.[[178]]({'label':'int'})\ntrain, test = train_test_split(df_wine, [[179]]0.3, [[180]]0,\n                               [[181]]df_wine['label'])\n\ntrain_X = train[train.columns[[[182]]]]\ntrain_Y = train[train.columns[[[183]]]]\n\ntest_X = test[test.columns[:13]]\ntest_Y = test[test.columns[13:]]",
+     "hints": [
+      [
+       176,
+       "데이터 나누기·검증 모듈"
+      ],
+      [
+       177,
+       "학습 / 테스트로 나누기"
+      ],
+      [
+       178,
+       "자료형 바꾸기"
+      ],
+      [
+       179,
+       "테스트 비율 30% (학습 : 테스트 = 7 : 3)"
+      ],
+      [
+       180,
+       "난수 고정 (실행할 때마다 같게 나눔)"
+      ],
+      [
+       181,
+       "레이블 비율을 학습·테스트에 똑같이 맞춰 나눔"
+      ],
+      [
+       182,
+       "0~12번 열 = 특성 13개 (13 미포함)"
+      ],
+      [
+       183,
+       "13번 열부터 끝 = 레이블"
+      ]
+     ]
+    },
+    {
+     "desc": "4. K-NN 분류 (11-4)",
+     "code": "from sklearn.[[184]] import [[185]]\nfrom sklearn import [[186]]\n\n#학습하기\nmodel = KNeighborsClassifier()\nmodel.[[187]](train_X, train_Y)\n\n#테스트와 평가하기\npred_knn = model.[[188]](test_X)\nprint('KNN 알고리즘 분류 정확도:', metrics.[[189]](pred_knn, test_Y))",
+     "hints": [
+      [
+       184,
+       "K-NN 모듈 (복수형)"
+      ],
+      [
+       185,
+       "K-NN 분류 (기본 k=5)"
+      ],
+      [
+       186,
+       "평가 모듈 (복수형)"
+      ],
+      [
+       187,
+       "학습"
+      ],
+      [
+       188,
+       "예측"
+      ],
+      [
+       189,
+       "정확도 (맞힌 비율)"
+      ]
+     ]
+    },
+    {
+     "desc": "5. 특성 관계 시각화 (11-5)",
+     "code": "import seaborn as sns\n\ndf_analysis = pd.DataFrame(wine.data, columns=wine.feature_names)\nwine_class = pd.[[190]](wine.target, [[191]]'category')\nwine_class = wine_class.[[192]].[[193]](wine.[[194]])\ndf_analysis['label'] = wine_class\n\nsns.[[195]]([[196]]['alcohol', 'alcalinity_of_ash', 'total_phenols', 'flavanoids'],\\\n             hue='label', data=df_analysis)",
+     "hints": [
+      [
+       190,
+       "열 하나짜리 1차원 데이터"
+      ],
+      [
+       191,
+       "자료형 지정 (category = 범주형)"
+      ],
+      [
+       192,
+       "범주형 전용 기능 모음"
+      ],
+      [
+       193,
+       "범주 이름 바꾸기 (0,1,2 → class_0…)"
+      ],
+      [
+       194,
+       "클래스 이름 (class_0, class_1, class_2)"
+      ],
+      [
+       195,
+       "특성 두 개씩 짝지은 산점도 묶음 + 대각선은 분포"
+      ],
+      [
+       196,
+       "그릴 특성(열) 목록"
+      ]
+     ]
+    },
+    {
+     "desc": "6. 랜덤 포레스트 분류 (11-6)",
+     "code": "from sklearn.[[197]] import [[198]]\n\ndf_wine_proc = df_wine.[[199]]([[200]]['alcalinity_of_ash', 'total_phenols',\n                                    'proanthocyanins'], [[201]]1)\ndf_wine_proc = df_wine_proc.astype({'label':'int'})\n\ntrain, test = train_test_split(df_wine_proc, test_size=0.3, random_state=0,\\\n                               stratify=df_wine_proc['label'])\ntrain_X=train[train.columns[[[202]]]]\ntrain_Y=train[train.columns[[[203]]]]\ntest_X=test[test.columns[:10]]\ntest_Y=test[test.columns[10:]]\nmodel = RandomForestClassifier([[204]]3)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\nprint('랜덤 포레스트 알고리즘 분류 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
+     "hints": [
+      [
+       197,
+       "여러 모델을 묶는 모듈"
+      ],
+      [
+       198,
+       "랜덤 포레스트 (트리 여러 개의 다수결)"
+      ],
+      [
+       199,
+       "행/열 지우기"
+      ],
+      [
+       200,
+       "지울 이름들"
+      ],
+      [
+       201,
+       "방향 (0 행 · 1 열)"
+      ],
+      [
+       202,
+       "특성 10개 (3개 지운 뒤)"
+      ],
+      [
+       203,
+       "10번 열부터 = 레이블"
+      ],
+      [
+       204,
+       "트리 개수 (하이퍼파라미터)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": "Ch11-2② 화이트 / 레드 이진분류 (SVM · 랜덤 포레스트)",
+   "items": [
+    {
+     "desc": "1. 데이터프레임 생성 (11-7)",
+     "code": "import numpy as np\nimport pandas as pd\ndf_white = pd.[[205]]('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n                        /wine-quality/winequality-white.csv', [[206]]';')\ndf_red = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n                      /wine-quality/winequality-red.csv', sep=';')\n\ndf_white",
+     "hints": [
+      [
+       205,
+       "CSV 파일(또는 웹 주소) 읽어 표로"
+      ],
+      [
+       206,
+       "열 구분 문자 (기본은 쉼표)"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 레이블 열 추가 · 병합 (11-8, 11-9)",
+     "code": "df_white['class'] = [[207]]\ndf_red['class'] = [[208]]\n\ndf_wine_category = pd.[[209]]([df_white, df_red])",
+     "hints": [
+      [
+       207,
+       "화이트와인 레이블 값"
+      ],
+      [
+       208,
+       "레드와인 레이블 값"
+      ],
+      [
+       209,
+       "표 여러 개를 위아래로 이어 붙이기"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 학습 데이터 분할 (11-10)",
+     "code": "from sklearn.model_selection import train_test_split\n\ndf_wine_category = df_wine_category.astype({'class':'int'})\ntrain, test = train_test_split(df_wine_category, test_size=0.3, random_state=0,\\\n                               stratify=df_wine_category['class'])\n\ntrain_X = train[train.columns[[[210]]]]\ntrain_Y = train[train.columns[[[211]]]]\ntest_X = test[test.columns[:12]]\ntest_Y = test[test.columns[12:]]\n\ntrain_X",
+     "hints": [
+      [
+       210,
+       "특성 12개"
+      ],
+      [
+       211,
+       "12번 열(class) = 레이블"
+      ]
+     ]
+    },
+    {
+     "desc": "4. 라이브러리 (11-11)",
+     "code": "from sklearn import [[212]]\nfrom sklearn import metrics\nfrom sklearn.metrics import [[213]]\nfrom sklearn.metrics import [[214]]",
+     "hints": [
+      [
+       212,
+       "서포트 벡터 머신 모듈"
+      ],
+      [
+       213,
+       "클래스별 정밀도·재현율·F1 표"
+      ],
+      [
+       214,
+       "F1 점수 (정밀도·재현율 조화평균)"
+      ]
+     ]
+    },
+    {
+     "desc": "5. SVM 이진분류 (11-12)",
+     "code": "model = svm.[[215]]([[216]]'linear', [[217]]0.1, [[218]]0.1)\nmodel.fit(train_X, train_Y)\npred_SVM = model.predict(test_X)\n\nprint('SVM 알고리즘 분류 정확도:', metrics.accuracy_score(pred_SVM, test_Y))\nprint(classification_report(pred_SVM, test_Y))",
+     "hints": [
+      [
+       215,
+       "SVM 분류 모델"
+      ],
+      [
+       216,
+       "경계면 모양 (linear = 직선·평면)"
+      ],
+      [
+       217,
+       "오류 허용 정도 (작을수록 규제 강함)"
+      ],
+      [
+       218,
+       "한 데이터의 영향 범위 (rbf 등 비선형 커널에서 의미)"
+      ]
+     ]
+    },
+    {
+     "desc": "6. 랜덤 포레스트 이진분류 (11-13)",
+     "code": "from sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=10)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\n\nprint('Random Forest 알고리즘 분류 정확도:', metrics.accuracy_score(pred_RF,test_Y))\nprint(classification_report(pred_RF,test_Y))",
+     "hints": []
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": "Ch11-3① 와인 등급 예측 (다중 선형 회귀 · 랜덤 포레스트)",
+   "items": [
+    {
+     "desc": "1. 레이블 분포 확인 (11-14)",
+     "code": "import numpy as np\nimport pandas as pd\nimport [[219]] as [[220]]\ndf_white = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n/wine-quality/winequality-white.csv', sep=';')\ndf_red = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n/wine-quality/winequality-red.csv', sep=';')\ndf_wine_predic = pd.concat([df_white, df_red])\npx.[[221]](df_wine_predic.quality)",
+     "hints": [
+      [
+       219,
+       "인터랙티브 차트 라이브러리"
+      ],
+      [
+       220,
+       "플롯리 익스프레스 별칭"
+      ],
+      [
+       221,
+       "플롯리 히스토그램 (값별 개수)"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 특성 히트맵 (11-15)",
+     "code": "import matplotlib.pyplot as plt\nimport seaborn as sns\n\nax = sns.[[222]](df_wine_predic.[[223]](), [[224]]True, [[225]]{'size':6})\nplt.show()",
+     "hints": [
+      [
+       222,
+       "값을 색으로 나타낸 표 (히트맵)"
+      ],
+      [
+       223,
+       "열끼리 상관계수 표"
+      ],
+      [
+       224,
+       "칸마다 숫자 표시"
+      ],
+      [
+       225,
+       "칸 숫자 글자 설정 (크기 6)"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 테스트 데이터 분할 (11-16)",
+     "code": "from sklearn.model_selection import train_test_split\n\ndf_wine_predic.columns = df_wine_predic.columns.[[226]].[[227]](' ', '_')\ntrain, test = train_test_split(df_wine_predic, test_size=0.3, random_state=0,\n                               stratify=df_wine_predic['quality'])\n\ntrain_X = train[train.columns[[[228]]]]\ntrain_Y = train[train.columns[[[229]]]]\ntest_X = test[test.columns[:11]]\ntest_Y = test[test.columns[11:]]",
+     "hints": [
+      [
+       226,
+       "문자열 전용 기능 (열 이름·값 전체에 적용)"
+      ],
+      [
+       227,
+       "값 바꾸기"
+      ],
+      [
+       228,
+       "특성 11개"
+      ],
+      [
+       229,
+       "11번 열(quality) = 레이블"
+      ]
+     ]
+    },
+    {
+     "desc": "4. 다중 선형 회귀 학습 · 예측 (11-17, 11-18)",
+     "code": "from [[230]].[[231]].api import [[232]], glm\nreg_form = 'quality [[233]] fixed_acidity + volatile_acidity + citric_acid\\\n            + residual_sugar + chlorides + free_sulfur_dioxide\\\n            + total_sulfur_dioxide + density + pH + sulphates + alcohol'\nreg_result = ols(reg_form, data=train).[[234]]()\nreg_predict = reg_result.[[235]](test)\nprint(reg_predict)\nreg_predict = reg_predict.astype('[[236]]')",
+     "hints": [
+      [
+       230,
+       "통계 모델 라이브러리"
+      ],
+      [
+       231,
+       "공식(문자열)으로 모델 쓰는 api"
+      ],
+      [
+       232,
+       "최소자승법 회귀 (공식 문자열 방식)"
+      ],
+      [
+       233,
+       "왼쪽 = 종속변수(y), 오른쪽 = 독립변수들(+로 나열)"
+      ],
+      [
+       234,
+       "학습"
+      ],
+      [
+       235,
+       "예측"
+      ],
+      [
+       236,
+       "정수 (소수점 버림 6.7 → 6)"
+      ]
+     ]
+    },
+    {
+     "desc": "5. 정확도 비교 (11-19, 11-20)",
+     "code": "from sklearn import metrics\nprint('다중 선형회귀 알고리즘 예측 정확도:', metrics.accuracy_score(reg_predict,test_Y))\nfrom sklearn.ensemble import RandomForestClassifier\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\nprint('랜덤 포레스트 알고리즘 예측 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
+     "hints": []
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": "Ch11-3② 인공신경망 (keras)",
+   "items": [
+    {
+     "desc": "1. 케라스 라이브러리 (11-21)",
+     "code": "from [[237]].[[238]] import [[239]]\nfrom keras.[[240]] import [[241]]",
+     "hints": [
+      [
+       237,
+       "딥러닝(인공신경망) 라이브러리"
+      ],
+      [
+       238,
+       "모형 틀 모듈"
+      ],
+      [
+       239,
+       "층을 순서대로 쌓는 신경망 틀"
+      ],
+      [
+       240,
+       "층 모듈"
+      ],
+      [
+       241,
+       "모든 뉴런이 연결된 층 (뉴런 수가 첫 인자)"
+      ]
+     ]
+    },
+    {
+     "desc": "2. 틀 정의와 입력층 (11-22)",
+     "code": "model = Sequential()\nmodel.[[242]](Dense([[243]], [[244]][[245]], [[246]]'[[247]]'))",
+     "hints": [
+      [
+       242,
+       "층 연결 (층 종류와 상관없이 add)"
+      ],
+      [
+       243,
+       "첫 층 뉴런 수"
+      ],
+      [
+       244,
+       "입력 특성 수 (첫 층에만)"
+      ],
+      [
+       245,
+       "와인 특성 11개"
+      ],
+      [
+       246,
+       "활성화 함수"
+      ],
+      [
+       247,
+       "ReLU: 0보다 작으면 0, 크면 그대로"
+      ]
+     ]
+    },
+    {
+     "desc": "3. 은닉층 (11-23)",
+     "code": "model.add(Dense(32, activation='relu'))\nmodel.add(Dense(16, activation='relu'))\nmodel.add(Dense(8, activation='relu'))",
+     "hints": []
+    },
+    {
+     "desc": "4. 출력층 · 구조 확인 (11-24)",
+     "code": "model.add(Dense([[248]], activation = '[[249]]'))\nmodel.[[250]]()",
+     "hints": [
+      [
+       248,
+       "출력 뉴런 = 클래스 수 (등급 3~9 → 7개)"
+      ],
+      [
+       249,
+       "출력을 클래스별 확률(합 1)로 → 가장 큰 것 선택"
+      ],
+      [
+       250,
+       "층 구조·파라미터 수 출력"
+      ]
+     ]
+    },
+    {
+     "desc": "5. 컴파일 (11-25)",
+     "code": "model.[[251]]([[252]]'[[253]]', [[254]]'[[255]]', [[256]]['accuracy'])",
+     "hints": [
+      [
+       251,
+       "설계한 모형을 실체화 (학습 준비)"
+      ],
+      [
+       252,
+       "얼마나 틀렸는지 재는 지표"
+      ],
+      [
+       253,
+       "다중분류 + 원핫 레이블용 손실"
+      ],
+      [
+       254,
+       "모형 최적화(가중치 갱신) 방식"
+      ],
+      [
+       255,
+       "가장 널리 쓰는 최적화 방식"
+      ],
+      [
+       256,
+       "성능 측정 지표"
+      ]
+     ]
+    },
+    {
+     "desc": "6. 원핫 인코딩 (11-26)",
+     "code": "from sklearn.[[257]] import [[258]]\nfrom keras.utils import [[259]]\n\n#레이블을 학습 데이터 레이블 모형으로 변환하기\nencoder = LabelEncoder()\nencoder.fit(train_Y)\n\nonehot_train_Y = encoder.[[260]](train_Y)\ntrain_f_Y = np_utils.[[261]](onehot_train_Y)\nonehot_test_Y = encoder.transform(test_Y)\ntest_f_Y = np_utils.to_categorical(onehot_test_Y)\n\nprint(test_f_Y)",
+     "hints": [
+      [
+       257,
+       "전처리 모듈"
+      ],
+      [
+       258,
+       "레이블을 0부터 번호로 (3~9 → 0~6)"
+      ],
+      [
+       259,
+       "케라스 넘파이 도구 (지금은 keras.utils.to_categorical)"
+      ],
+      [
+       260,
+       "fit한 기준대로 변환"
+      ],
+      [
+       261,
+       "번호 → 원핫(1과 0) 배열"
+      ]
+     ]
+    },
+    {
+     "desc": "7. 학습 · 평가 (11-27, 11-28)",
+     "code": "model.fit(train_X, train_f_Y, [[262]]500, [[263]]10)\nmodel.[[264]](test_X, test_f_Y)",
+     "hints": [
+      [
+       262,
+       "전체 데이터를 몇 번 반복 학습"
+      ],
+      [
+       263,
+       "한 번에 묶어 학습할 데이터 수"
+      ],
+      [
+       264,
+       "테스트 데이터로 [손실, 정확도] 평가"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "Ch11 LAB 심장질환 데이터 (LAB 2 · 3)",
+   "items": [
+    {
+     "desc": "1. LAB-2 · 데이터 읽기",
+     "code": "import pandas as pd\n\ncol_Names = ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach',\\\n             'exang', 'oldpeak', 'slope', 'ca', 'thal', 'label']\ndf_heart = pd.read_csv('http://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data',\\\n                       [[265]]col_Names)\ndf_heart",
+     "hints": [
+      [
+       265,
+       "열 이름 지정 (파일에 머리줄이 없을 때)"
+      ]
+     ]
+    },
+    {
+     "desc": "2. LAB-2 · 결측치 지우기",
+     "code": "import numpy as np\n\ndf_heart.[[266]]('?', np.[[267]], [[268]]True)\ndf_heart=df_heart.[[269]]()\ndf_heart",
+     "hints": [
+      [
+       266,
+       "값 바꾸기"
+      ],
+      [
+       267,
+       "빈 값(결측치) 표시"
+      ],
+      [
+       268,
+       "원본 표를 바로 바꿈"
+      ],
+      [
+       269,
+       "빈 값(NaN)이 있는 행 지우기"
+      ]
+     ]
+    },
+    {
+     "desc": "3. LAB-2 · 학습 / 테스트 분할",
+     "code": "from sklearn.model_selection import train_test_split\n\ntrain, test = train_test_split(df_heart, test_size=0.3, random_state=0, \\\n                               stratify=df_heart['label'])\ntrain_X = train[train.columns[:13]]\ntrain_Y = train[train.columns[13:]]\ntest_X = test[test.columns[:13]]\ntest_Y = test[test.columns[13:]]",
+     "hints": []
+    },
+    {
+     "desc": "4. LAB-3 · 분포와 상관관계",
+     "code": "import matplotlib.pyplot as plt\nplt.[[270]](df_heart.label, [[271]]4)\nimport seaborn as sns\nax = sns.heatmap(df_heart.corr(), annot=True, annot_kws={\"size\":6})\nplt.show()",
+     "hints": [
+      [
+       270,
+       "히스토그램 (구간별 개수 막대)"
+      ],
+      [
+       271,
+       "히스토그램 구간 수"
+      ]
+     ]
+    },
+    {
+     "desc": "5. LAB-3 · 랜덤 포레스트 분류",
+     "code": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn import metrics\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\n\nprint('랜덤 포레스트 알고리즘 예측 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
+     "hints": []
+    }
+   ]
+  }
+ ]
+}
