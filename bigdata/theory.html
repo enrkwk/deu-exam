@@ -1897,12 +1897,15 @@ print('랜덤 포레스트 알고리즘 예측 정확도:', metrics.accuracy_sco
   const pop=document.createElement('div'); pop.className='syn-pop'; pop.hidden=true; pop.setAttribute('role','dialog'); document.body.appendChild(pop);
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   let cur=null;
-  const close=()=>{pop.hidden=true;cur&&cur.classList.remove('on');cur=null};
+  let tm=null;
+  const close=()=>{ if(!cur&&pop.hidden) return; cur&&cur.classList.remove('on'); cur=null;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){pop.hidden=true;return}
+    pop.classList.add('out'); clearTimeout(tm); tm=setTimeout(()=>{pop.hidden=true;pop.classList.remove('out')},140)};
   const open=m=>{
     const c=window.SYN[m.dataset.s]; if(!c) return;
     if(cur===m){close();return} close(); cur=m; m.classList.add('on');
     pop.innerHTML=`<p class="t">${esc(m.textContent)}</p><p class="m">${esc(c[1])}</p><code>${esc(c[0])}</code>`;
-    pop.hidden=false;
+    clearTimeout(tm); pop.classList.remove('out'); pop.hidden=true; void pop.offsetWidth; pop.hidden=false;
     const r=m.getBoundingClientRect(), W=Math.min(360,innerWidth-24);
     pop.style.width=W+'px';
     pop.style.left=Math.max(12,Math.min(r.left+scrollX,scrollX+innerWidth-W-12))+'px';

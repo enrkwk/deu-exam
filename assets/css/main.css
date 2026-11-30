@@ -571,3 +571,75 @@ section>p.skip::before{content:"";position:absolute;left:12px;top:50%;width:34px
 .cat-modal{overflow:visible}
 @keyframes cat-pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.cat-modal[open],.cat-modal img{animation:none}}
+
+/* ───────── 모션: 전부 부드럽게 ───────── */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1);--t:.22s;interpolate-size:allow-keywords}
+html{scroll-behavior:smooth}
+
+/* 페이지 이동(탭·과목 전환): 헤더는 그대로, 본문만 살짝 밀리며 교차 */
+@view-transition{navigation:auto}
+header.top{view-transition-name:top}
+.side{view-transition-name:side}
+.seg a[aria-current="page"]{view-transition-name:seg-on}
+.top-subjects a[aria-current="page"]{view-transition-name:subj-on}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:var(--ease)}
+::view-transition-old(root){animation:.18s ease-in both vt-out}
+::view-transition-new(root){animation:.38s var(--ease) both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+/* View Transitions를 못 쓰는 브라우저: 들어올 때만 페이드 */
+html.no-vt #main{animation:vt-in .4s var(--ease) both}
+
+/* 버튼·링크·칸: 색·그림자·크기 변화에 전부 이징 */
+a,button,.icon-btn,.seg a,.toc a,.top-subjects a,.side-subjects a,.q,.subject,input,select,textarea,summary,.qa-ans,.tbl,pre.code mark,.chev,.bubble{
+  transition:background-color var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease),
+    box-shadow var(--t) var(--ease),outline-color var(--t) var(--ease),opacity var(--t) var(--ease),transform var(--t) var(--ease)}
+button:active,.icon-btn:active,.seg a:active,.links a:active{transform:scale(.96)}
+.subject:hover{transform:translateY(-3px)}
+.track i{transition:width .5s var(--ease)}
+
+/* 서랍 목차 + 뒤 배경 */
+.side{transition:transform .38s var(--ease)}
+.scrim{transition:opacity .3s var(--ease)}
+.scrim[hidden]{display:block;opacity:0;pointer-events:none}
+@media (min-width:1200px){.scrim[hidden]{display:none}}
+
+/* 맨 위로 버튼: 나타나고 사라질 때 */
+.to-top{transition:opacity .25s var(--ease),transform .3s var(--ease),visibility .3s}
+.to-top[hidden]{display:flex;opacity:0;visibility:hidden;transform:translateY(16px) scale(.8);pointer-events:none}
+
+/* 접고 펴기(details): 높이가 자연스럽게 */
+details::details-content{block-size:0;overflow:hidden;opacity:0;
+  transition:block-size .32s var(--ease),opacity .25s var(--ease),content-visibility .32s allow-discrete}
+details[open]::details-content{block-size:auto;opacity:1}
+details.guide[open] .chev{transition:transform .3s var(--ease)}
+
+/* 새로 보이는 것(힌트·정답·풀이·목차 항목·필터): 살짝 올라오며 */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.q ol.hints,.qa-ans,.qa-row,.q .steps,.toc li,.tips,section,.card{animation:rise .3s var(--ease) both}
+section,.card{animation-duration:.45s}
+.toc li{animation-duration:.2s}
+
+/* 문법 카드 팝업 · 닫힐 때 */
+.syn-pop{transform-origin:top left;animation:pop .2s var(--ease) both}
+.syn-pop.out{animation:pop-out .14s ease-in both}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.96)}}
+@keyframes pop-out{to{opacity:0;transform:translateY(-4px) scale(.96)}}
+
+/* 고양이 모달: 열기 / 닫기 + 배경 */
+.cat-modal[open]{animation:cat-pop .42s cubic-bezier(.34,1.4,.64,1)}
+.cat-modal[open]::backdrop{animation:bd-in .3s var(--ease) both}
+.cat-modal.closing{animation:cat-out .2s ease-in both}
+.cat-modal.closing::backdrop{animation:bd-out .2s ease-in both}
+@keyframes cat-out{to{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes bd-in{from{opacity:0}}
+@keyframes bd-out{to{opacity:0}}
+
+/* 라이트/다크 전환은 화면 전체를 교차 페이드 (JS에서 startViewTransition) */
+html.theme-swap::view-transition-group(*){animation-duration:.4s}
+html.theme-swap::view-transition-old(*),html.theme-swap::view-transition-new(*){animation-duration:.4s;animation-timing-function:var(--ease-io)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),.cat-modal::backdrop{animation:none!important;transition:none!important}
+}

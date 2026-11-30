@@ -22,7 +22,15 @@ const dlg=document.createElement('dialog'); dlg.className='cat-modal';
 dlg.innerHTML=`<img src="${IMG}" alt=""><p class="cat-modal-title"></p><p class="cat-modal-msg"></p><div class="cat-modal-btns"><button type="button" class="no">취소냥</button><button type="button" class="yes primary">확인냥</button></div>`;
 document.body.appendChild(dlg);
 let settle=null;
-const close=v=>{ if(!settle) return; const f=settle; settle=null; dlg.close(); f(v); };
+// 닫을 때도 애니메이션 (closing 클래스 → 끝나면 실제로 닫음)
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shut=()=>{ if(!dlg.classList.contains('closing')) return; dlg.classList.remove('closing'); if(dlg.open) dlg.close(); };
+const close=v=>{ if(!settle) return; const f=settle; settle=null; f(v);
+  if(calm()){ if(dlg.open) dlg.close(); return; }
+  dlg.classList.add('closing');
+  let done=false; const end=()=>{ if(done) return; done=true; shut(); };
+  dlg.addEventListener('animationend',end,{once:true}); setTimeout(end,260);
+};
 dlg.querySelector('.yes').onclick=()=>close(true);
 dlg.querySelector('.no').onclick=()=>close(false);
 dlg.addEventListener('cancel',e=>{e.preventDefault(); close(false);});          // Esc
@@ -32,7 +40,7 @@ function modal(msg,title,two){
   dlg.querySelector('.cat-modal-title').textContent=title;
   dlg.querySelector('.cat-modal-msg').textContent=msg;
   dlg.querySelector('.no').hidden=!two;
-  return new Promise(res=>{ settle=res; dlg.showModal(); dlg.querySelector(two?'.no':'.yes').focus(); });
+  return new Promise(res=>{ settle=res; dlg.classList.remove('closing'); if(!dlg.open) dlg.showModal(); dlg.querySelector(two?'.no':'.yes').focus(); });
 }
 window.catConfirm=msg=>modal(msg,'잠깐만냥!',true);
 window.catAlert=msg=>modal(msg,'알려 주겠다냥',false);

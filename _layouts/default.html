@@ -10,6 +10,8 @@
 <script>
 // 저장된 테마를 그리기 전에 적용 (깜빡임 방지)
 try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+// 페이지 전환 애니메이션을 못 쓰는 브라우저 표시
+if(!('startViewTransition' in document))document.documentElement.classList.add('no-vt');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +97,12 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
   // 라이트/다크 전환 (처음엔 시스템 설정을 따름)
   const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   document.querySelector('.theme-btn').onclick=()=>{
-    const t=dark()?'light':'dark'; root.dataset.theme=t;
+    const t=dark()?'light':'dark';
+    const go=()=>{root.dataset.theme=t};
+    if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      root.classList.add('theme-swap');
+      document.startViewTransition(go).finished.finally(()=>root.classList.remove('theme-swap'));
+    } else go();
     try{localStorage.setItem('theme',t)}catch(e){}
   };
 
@@ -161,7 +168,7 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
   const up=document.querySelector('.to-top');
   if(up){
     addEventListener('scroll',()=>{up.hidden=scrollY<600},{passive:true});
-    up.onclick=e=>{e.preventDefault();scrollTo(0,0)};
+    up.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
   }
 })();
 </script>
