@@ -1,7 +1,7 @@
 title: 기말고사 대비
 description: 머신러닝 · 빅데이터 이론 정리와 문제
 lang: ko
-baseurl: "/deuexam"
+baseurl: "/deu-exam"
 url: "https://enrkwk.github.io"
 
 markdown: kramdown

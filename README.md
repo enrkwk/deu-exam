@@ -5,7 +5,7 @@
 ## 구조
 
 ```
-_config.yml              baseurl = /deuexam  →  https://enrkwk.github.io/deuexam/
+_config.yml              baseurl = /deu-exam  →  https://enrkwk.github.io/deu-exam/
 _data/subjects.yml       과목 목록 (상단 과목 탭, 홈 카드)
 _data/ml/quiz.json       머신러닝 문제 (객관식 + 계산 문제, type: qa)
 _layouts/                공통 헤더 · 이론 · 문제 레이아웃
@@ -50,5 +50,5 @@ python scripts/build_bigdata.py
 ```
 bundle install
 bundle exec jekyll serve
-# http://localhost:4000/deuexam/
+# http://localhost:4000/deu-exam/
 ```
