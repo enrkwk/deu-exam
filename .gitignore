@@ -7,3 +7,4 @@ vendor/
 /Fonts/
 __pycache__/
 3_2/**/*.pdf
+3_2/**/*.pptx

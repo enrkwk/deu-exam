@@ -11,24 +11,25 @@ _data/ml/quiz.json       머신러닝 문제 (객관식 + 계산 문제, type: q
 _layouts/                공통 헤더 · 이론 · 문제 레이아웃
 _includes/ml/fig/        머신러닝 이론 그림 (SVG)
 assets/css, assets/js    스타일 · 문제 엔진(qa.js, blank.js) · 이론 보기 필터(lens.js)
-ml/theory.html           머신러닝 이론 9~16장 (강의 대본 기준 ★ 출제 / 출제 예상 / 용어 이해 / 참고) → /ml/theory/
+ml/theory.html           머신러닝 이론 1~7장 겹치는 것 + 8~16장 (교수님 시험 안내 기준 ★ 출제 / 출제 예상 / 용어 이해 / 참고) → /ml/theory/
 ml/quiz.html             머신러닝 객관식 예상 문제 + 계산 문제 → /ml/quiz/
 _data/bigdata/quiz.json  빅데이터 코드 빈칸 문제 (build_bigdata.py가 생성)
 bigdata/theory.html      빅데이터 이론: Ch12 데이터 시각화 + Ch11 인공지능 분석 (build_bigdata.py가 생성) → /bigdata/theory/
 bigdata/quiz.html        빅데이터 코드 빈칸 문제 → /bigdata/quiz/
 scripts/                 빅데이터 페이지 생성 스크립트 (build_bigdata.py · bigdata_content.py) · 사이트 빌드에서는 제외
-3_2/MachineLearning/     머신러닝 강의 대본 원문 (Chapter9~16.txt) · 빌드 제외
+3_2/MachineLearning/     머신러닝 강의 대본 원문 (Chapter9~16.txt) · 교안 chap01~16.pptx(저작권 때문에 git 제외) · 빌드 제외
 3_2/BigData/             빅데이터 강의 노트북·자료 · 빌드 제외 (교안 PDF는 저작권 때문에 git에 올리지 않음)
 ```
 
 ## 표시 기준 (머신러닝)
 
-기말은 아직 교수님 시험 문제 정리본이 없어 `3_2/MachineLearning/` 강의 대본만 근거로 했습니다.
+교수님 기말 시험 안내(이론 페이지 맨 위 "원문 보기")와 `3_2/MachineLearning/` 강의 대본·교안을 근거로 했습니다. 시험: 27문항, 8장부터 중심, 1~7장은 2~3문제 겹침, 중간보다 어려움.
 
-- ★ 출제: 강의에서 "시험 나올 수 있으니까 · 알아두십시오 · 기억해 두시면 · 이번 장에서 중요한 것은"이라고 직접 말한 것
+- ★ 출제: 교수님 시험 안내에서 짚은 것, 또는 강의에서 "시험 나올 수 있으니까 · 알아두십시오"라고 직접 말한 것
 - 출제 예상: 강의에서 설명·강조했거나 숫자를 짚어 준 예제
 - 참고: 이해용 설명·코드
 - 교수님이 "몰라도 된다 · 가볍게 · 크게 중요하지 않다"고 한 것은 장 끝 **몰라도 되는 것**에만 적음
+- 7·8장은 중간고사 사이트(deug3middleexam)의 정리와 그림을 옮겨 옴
 
 ## 빅데이터 고치는 법
 
