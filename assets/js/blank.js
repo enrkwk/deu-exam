@@ -57,13 +57,15 @@ let qn=0;
 S.forEach(sec=>{
   const s=document.createElement('section'); s.id=sec.id;
   s.innerHTML=`<h2>${esc(sec.title)}</h2>`;
-  sec.items.forEach(({desc,code,hints})=>{
+  sec.items.forEach(({desc,situ,req,code,hints})=>{
     qn++;
     const d=document.createElement('div'); d.className='q';
     // hints: [[빈칸 번호, 뜻], ...] 가 있으면 힌트 버튼
     const hb=hints&&hints.length?`<button type="button" class="hint-btn" aria-expanded="false">힌트</button>`:'';
     const hl=hb?`<ol class="hints" hidden>${hints.map(([n,m])=>`<li><b>${n}</b>${esc(m)}</li>`).join('')}</ol>`:'';
-    d.innerHTML=`<p><span>${qn}</span>${esc(desc)}${hb}</p><pre>${code.split('\n').map(renderLine).join('\n')}</pre>${hl}`;
+    // situ: 상황 설명, req: 요구사항 목록 (있으면 코드 위에 표시)
+    const st=situ?`<div class="situ"><p><b>상황</b>${esc(situ)}</p>${req&&req.length?`<p class="req-h"><b>요구사항</b>다음 코드의 빈칸을 채워 완성하시오.</p><ol class="req">${req.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}</div>`:'';
+    d.innerHTML=`<p><span>${qn}</span>${esc(desc)}${hb}</p>${st}<pre>${code.split('\n').map(renderLine).join('\n')}</pre>${hl}`;
     s.appendChild(d);
   });
   quiz.appendChild(s);

@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """빅데이터 기말 내용. 교재3 Ch12 데이터 시각화 + 교재2 Ch11 인공지능 분석 (강의 노트북 · 교안 PDF 기준).
 코드 안 ⟦단어⟧ / ⟦단어|키⟧ = 형광(문법 카드) = 문제 빈칸.
+
+지금 페이지는 예제 코드만 씁니다: 챕터의 title·tag·scope·short·qtitle, steps(코드·포인트)와 SYN만 사용.
+INTRO_HTML·PY_HTML·LIB_HTML·AI_HTML·IMPORTS와 챕터의 libs·concept·sum은 예전 이론판 내용으로 지금은 페이지에 안 나옵니다.
 """
 
 INTRO_HTML = r'''

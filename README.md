@@ -14,9 +14,9 @@ assets/css, assets/js    스타일 · 문제 엔진(qa.js, blank.js) · 이론 �
 ml/theory.html           머신러닝 이론 1~7장 겹치는 것 + 8~16장 (교수님 시험 안내 기준 ★ 출제 / 출제 예상 / 용어 이해 / 참고) → /ml/theory/
 ml/quiz.html             머신러닝 객관식 예상 문제 + 계산 문제 → /ml/quiz/
 _data/bigdata/quiz.json  빅데이터 코드 빈칸 문제 (build_bigdata.py가 생성)
-bigdata/theory.html      빅데이터 이론: Ch12 데이터 시각화 + Ch11 인공지능 분석 (build_bigdata.py가 생성) → /bigdata/theory/
+bigdata/theory.html      빅데이터 예제 해석: Ch11 인공지능 분석 → Ch12 데이터 시각화, 코드 한 줄씩 해석 (build_bigdata.py가 생성) → /bigdata/theory/
 bigdata/quiz.html        빅데이터 코드 빈칸 문제 → /bigdata/quiz/
-scripts/                 빅데이터 페이지 생성 스크립트 (build_bigdata.py · bigdata_content.py) · 사이트 빌드에서는 제외
+scripts/                 빅데이터 페이지 생성 스크립트 (build_bigdata.py · bigdata_content.py 코드 · bigdata_study.py 줄별 해석/문제 상황) · 사이트 빌드에서는 제외
 3_2/MachineLearning/     머신러닝 강의 대본 원문 (Chapter9~16.txt) · 교안 chap01~16.pptx(저작권 때문에 git 제외) · 빌드 제외
 3_2/BigData/             빅데이터 강의 노트북·자료 · 빌드 제외 (교안 PDF는 저작권 때문에 git에 올리지 않음)
 ```
@@ -33,7 +33,7 @@ scripts/                 빅데이터 페이지 생성 스크립트 (build_bigda
 
 ## 빅데이터 고치는 법
 
-`bigdata/theory.html`과 `_data/bigdata/quiz.json`은 직접 고치지 말고 `scripts/bigdata_content.py`를 고친 뒤 다시 만듭니다. 코드 안의 `⟦단어⟧`(또는 `⟦단어|문법카드키⟧`)가 이론의 형광 표시이자 문제의 빈칸입니다.
+`bigdata/theory.html`과 `_data/bigdata/quiz.json`은 직접 고치지 말고 `scripts/bigdata_content.py`(예제 코드 · 빈칸 · 포인트)와 `scripts/bigdata_study.py`(코드 줄별 해석 · 문제의 상황/요구사항)를 고친 뒤 다시 만듭니다. 해석이 없는 코드 줄이 있으면 빌드가 멈춥니다. 코드 안의 `⟦단어⟧`(또는 `⟦단어|문법카드키⟧`)가 이론의 형광 표시이자 문제의 빈칸입니다.
 
 ```
 python scripts/build_bigdata.py

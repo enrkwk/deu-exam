@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""빅데이터 기말 이론(bigdata/theory.html)과 빈칸 문제(_data/bigdata/quiz.json)를 한 번에 만듭니다.
+"""빅데이터 기말 예제 해석(bigdata/theory.html)과 빈칸 문제(_data/bigdata/quiz.json)를 한 번에 만듭니다.
+
+코드·빈칸·포인트 = bigdata_content.py, 줄별 해석·문제 상황/요구사항 = bigdata_study.py.
 
 코드 안의 ⟦단어⟧ 또는 ⟦단어|키⟧ = 이론에서는 형광 표시(누르면 문법 카드), 문제에서는 빈칸.
 키를 생략하면 단어 자체가 문법 카드(SYN) 키입니다.
@@ -10,7 +12,8 @@ import json, os, re, sys
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-from bigdata_content import SYN, PY_HTML, LIB_HTML, AI_HTML, CHAPTERS, IMPORTS, INTRO_HTML
+from bigdata_content import SYN, CHAPTERS
+from bigdata_study import LINES, STEPS, INTRO_HTML
 
 MARK = re.compile(r'⟦([^⟧|]+)(?:\|([^⟧]+))?⟧')
 
@@ -81,44 +84,52 @@ class Blanks:
 def count_marks(code): return len(MARK.findall(code))
 
 
+def norm_line(line):
+    """해석 찾기용 키: ⟦⟧ 표시와 주석을 빼고 띄어쓰기를 모두 지운 것."""
+    s = ''.join(v if k == 'tx' else (v[0] if k == 'mark' else '') for k, v in tokens(line))
+    return re.sub(r'\s+', '', s)
+
+
+LINE_KO = {}
+for _c, _t in LINES:
+    _k = norm_line(_c)
+    if _k in LINE_KO: sys.exit(f'해석이 두 번 있는 줄: {_c!r}')
+    LINE_KO[_k] = _t
+USED_LINES, MISSING = set(), []
+
+
+def line_rows(code):
+    """코드 덩어리 → (화면용 코드 html, 해석 또는 None=주석 줄) 목록."""
+    rows = []
+    for line in code.split('\n'):
+        if not line.strip(): continue
+        k = norm_line(line)
+        if not k:
+            rows.append((html_code(line), None)); continue
+        if k not in LINE_KO:
+            MISSING.append(line); continue
+        USED_LINES.add(k)
+        rows.append((html_code(line), LINE_KO[k]))
+    return rows
+
+
 def chapter_html(ch):
     h = [f'<section id="{ch["id"]}">', f'<h2>{ch["title"]}</h2>',
          f'<p class="scope"><span>{ch["tag"]}</span>{ch["scope"]}</p>']
-    # ① 라이브러리
-    h += ['<div class="card key">', '<h3>① 쓰는 라이브러리</h3>', '<div class="tbl"><table>',
-          '<tr><th>import 문</th><th>무엇에 쓰나</th><th>이 챕터에서 쓰는 문법</th></tr>']
-    for a, b, c in ch['libs']:
-        h.append(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>')
-    h += ['</table></div>', '</div>']
-    # ② 전체 코드
-    full, nmark = [], 0
+    nmark = 0
     for si, (title, items) in enumerate(ch['steps'], 1):
-        part = '\n'.join(c for c, _, _ in items)
-        nmark += count_marks(part)
-        full.append(f'# ── {si}. {title} ──\n' + part)
-    h += ['<div class="card">', '<h3>② 전체 예제 코드</h3>',
-          f'<p class="note">교재 노트북 <code>{ch["nb"]}</code> 기준 · 형광 {nmark}곳 = 문제의 빈칸 · 형광 단어를 누르면 뜻이 나옵니다</p>',
-          '<details class="full" open><summary>전체 코드 접기 / 펼치기</summary><pre class="code"><code>'
-          + html_code('\n\n'.join(full)) + '</code></pre></details>', '</div>']
-    # ③ 한 줄씩 해석
-    h += ['<div class="card">', '<h3>③ 한 줄씩 해석</h3>']
-    for si, (title, items) in enumerate(ch['steps'], 1):
-        h.append(f'<h4><span>{si}</span>{title}</h4>')
-        h.append('<ol class="walk">')
-        for code, read, exp in items:
-            h.append(f'<li><pre class="code"><code>{html_code(code)}</code></pre>'
-                     f'<p class="read"><span>읽기</span>{read}</p><p>{exp}</p></li>')
-        h.append('</ol>')
-    h.append('</div>')
-    # ④ 개념
-    h += ['<div class="card">', '<h3>④ 알아둘 개념</h3>', ch['concept'].strip(), '</div>']
-    # ⑤ 요약
-    h += ['<div class="card">', '<h3>⑤ 복습용 문법 요약</h3>',
-          '<details class="sum"><summary>펼쳐서 한눈에 보기 (위 해석과 같은 내용)</summary>',
-          '<div class="tbl"><table>', '<tr><th>문법</th><th>쓰는 법</th><th>포인트</th></tr>']
-    for a, b, c in ch['sum']:
-        h.append(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>')
-    h += ['</table></div>', '</details>', '</div>']
+        h += ['<div class="card">', f'<h3>{si}. {title}</h3>']
+        for code, _read, exp in items:
+            nmark += count_marks(code)
+            h.append('<div class="lines">')
+            for c, t in line_rows(code):
+                if t is None:
+                    h.append(f'<div class="ln cm-only"><pre class="code"><code>{c}</code></pre></div>')
+                else:
+                    h.append(f'<div class="ln"><pre class="code"><code>{c}</code></pre><p>{escape(t, quote=False)}</p></div>')
+            h.append('</div>')
+            h.append(f'<p class="note"><b>포인트</b> {exp}</p>')
+        h.append('</div>')
     h.append(f'<p class="go-quiz"><a href="{{{{ \'/bigdata/quiz/\' | relative_url }}}}#{ch["id"]}">{ch["short"]} 빈칸 문제 풀기 ({nmark}개) →</a></p>')
     h.append('</section>')
     return '\n'.join(h), nmark
@@ -161,51 +172,54 @@ POPUP_JS = r"""<script>
 
 
 def main():
+    # 챕터 순서: Ch11 → Ch12 (챕터 번호 순)
+    chapters = [c for c in CHAPTERS if c['short'].startswith('Ch11')] + \
+               [c for c in CHAPTERS if not c['short'].startswith('Ch11')]
     blanks = Blanks()
     sections = []
-    # 0. import 총정리
-    items = []
-    for title, code in IMPORTS:
-        hints = []
-        items.append({'desc': title, 'code': blanks.code(code, hints), 'hints': hints})
-    sections.append({'id': 'imp', 'title': '0. import 문 총정리', 'items': items})
-
     parts, total = [], 0
-    for ch in CHAPTERS:
+    for ch in chapters:
         html, n = chapter_html(ch)
         total += n
         parts.append(html)
-        if ch.get('before'): parts.insert(len(parts) - 1, ch['before'])
+        st = STEPS.get(ch['id'])
+        if not st or len(st) != len(ch['steps']):
+            sys.exit(f'{ch["id"]}: STEPS 개수가 steps와 다름')
         items = []
-        for si, (title, its) in enumerate(ch['steps'], 1):
+        for si, ((title, its), (situ, req)) in enumerate(zip(ch['steps'], st), 1):
             hints = []
             code = blanks.code('\n'.join(c for c, _, _ in its), hints)
-            items.append({'desc': f'{si}. {title}', 'code': code, 'hints': hints})
+            items.append({'desc': f'{si}. {title}', 'situ': situ, 'req': req, 'code': code, 'hints': hints})
         sections.append({'id': ch['id'], 'title': f'{ch["short"]} {ch["qtitle"]}', 'items': items})
+    if MISSING:
+        sys.exit('해석이 없는 줄 (bigdata_study.py LINES에 추가):\n' + '\n'.join(repr(l) for l in MISSING))
+    unused = [c for c, _ in LINES if norm_line(c) not in USED_LINES]
+    if unused: print('안 쓰는 해석:', unused)
 
     used = set()
-    for src in [c for _, c in IMPORTS] + [c for ch in CHAPTERS for _, its in ch['steps'] for c, _, _ in its]:
+    for src in [c for ch in chapters for _, its in ch['steps'] for c, _, _ in its]:
         for m in MARK.finditer(src): used.add(m.group(2) or m.group(1))
     syn = {k: SYN[k] for k in sorted(used)}
 
     page = '\n'.join([
         '---', 'layout: theory', 'subject: bigdata', 'mode: theory', 'permalink: /bigdata/theory/', '---',
-        '<!-- 이 파일은 scripts/build_bigdata.py로 만듭니다 (내용은 scripts/bigdata_content.py). 직접 고치지 말고 스크립트를 고친 뒤 다시 실행하세요. -->',
-        INTRO_HTML.strip(), '', PY_HTML.strip(), '', LIB_HTML.strip(), '',
+        '<!-- 이 파일은 scripts/build_bigdata.py로 만듭니다 (코드는 scripts/bigdata_content.py, 줄별 해석·문제 상황은 scripts/bigdata_study.py). 직접 고치지 말고 스크립트를 고친 뒤 다시 실행하세요. -->',
+        INTRO_HTML.strip(), '',
         '\n\n'.join(parts), '',
         '<script>window.SYN=' + json.dumps(syn, ensure_ascii=False) + ';</script>',
         POPUP_JS, ''])
-    if '{{' in page.replace("{{ '/bigdata/quiz/' | relative_url }}", '').replace("{{ '/ml/theory/' | relative_url }}", ''):
+    if '{{' in page.replace("{{ '/bigdata/quiz/' | relative_url }}", ''):
         bad = [l for l in page.split('\n') if '{{' in l and 'relative_url' not in l]
         sys.exit('Liquid 충돌 가능: ' + repr(bad[:3]))
     if '{%' in page: sys.exit('Liquid {% 충돌')
     with open(os.path.join(ROOT, 'bigdata', 'theory.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
-    quiz = {'key': 'quiz-bigdata-final-v1', 'answers': blanks.answers, 'sections': sections}
+    quiz = {'key': 'quiz-bigdata-final-v2', 'answers': blanks.answers, 'sections': sections}
     os.makedirs(os.path.join(ROOT, '_data', 'bigdata'), exist_ok=True)
     with open(os.path.join(ROOT, '_data', 'bigdata', 'quiz.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(quiz, f, ensure_ascii=False, indent=1)
-    print(f'theory: 형광 {total}곳 / quiz: 빈칸 {blanks.n}개 (import {blanks.n - total}개 포함), 문법 카드 {len(syn)}개')
+    nlines = sum(1 for _ in USED_LINES)
+    print(f'theory: 형광 {total}곳 · 해석 {len(LINE_KO)}줄 / quiz: 빈칸 {blanks.n}개, 문제 {sum(len(s["items"]) for s in sections)}개, 문법 카드 {len(syn)}개')
     for s in sections: print(' ', s['id'], s['title'], sum(len(i['hints']) for i in s['items']))
 
 
