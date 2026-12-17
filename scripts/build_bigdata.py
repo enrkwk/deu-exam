@@ -131,16 +131,23 @@ def commented_html(code):
 
 
 def chapter_html(ch):
+    """장 하나 = 예제 프로그램 하나: 단계별 코드를 한 블록으로 잇고, 단계 제목은 구분 주석으로 넣는다.
+    포인트는 블록 아래에 단계 번호를 붙여 모은다."""
     h = [f'<section id="{ch["id"]}">', f'<h2>{ch["title"]}</h2>',
          f'<p class="scope"><span>{ch["tag"]}</span>{ch["scope"]}</p>']
-    nmark = 0
+    nmark, parts, notes = 0, [], []
     for si, (title, items) in enumerate(ch['steps'], 1):
-        h += ['<div class="card">', f'<h3>{si}. {title}</h3>']
-        for code, _read, exp in items:
+        if parts: parts.append('')
+        parts.append(f'<span class="sec"># ━━ {si}. {escape(title, quote=False)} ━━</span>')
+        for ii, (code, _read, exp) in enumerate(items):
             nmark += count_marks(code)
-            h.append(f'<pre class="code study"><code>{commented_html(code)}</code></pre>')
-            h.append(f'<p class="note"><b>포인트</b> {exp}</p>')
-        h.append('</div>')
+            if ii: parts.append('')
+            parts.append(commented_html(code))
+            notes.append(f'<li><span class="sn">{si}</span>{exp}</li>')
+    h.append('<div class="card">')
+    h.append(f'<pre class="code study"><code>{chr(10).join(parts)}</code></pre>')
+    h.append(f'<div class="points"><p class="ph"><b>포인트</b></p><ol>{"".join(notes)}</ol></div>')
+    h.append('</div>')
     h.append(f'<p class="go-quiz"><a href="{{{{ \'/bigdata/quiz/\' | relative_url }}}}#{ch["id"]}">{ch["short"]} 빈칸 문제 풀기 ({nmark}개) →</a></p>')
     h.append('</section>')
     return '\n'.join(h), nmark
