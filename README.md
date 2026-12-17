@@ -14,7 +14,7 @@ assets/css, assets/js    스타일 · 문제 엔진(qa.js, blank.js) · 이론 �
 ml/theory.html           머신러닝 이론 1~7장 겹치는 것 + 8~16장 (교수님 시험 안내 기준 ★ 출제 / 출제 예상 / 용어 이해 / 참고) → /ml/theory/
 ml/quiz.html             머신러닝 객관식 예상 문제 + 계산 문제 → /ml/quiz/
 _data/bigdata/quiz.json  빅데이터 코드 빈칸 문제 (build_bigdata.py가 생성)
-bigdata/theory.html      빅데이터 예제 해석: Ch11 인공지능 분석 → Ch12 데이터 시각화, 코드 한 줄씩 해석 (build_bigdata.py가 생성) → /bigdata/theory/
+bigdata/theory.html      빅데이터 예제 해석: Ch11 인공지능 분석 → Ch12 데이터 시각화, 코드 줄마다 위에 # 해석 주석 (build_bigdata.py가 생성) → /bigdata/theory/
 bigdata/quiz.html        빅데이터 코드 빈칸 문제 → /bigdata/quiz/
 scripts/                 빅데이터 페이지 생성 스크립트 (build_bigdata.py · bigdata_content.py 코드 · bigdata_study.py 줄별 해석/문제 상황) · 사이트 빌드에서는 제외
 3_2/MachineLearning/     머신러닝 강의 대본 원문 (Chapter9~16.txt) · 교안 chap01~16.pptx(저작권 때문에 git 제외) · 빌드 제외

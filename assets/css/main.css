@@ -644,20 +644,12 @@ html.theme-swap::view-transition-old(*),html.theme-swap::view-transition-new(*){
   *,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),.cat-modal::backdrop{animation:none!important;transition:none!important}
 }
 
-/* ───────── 빅데이터: 예제 코드 한 줄씩 해석 ───────── */
-.lines{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 10px}
-.ln{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-top:1px solid var(--line)}
-.ln:first-child{border-top:0}
-.card .ln pre.code{margin:0;border:0;border-radius:0;padding:7px 14px;font-size:.8rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.ln>p{margin:0;padding:7px 14px;font-size:.9rem;line-height:1.6;border-left:1px solid var(--line)}
-.ln.cm-only{grid-template-columns:1fr}
+/* ───────── 빅데이터: 예제 코드 + 줄마다 해석 주석 ───────── */
+.card pre.code.study{margin:0 0 10px;padding:12px 16px;font-size:.82rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code .ko,.ko-demo{color:var(--ok);font-weight:500}
+.ko-demo{font-family:var(--mono,monospace);font-size:.9em}
+@media (max-width:720px){.card pre.code.study{padding:10px 12px;font-size:.76rem}}
 .card p.note b{color:var(--accent);margin-right:4px}
-@media (max-width:720px){
-  .ln{grid-template-columns:1fr}
-  .card .ln pre.code{padding:7px 12px 2px;font-size:.76rem}
-  .ln>p{border-left:0;padding:2px 12px 8px 30px;position:relative;font-size:.87rem}
-  .ln>p::before{content:"→";position:absolute;left:12px;color:var(--accent);font-weight:700}
-}
 /* 빈칸 문제: 상황 · 요구사항 */
 .q .situ{padding:12px 18px 10px;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.7}
 .q .situ p{margin:0 0 6px}

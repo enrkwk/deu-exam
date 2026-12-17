@@ -98,19 +98,36 @@ for _c, _t in LINES:
 USED_LINES, MISSING = set(), []
 
 
-def line_rows(code):
-    """코드 덩어리 → (화면용 코드 html, 해석 또는 None=주석 줄) 목록."""
-    rows = []
+def commented_html(code):
+    """코드 덩어리 → 한 코드 블록 html. 줄마다 바로 위에 '# 해석' 주석을 단다.
+    여러 줄에 걸친 문장(해석이 '(이어서)'로 시작하는 줄)은 해석을 첫 줄 위에 모아서 단다."""
+    stmts = []          # [indent, [해석...], [코드 html...]]
     for line in code.split('\n'):
-        if not line.strip(): continue
+        if not line.strip():
+            if stmts and stmts[-1] != 'blank': stmts.append('blank')
+            continue
         k = norm_line(line)
-        if not k:
-            rows.append((html_code(line), None)); continue
+        if not k:                                   # 원래 코드에 있던 주석 줄
+            stmts.append([None, [], [html_code(line)]]); continue
         if k not in LINE_KO:
             MISSING.append(line); continue
         USED_LINES.add(k)
-        rows.append((html_code(line), LINE_KO[k]))
-    return rows
+        t = LINE_KO[k]
+        if t.startswith('(이어서)') and stmts and stmts[-1] != 'blank' and stmts[-1][0] is not None:
+            stmts[-1][1].append('  ↳ ' + t[len('(이어서)'):].strip())
+            stmts[-1][2].append(html_code(line))
+        else:
+            ind = line[:len(line) - len(line.lstrip())]
+            stmts.append([ind, [t], [html_code(line)]])
+    while stmts and stmts[-1] == 'blank': stmts.pop()
+    out = []
+    for st in stmts:
+        if st == 'blank': out.append(''); continue
+        ind, kos, codes = st
+        for t in kos:
+            out.append(f'<span class="ko">{ind}# {escape(t, quote=False)}</span>')
+        out += codes
+    return '\n'.join(out)
 
 
 def chapter_html(ch):
@@ -121,13 +138,7 @@ def chapter_html(ch):
         h += ['<div class="card">', f'<h3>{si}. {title}</h3>']
         for code, _read, exp in items:
             nmark += count_marks(code)
-            h.append('<div class="lines">')
-            for c, t in line_rows(code):
-                if t is None:
-                    h.append(f'<div class="ln cm-only"><pre class="code"><code>{c}</code></pre></div>')
-                else:
-                    h.append(f'<div class="ln"><pre class="code"><code>{c}</code></pre><p>{escape(t, quote=False)}</p></div>')
-            h.append('</div>')
+            h.append(f'<pre class="code study"><code>{commented_html(code)}</code></pre>')
             h.append(f'<p class="note"><b>포인트</b> {exp}</p>')
         h.append('</div>')
     h.append(f'<p class="go-quiz"><a href="{{{{ \'/bigdata/quiz/\' | relative_url }}}}#{ch["id"]}">{ch["short"]} 빈칸 문제 풀기 ({nmark}개) →</a></p>')
