@@ -645,7 +645,11 @@ html.theme-swap::view-transition-old(*),html.theme-swap::view-transition-new(*){
 }
 
 /* ───────── 빅데이터: 예제 코드 + 줄마다 해석 주석 ───────── */
-.card pre.code.study{margin:0 0 10px;padding:12px 16px;font-size:.82rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.card pre.code.study{margin:0 0 10px;padding:12px 16px;font-size:.76rem;line-height:1.6;white-space:normal}
+pre.code.study .row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:2ch}
+pre.code.study .row.gap{height:.8em}
+pre.code.study .row .c{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+pre.code.study .row .ko{font-size:.92em;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 pre.code .ko,.ko-demo{color:var(--ok);font-weight:500}
 .ko-demo{font-family:var(--mono,monospace);font-size:.9em}
 pre.code .sec{color:var(--accent);font-weight:700}
@@ -655,7 +659,7 @@ pre.code .sec{color:var(--accent);font-weight:700}
 .card .points li{position:relative;padding:5px 0 5px 30px;border-top:1px solid var(--line-2);font-size:.9rem;line-height:1.65;color:var(--ink-2)}
 .card .points li:first-child{border-top:0}
 .card .points .sn{position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:.72rem;font-weight:700;display:grid;place-items:center}
-@media (max-width:720px){.card pre.code.study{padding:10px 12px;font-size:.76rem}}
+@media (max-width:720px){.card pre.code.study{padding:10px 12px;font-size:.7rem}}
 .card p.note b{color:var(--accent);margin-right:4px}
 /* 빈칸 문제: 상황 · 요구사항 */
 .q .situ{padding:12px 18px 10px;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.7}

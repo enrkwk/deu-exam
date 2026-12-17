@@ -98,36 +98,37 @@ for _c, _t in LINES:
 USED_LINES, MISSING = set(), []
 
 
+def row(ind, inner, cls=''):
+    """코드 한 줄 = flex 한 줄. 해석 주석이 옆에 안 들어가면 브라우저가 알아서 다음 줄로 내린다."""
+    st = f' style="padding-left:{ind}ch" data-i="{ind}"' if ind else ''
+    c = f' {cls}' if cls else ''
+    return f'<span class="row{c}"{st}>{inner}</span>'
+
+
 def commented_html(code):
-    """코드 덩어리 → 한 코드 블록 html. 줄마다 바로 위에 '# 해석' 주석을 단다.
-    여러 줄에 걸친 문장(해석이 '(이어서)'로 시작하는 줄)은 해석을 첫 줄 위에 모아서 단다."""
-    stmts = []          # [indent, [해석...], [코드 html...]]
+    """코드 덩어리 → 줄(row) html 목록. 줄마다 '# 해석' 주석을 오른쪽에 달고,
+    옆에 자리가 없으면 그 줄 바로 아래로 내려간다 (화면은 CSS flex-wrap, PDF는 글자 폭 계산)."""
+    rows = []
     for line in code.split('\n'):
         if not line.strip():
-            if stmts and stmts[-1] != 'blank': stmts.append('blank')
+            if rows and rows[-1] != 'gap': rows.append('gap')
             continue
+        ind = len(line) - len(line.lstrip())
+        body = line.lstrip()
         k = norm_line(line)
         if not k:                                   # 원래 코드에 있던 주석 줄
-            stmts.append([None, [], [html_code(line)]]); continue
+            rows.append(row(ind, f'<span class="c">{html_code(body)}</span>')); continue
         if k not in LINE_KO:
             MISSING.append(line); continue
         USED_LINES.add(k)
         t = LINE_KO[k]
-        if t.startswith('(이어서)') and stmts and stmts[-1] != 'blank' and stmts[-1][0] is not None:
-            stmts[-1][1].append('  ↳ ' + t[len('(이어서)'):].strip())
-            stmts[-1][2].append(html_code(line))
-        else:
-            ind = line[:len(line) - len(line.lstrip())]
-            stmts.append([ind, [t], [html_code(line)]])
-    while stmts and stmts[-1] == 'blank': stmts.pop()
-    out = []
-    for st in stmts:
-        if st == 'blank': out.append(''); continue
-        ind, kos, codes = st
-        for t in kos:
-            out.append(f'<span class="ko">{ind}# {escape(t, quote=False)}</span>')
-        out += codes
-    return '\n'.join(out)
+        if t.startswith('(이어서)'): t = t[len('(이어서)'):].strip()
+        rows.append(row(ind, f'<span class="c">{html_code(body)}</span><span class="ko"># {escape(t, quote=False)}</span>'))
+    while rows and rows[-1] == 'gap': rows.pop()
+    return [GAP if r == 'gap' else r for r in rows]
+
+
+GAP = '<span class="row gap"></span>'
 
 
 def chapter_html(ch):
@@ -137,15 +138,15 @@ def chapter_html(ch):
          f'<p class="scope"><span>{ch["tag"]}</span>{ch["scope"]}</p>']
     nmark, parts, notes = 0, [], []
     for si, (title, items) in enumerate(ch['steps'], 1):
-        if parts: parts.append('')
-        parts.append(f'<span class="sec"># ━━ {si}. {escape(title, quote=False)} ━━</span>')
+        if parts: parts.append(GAP)
+        parts.append(row(0, f'# ━━ {si}. {escape(title, quote=False)} ━━', 'sec'))
         for ii, (code, _read, exp) in enumerate(items):
             nmark += count_marks(code)
-            if ii: parts.append('')
-            parts.append(commented_html(code))
+            if ii: parts.append(GAP)
+            parts += commented_html(code)
             notes.append(f'<li><span class="sn">{si}</span>{exp}</li>')
     h.append('<div class="card">')
-    h.append(f'<pre class="code study"><code>{chr(10).join(parts)}</code></pre>')
+    h.append(f'<pre class="code study"><code>{"".join(parts)}</code></pre>')
     h.append(f'<div class="points"><p class="ph"><b>포인트</b></p><ol>{"".join(notes)}</ol></div>')
     h.append('</div>')
     h.append(f'<p class="go-quiz"><a href="{{{{ \'/bigdata/quiz/\' | relative_url }}}}#{ch["id"]}">{ch["short"]} 빈칸 문제 풀기 ({nmark}개) →</a></p>')
