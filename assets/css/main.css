@@ -663,5 +663,8 @@ pre.code .sec{color:var(--accent);font-weight:700}
 .q .situ b{display:inline-block;margin-right:8px;padding:0 7px;border-radius:6px;font-size:.72rem;font-weight:700;line-height:1.75;color:var(--m-ink);background:var(--m-bg)}
 .q .situ p.req-h{margin-top:8px}
 .q ol.req{margin:0;padding-left:1.4em}
+.q pre .sec{color:var(--accent);font-weight:700}
+.q pre .rq,.q .rq-demo{color:var(--ok);font-weight:500}
+.q pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .q ol.req li{margin:2px 0}
 @media (max-width:520px){.q .situ{padding:10px 14px 8px;font-size:.88rem}}

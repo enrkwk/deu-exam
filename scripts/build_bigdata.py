@@ -189,6 +189,9 @@ POPUP_JS = r"""<script>
 </script>"""
 
 
+CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩'
+
+
 def main():
     # 챕터 순서: Ch11 → Ch12 (챕터 번호 순)
     chapters = [c for c in CHAPTERS if c['short'].startswith('Ch11')] + \
@@ -203,11 +206,18 @@ def main():
         st = STEPS.get(ch['id'])
         if not st or len(st) != len(ch['steps']):
             sys.exit(f'{ch["id"]}: STEPS 개수가 steps와 다름')
-        items = []
+        # 문제도 장 하나 = 예제 프로그램 하나. 단계 제목·상황·요구사항은 코드 안 주석으로 넣는다.
+        hints, lines = [], []
         for si, ((title, its), (situ, req)) in enumerate(zip(ch['steps'], st), 1):
-            hints = []
-            code = blanks.code('\n'.join(c for c, _, _ in its), hints)
-            items.append({'desc': f'{si}. {title}', 'situ': situ, 'req': req, 'code': code, 'hints': hints})
+            if lines: lines.append('')
+            lines.append(f'# ━━ {si}. {title} ━━')
+            lines.append(f'# [상황] {situ}')
+            for ri, r in enumerate(req):
+                lines.append(('# [요구] ' if ri == 0 else '#        ') + CIRCLED[ri] + ' ' + r)
+            lines.append(blanks.code('\n'.join(c for c, _, _ in its), hints))
+        items = [{'desc': f'예제 전체 코드 · 빈칸 {len(hints)}개',
+                  'situ': re.sub(r'<[^>]+>', '', ch['scope']), 'req': [],
+                  'code': '\n'.join(lines), 'hints': hints}]
         sections.append({'id': ch['id'], 'title': f'{ch["short"]} {ch["qtitle"]}', 'items': items})
     if MISSING:
         sys.exit('해석이 없는 줄 (bigdata_study.py LINES에 추가):\n' + '\n'.join(repr(l) for l in MISSING))

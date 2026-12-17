@@ -36,6 +36,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function renderLine(line){
+  // 단계 구분 · 상황/요구사항 주석 줄
+  if(/^# ━━/.test(line)) return `<span class="sec">${esc(line)}</span>`;
+  if(/^# \[(상황|요구)\]|^# {8}/.test(line)) return `<span class="rq">${esc(line)}</span>`;
   // 주석 분리 (문자열 안의 #은 없다고 가정)
   let code=line,cm='';
   const k=line.indexOf('#');
@@ -64,7 +67,7 @@ S.forEach(sec=>{
     const hb=hints&&hints.length?`<button type="button" class="hint-btn" aria-expanded="false">힌트</button>`:'';
     const hl=hb?`<ol class="hints" hidden>${hints.map(([n,m])=>`<li><b>${n}</b>${esc(m)}</li>`).join('')}</ol>`:'';
     // situ: 상황 설명, req: 요구사항 목록 (있으면 코드 위에 표시)
-    const st=situ?`<div class="situ"><p><b>상황</b>${esc(situ)}</p>${req&&req.length?`<p class="req-h"><b>요구사항</b>다음 코드의 빈칸을 채워 완성하시오.</p><ol class="req">${req.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}</div>`:'';
+    const st=situ?`<div class="situ"><p><b>상황</b>${esc(situ)}</p><p class="req-h"><b>요구사항</b>${req&&req.length?`다음 코드의 빈칸을 채워 완성하시오.</p><ol class="req">${req.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:`코드 안 단계마다 적힌 <span class="rq-demo">[상황] · [요구]</span> 주석대로 빈칸을 채워 프로그램을 완성하시오.</p>`}</div>`:'';
     d.innerHTML=`<p><span>${qn}</span>${esc(desc)}${hb}</p>${st}<pre>${code.split('\n').map(renderLine).join('\n')}</pre>${hl}`;
     s.appendChild(d);
   });

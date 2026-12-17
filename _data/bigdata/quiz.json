@@ -680,14 +680,10 @@
    "title": "Ch11-2① 와인 경작자 분류 (K-NN · 랜덤 포레스트)",
    "items": [
     {
-     "desc": "1. 와인 데이터 확인 (11-1)",
-     "situ": "사이킷런에 들어 있는 와인 데이터(178개, 특성 13개, 경작자 3종류)로 와인을 만든 경작자를 맞히는 분류를 하려고 한다. 먼저 데이터를 불러와 어떤 데이터인지 확인해야 한다.",
-     "req": [
-      "사이킷런의 데이터 모음 모듈에서 와인 데이터를 불러오는 함수를 가져올 것",
-      "와인 데이터를 불러와 wine에 담을 것",
-      "데이터에 딸린 설명문을 출력할 것"
-     ],
-     "code": "from sklearn.[[1]] import [[2]]\nwine = load_wine()\nprint(wine.[[3]])",
+     "desc": "예제 전체 코드 · 빈칸 36개",
+     "situ": "사이킷런 와인 데이터(178개, 특성 13, 클래스 3)를 표로 만들어 7:3으로 나누고, K-NN(72.2%)과 특성 3개를 뺀 랜덤 포레스트(96.3%)로 경작자를 분류합니다.",
+     "req": [],
+     "code": "# ━━ 1. 와인 데이터 확인 (11-1) ━━\n# [상황] 사이킷런에 들어 있는 와인 데이터(178개, 특성 13개, 경작자 3종류)로 와인을 만든 경작자를 맞히는 분류를 하려고 한다. 먼저 데이터를 불러와 어떤 데이터인지 확인해야 한다.\n# [요구] ① 사이킷런의 데이터 모음 모듈에서 와인 데이터를 불러오는 함수를 가져올 것\n#        ② 와인 데이터를 불러와 wine에 담을 것\n#        ③ 데이터에 딸린 설명문을 출력할 것\nfrom sklearn.[[1]] import [[2]]\nwine = load_wine()\nprint(wine.[[3]])\n\n# ━━ 2. 원시 데이터 → 학습 데이터 (11-2) ━━\n# [상황] 불러온 와인 데이터는 넘파이 배열이라 보기 어렵다. 판다스 표로 바꿔 특성과 정답을 한눈에 보려고 한다.\n# [요구] ① wine에서 특성 배열과 레이블(정답) 배열을 각각 꺼낼 것\n#        ② 특성 배열을 값으로, 특성 이름을 열 이름으로 하는 표 df_wine을 만들 것\n#        ③ 표에 label 열을 추가해 레이블을 넣을 것\nimport pandas as pd\nimport numpy as np\n\nwine_feature = wine.[[4]]\nwine_label = wine.[[5]]\n\ndf_wine = pd.DataFrame([[6]]wine_feature, columns=[wine.[[7]]])\ndf_wine['label'] = wine_label\ndf_wine\n\n# ━━ 3. 학습 / 테스트 분할 (11-3) ━━\n# [상황] 모델이 처음 보는 데이터로 성능을 평가하려면 학습에 쓰지 않은 테스트 데이터를 따로 떼어 두어야 한다.\n# [요구] ① label 열의 자료형을 정수로 바꿀 것\n#        ② 사이킷런의 분할 함수를 이용해 표를 학습 70% / 테스트 30%로 나눌 것\n#        ③ 실행할 때마다 같은 결과가 나오도록 난수를 0으로 고정할 것\n#        ④ 경작자 3종류가 학습과 테스트에 같은 비율로 들어가게 할 것\n#        ⑤ 나눈 표에서 앞 13열은 특성(X), 나머지 열은 레이블(Y)로 자를 것\nfrom sklearn.[[8]] import [[9]]\n\ndf_wine = df_wine.[[10]]({'label':'int'})\ntrain, test = train_test_split(df_wine, [[11]]0.3, [[12]]0,\n                               [[13]]df_wine['label'])\n\ntrain_X = train[train.columns[[[14]]]]\ntrain_Y = train[train.columns[[[15]]]]\n\ntest_X = test[test.columns[:13]]\ntest_Y = test[test.columns[13:]]\n\n# ━━ 4. K-NN 분류 (11-4) ━━\n# [상황] 나눈 데이터로 가장 가까운 이웃 몇 개의 다수결로 분류하는 알고리즘(K-NN)을 써 보려고 한다.\n# [요구] ① 이웃 기반 분류기와 평가 함수 모음을 가져올 것\n#        ② 분류 모델을 만들어 학습 데이터로 학습시킬 것\n#        ③ 테스트 특성으로 예측한 뒤, 예측과 실제 레이블을 비교한 정확도를 출력할 것\nfrom sklearn.[[16]] import [[17]]\nfrom sklearn import [[18]]\n\n#학습하기\nmodel = KNeighborsClassifier()\nmodel.[[19]](train_X, train_Y)\n\n#테스트와 평가하기\npred_knn = model.[[20]](test_X)\nprint('KNN 알고리즘 분류 정확도:', metrics.[[21]](pred_knn, test_Y))\n\n# ━━ 5. 특성 관계 시각화 (11-5) ━━\n# [상황] K-NN 정확도가 72% 정도로 낮다. 어떤 특성이 경작자를 잘 구분하는지 그림으로 확인하려고 한다.\n# [요구] ① 분석용 특성 표를 하나 더 만들 것\n#        ② 레이블을 범주형 자료로 바꾸고 0·1·2를 class_0·1·2 이름으로 바꿀 것\n#        ③ 특성 4개를 두 개씩 짝지은 산점도 묶음을 레이블별 색으로 그릴 것\nimport seaborn as sns\n\ndf_analysis = pd.DataFrame(wine.data, columns=wine.feature_names)\nwine_class = pd.[[22]](wine.target, [[23]]'category')\nwine_class = wine_class.[[24]].[[25]](wine.[[26]])\ndf_analysis['label'] = wine_class\n\nsns.[[27]]([[28]]['alcohol', 'alcalinity_of_ash', 'total_phenols', 'flavanoids'],\\\n             hue='label', data=df_analysis)\n\n# ━━ 6. 랜덤 포레스트 분류 (11-6) ━━\n# [상황] 그림으로 보니 구분에 방해되는 특성이 있다. 이 특성들을 빼고 트리 여러 개의 다수결 알고리즘(랜덤 포레스트)으로 다시 분류하려고 한다.\n# [요구] ① 트리 여러 개를 쓰는 앙상블 분류기를 가져올 것\n#        ② 중요도가 낮은 특성 3개 열을 열 방향으로 지울 것\n#        ③ 다시 7:3으로 나누고, 남은 특성 수에 맞춰 특성과 레이블을 자를 것\n#        ④ 트리 3개짜리 모델로 학습·예측하고 정확도를 출력할 것\nfrom sklearn.[[29]] import [[30]]\n\ndf_wine_proc = df_wine.[[31]]([[32]]['alcalinity_of_ash', 'total_phenols',\n                                    'proanthocyanins'], [[33]]1)\ndf_wine_proc = df_wine_proc.astype({'label':'int'})\n\ntrain, test = train_test_split(df_wine_proc, test_size=0.3, random_state=0,\\\n                               stratify=df_wine_proc['label'])\ntrain_X=train[train.columns[[[34]]]]\ntrain_Y=train[train.columns[[[35]]]]\ntest_X=test[test.columns[:10]]\ntest_Y=test[test.columns[10:]]\nmodel = RandomForestClassifier([[36]]3)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\nprint('랜덤 포레스트 알고리즘 분류 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
      "hints": [
       [
        1,
@@ -700,19 +696,7 @@
       [
        3,
        "데이터 설명 글 (속성, 대문자)"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 원시 데이터 → 학습 데이터 (11-2)",
-     "situ": "불러온 와인 데이터는 넘파이 배열이라 보기 어렵다. 판다스 표로 바꿔 특성과 정답을 한눈에 보려고 한다.",
-     "req": [
-      "wine에서 특성 배열과 레이블(정답) 배열을 각각 꺼낼 것",
-      "특성 배열을 값으로, 특성 이름을 열 이름으로 하는 표 df_wine을 만들 것",
-      "표에 label 열을 추가해 레이블을 넣을 것"
-     ],
-     "code": "import pandas as pd\nimport numpy as np\n\nwine_feature = wine.[[4]]\nwine_label = wine.[[5]]\n\ndf_wine = pd.DataFrame([[6]]wine_feature, columns=[wine.[[7]]])\ndf_wine['label'] = wine_label\ndf_wine",
-     "hints": [
+      ],
       [
        4,
        "특성 넘파이 배열"
@@ -728,21 +712,7 @@
       [
        7,
        "특성 이름 13개"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 학습 / 테스트 분할 (11-3)",
-     "situ": "모델이 처음 보는 데이터로 성능을 평가하려면 학습에 쓰지 않은 테스트 데이터를 따로 떼어 두어야 한다.",
-     "req": [
-      "label 열의 자료형을 정수로 바꿀 것",
-      "사이킷런의 분할 함수를 이용해 표를 학습 70% / 테스트 30%로 나눌 것",
-      "실행할 때마다 같은 결과가 나오도록 난수를 0으로 고정할 것",
-      "경작자 3종류가 학습과 테스트에 같은 비율로 들어가게 할 것",
-      "나눈 표에서 앞 13열은 특성(X), 나머지 열은 레이블(Y)로 자를 것"
-     ],
-     "code": "from sklearn.[[8]] import [[9]]\n\ndf_wine = df_wine.[[10]]({'label':'int'})\ntrain, test = train_test_split(df_wine, [[11]]0.3, [[12]]0,\n                               [[13]]df_wine['label'])\n\ntrain_X = train[train.columns[[[14]]]]\ntrain_Y = train[train.columns[[[15]]]]\n\ntest_X = test[test.columns[:13]]\ntest_Y = test[test.columns[13:]]",
-     "hints": [
+      ],
       [
        8,
        "데이터 나누기·검증 모듈"
@@ -774,19 +744,7 @@
       [
        15,
        "13번 열부터 끝 = 레이블"
-      ]
-     ]
-    },
-    {
-     "desc": "4. K-NN 분류 (11-4)",
-     "situ": "나눈 데이터로 가장 가까운 이웃 몇 개의 다수결로 분류하는 알고리즘(K-NN)을 써 보려고 한다.",
-     "req": [
-      "이웃 기반 분류기와 평가 함수 모음을 가져올 것",
-      "분류 모델을 만들어 학습 데이터로 학습시킬 것",
-      "테스트 특성으로 예측한 뒤, 예측과 실제 레이블을 비교한 정확도를 출력할 것"
-     ],
-     "code": "from sklearn.[[16]] import [[17]]\nfrom sklearn import [[18]]\n\n#학습하기\nmodel = KNeighborsClassifier()\nmodel.[[19]](train_X, train_Y)\n\n#테스트와 평가하기\npred_knn = model.[[20]](test_X)\nprint('KNN 알고리즘 분류 정확도:', metrics.[[21]](pred_knn, test_Y))",
-     "hints": [
+      ],
       [
        16,
        "K-NN 모듈 (복수형)"
@@ -810,19 +768,7 @@
       [
        21,
        "정확도 (맞힌 비율)"
-      ]
-     ]
-    },
-    {
-     "desc": "5. 특성 관계 시각화 (11-5)",
-     "situ": "K-NN 정확도가 72% 정도로 낮다. 어떤 특성이 경작자를 잘 구분하는지 그림으로 확인하려고 한다.",
-     "req": [
-      "분석용 특성 표를 하나 더 만들 것",
-      "레이블을 범주형 자료로 바꾸고 0·1·2를 class_0·1·2 이름으로 바꿀 것",
-      "특성 4개를 두 개씩 짝지은 산점도 묶음을 레이블별 색으로 그릴 것"
-     ],
-     "code": "import seaborn as sns\n\ndf_analysis = pd.DataFrame(wine.data, columns=wine.feature_names)\nwine_class = pd.[[22]](wine.target, [[23]]'category')\nwine_class = wine_class.[[24]].[[25]](wine.[[26]])\ndf_analysis['label'] = wine_class\n\nsns.[[27]]([[28]]['alcohol', 'alcalinity_of_ash', 'total_phenols', 'flavanoids'],\\\n             hue='label', data=df_analysis)",
-     "hints": [
+      ],
       [
        22,
        "열 하나짜리 1차원 데이터"
@@ -850,20 +796,7 @@
       [
        28,
        "그릴 특성(열) 목록"
-      ]
-     ]
-    },
-    {
-     "desc": "6. 랜덤 포레스트 분류 (11-6)",
-     "situ": "그림으로 보니 구분에 방해되는 특성이 있다. 이 특성들을 빼고 트리 여러 개의 다수결 알고리즘(랜덤 포레스트)으로 다시 분류하려고 한다.",
-     "req": [
-      "트리 여러 개를 쓰는 앙상블 분류기를 가져올 것",
-      "중요도가 낮은 특성 3개 열을 열 방향으로 지울 것",
-      "다시 7:3으로 나누고, 남은 특성 수에 맞춰 특성과 레이블을 자를 것",
-      "트리 3개짜리 모델로 학습·예측하고 정확도를 출력할 것"
-     ],
-     "code": "from sklearn.[[29]] import [[30]]\n\ndf_wine_proc = df_wine.[[31]]([[32]]['alcalinity_of_ash', 'total_phenols',\n                                    'proanthocyanins'], [[33]]1)\ndf_wine_proc = df_wine_proc.astype({'label':'int'})\n\ntrain, test = train_test_split(df_wine_proc, test_size=0.3, random_state=0,\\\n                               stratify=df_wine_proc['label'])\ntrain_X=train[train.columns[[[34]]]]\ntrain_Y=train[train.columns[[[35]]]]\ntest_X=test[test.columns[:10]]\ntest_Y=test[test.columns[10:]]\nmodel = RandomForestClassifier([[36]]3)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\nprint('랜덤 포레스트 알고리즘 분류 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
-     "hints": [
+      ],
       [
        29,
        "여러 모델을 묶는 모듈"
@@ -905,13 +838,10 @@
    "title": "Ch11-2② 화이트 / 레드 이진분류 (SVM · 랜덤 포레스트)",
    "items": [
     {
-     "desc": "1. 데이터프레임 생성 (11-7)",
-     "situ": "UCI 저장소의 와인 품질 데이터(화이트 4,898개 · 레드 1,599개, 성분 11개 + 등급 quality)로 화이트와인과 레드와인을 구분하는 이진분류를 하려고 한다. 데이터는 인터넷 주소의 CSV 파일이다.",
-     "req": [
-      "판다스로 화이트와인 CSV와 레드와인 CSV를 각각 읽어 표로 만들 것",
-      "이 파일은 값이 쉼표가 아니라 세미콜론으로 구분되어 있음에 주의할 것"
-     ],
-     "code": "import numpy as np\nimport pandas as pd\ndf_white = pd.[[37]]('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n                        /wine-quality/winequality-white.csv', [[38]]';')\ndf_red = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n                      /wine-quality/winequality-red.csv', sep=';')\n\ndf_white",
+     "desc": "예제 전체 코드 · 빈칸 14개",
+     "situ": "UCI 보관소의 와인 품질 데이터(화이트 4,898 + 레드 1,599 = 6,497행)에 class 레이블(화이트 1 · 레드 0)을 붙여 합치고 SVM(98.46%)과 랜덤 포레스트(99.2%)로 이진분류, classification_report로 정밀도·재현율·F1까지 봅니다.",
+     "req": [],
+     "code": "# ━━ 1. 데이터프레임 생성 (11-7) ━━\n# [상황] UCI 저장소의 와인 품질 데이터(화이트 4,898개 · 레드 1,599개, 성분 11개 + 등급 quality)로 화이트와인과 레드와인을 구분하는 이진분류를 하려고 한다. 데이터는 인터넷 주소의 CSV 파일이다.\n# [요구] ① 판다스로 화이트와인 CSV와 레드와인 CSV를 각각 읽어 표로 만들 것\n#        ② 이 파일은 값이 쉼표가 아니라 세미콜론으로 구분되어 있음에 주의할 것\nimport numpy as np\nimport pandas as pd\ndf_white = pd.[[37]]('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n                        /wine-quality/winequality-white.csv', [[38]]';')\ndf_red = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n                      /wine-quality/winequality-red.csv', sep=';')\n\ndf_white\n\n# ━━ 2. 레이블 열 추가 · 병합 (11-8, 11-9) ━━\n# [상황] 두 표에는 어느 쪽 와인인지 알려 주는 정답 열이 없다. 정답 열을 붙인 뒤 하나의 표로 합쳐야 한다.\n# [요구] ① 화이트와인 표에는 class 열에 1을, 레드와인 표에는 0을 넣을 것\n#        ② 두 표를 위아래로 이어 붙일 것\ndf_white['class'] = [[39]]\ndf_red['class'] = [[40]]\n\ndf_wine_category = pd.[[41]]([df_white, df_red])\n\n# ━━ 3. 학습 데이터 분할 (11-10) ━━\n# [상황] 합친 표를 학습용과 테스트용으로 나누려고 한다.\n# [요구] ① class 열을 정수로 바꿀 것\n#        ② class 비율을 유지하며 7:3으로 나눌 것 (난수 0)\n#        ③ 앞 12열은 특성, 나머지(class)는 레이블로 자를 것\nfrom sklearn.model_selection import train_test_split\n\ndf_wine_category = df_wine_category.astype({'class':'int'})\ntrain, test = train_test_split(df_wine_category, test_size=0.3, random_state=0,\\\n                               stratify=df_wine_category['class'])\n\ntrain_X = train[train.columns[[[42]]]]\ntrain_Y = train[train.columns[[[43]]]]\ntest_X = test[test.columns[:12]]\ntest_Y = test[test.columns[12:]]\n\ntrain_X\n\n# ━━ 4. 라이브러리 (11-11) ━━\n# [상황] 이진분류에 쓸 알고리즘과 평가 도구를 준비한다. 정확도뿐 아니라 정밀도·재현율·F1까지 보려고 한다.\n# [요구] ① 서포트 벡터 머신 패키지를 가져올 것\n#        ② 정밀도·재현율·F1을 표로 보여 주는 함수와 F1 점수 함수를 가져올 것\nfrom sklearn import [[44]]\nfrom sklearn import metrics\nfrom sklearn.metrics import [[45]]\nfrom sklearn.metrics import [[46]]\n\n# ━━ 5. SVM 이진분류 (11-12) ━━\n# [상황] 두 클래스를 경계로 나누는 서포트 벡터 머신(SVM)으로 화이트/레드를 분류하려고 한다.\n# [요구] ① 직선 경계를 쓰고 C와 gamma를 0.1로 정한 SVM 분류 모델을 만들 것\n#        ② 학습·예측한 뒤 정확도와 분류 리포트를 출력할 것\nmodel = svm.[[47]]([[48]]'linear', [[49]]0.1, [[50]]0.1)\nmodel.fit(train_X, train_Y)\npred_SVM = model.predict(test_X)\n\nprint('SVM 알고리즘 분류 정확도:', metrics.accuracy_score(pred_SVM, test_Y))\nprint(classification_report(pred_SVM, test_Y))\n\n# ━━ 6. 랜덤 포레스트 이진분류 (11-13) ━━\n# [상황] 같은 데이터를 랜덤 포레스트로도 분류해 SVM과 비교하려고 한다.\n# [요구] ① 트리 10개짜리 랜덤 포레스트로 학습·예측할 것\n#        ② 정확도와 분류 리포트를 출력할 것\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=10)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\n\nprint('Random Forest 알고리즘 분류 정확도:', metrics.accuracy_score(pred_RF,test_Y))\nprint(classification_report(pred_RF,test_Y))",
      "hints": [
       [
        37,
@@ -920,18 +850,7 @@
       [
        38,
        "열 구분 문자 (기본은 쉼표)"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 레이블 열 추가 · 병합 (11-8, 11-9)",
-     "situ": "두 표에는 어느 쪽 와인인지 알려 주는 정답 열이 없다. 정답 열을 붙인 뒤 하나의 표로 합쳐야 한다.",
-     "req": [
-      "화이트와인 표에는 class 열에 1을, 레드와인 표에는 0을 넣을 것",
-      "두 표를 위아래로 이어 붙일 것"
-     ],
-     "code": "df_white['class'] = [[39]]\ndf_red['class'] = [[40]]\n\ndf_wine_category = pd.[[41]]([df_white, df_red])",
-     "hints": [
+      ],
       [
        39,
        "화이트와인 레이블 값"
@@ -943,19 +862,7 @@
       [
        41,
        "표 여러 개를 위아래로 이어 붙이기"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 학습 데이터 분할 (11-10)",
-     "situ": "합친 표를 학습용과 테스트용으로 나누려고 한다.",
-     "req": [
-      "class 열을 정수로 바꿀 것",
-      "class 비율을 유지하며 7:3으로 나눌 것 (난수 0)",
-      "앞 12열은 특성, 나머지(class)는 레이블로 자를 것"
-     ],
-     "code": "from sklearn.model_selection import train_test_split\n\ndf_wine_category = df_wine_category.astype({'class':'int'})\ntrain, test = train_test_split(df_wine_category, test_size=0.3, random_state=0,\\\n                               stratify=df_wine_category['class'])\n\ntrain_X = train[train.columns[[[42]]]]\ntrain_Y = train[train.columns[[[43]]]]\ntest_X = test[test.columns[:12]]\ntest_Y = test[test.columns[12:]]\n\ntrain_X",
-     "hints": [
+      ],
       [
        42,
        "특성 12개"
@@ -963,18 +870,7 @@
       [
        43,
        "12번 열(class) = 레이블"
-      ]
-     ]
-    },
-    {
-     "desc": "4. 라이브러리 (11-11)",
-     "situ": "이진분류에 쓸 알고리즘과 평가 도구를 준비한다. 정확도뿐 아니라 정밀도·재현율·F1까지 보려고 한다.",
-     "req": [
-      "서포트 벡터 머신 패키지를 가져올 것",
-      "정밀도·재현율·F1을 표로 보여 주는 함수와 F1 점수 함수를 가져올 것"
-     ],
-     "code": "from sklearn import [[44]]\nfrom sklearn import metrics\nfrom sklearn.metrics import [[45]]\nfrom sklearn.metrics import [[46]]",
-     "hints": [
+      ],
       [
        44,
        "서포트 벡터 머신 모듈"
@@ -986,18 +882,7 @@
       [
        46,
        "F1 점수 (정밀도·재현율 조화평균)"
-      ]
-     ]
-    },
-    {
-     "desc": "5. SVM 이진분류 (11-12)",
-     "situ": "두 클래스를 경계로 나누는 서포트 벡터 머신(SVM)으로 화이트/레드를 분류하려고 한다.",
-     "req": [
-      "직선 경계를 쓰고 C와 gamma를 0.1로 정한 SVM 분류 모델을 만들 것",
-      "학습·예측한 뒤 정확도와 분류 리포트를 출력할 것"
-     ],
-     "code": "model = svm.[[47]]([[48]]'linear', [[49]]0.1, [[50]]0.1)\nmodel.fit(train_X, train_Y)\npred_SVM = model.predict(test_X)\n\nprint('SVM 알고리즘 분류 정확도:', metrics.accuracy_score(pred_SVM, test_Y))\nprint(classification_report(pred_SVM, test_Y))",
-     "hints": [
+      ],
       [
        47,
        "SVM 분류 모델"
@@ -1015,16 +900,6 @@
        "한 데이터의 영향 범위 (rbf 등 비선형 커널에서 의미)"
       ]
      ]
-    },
-    {
-     "desc": "6. 랜덤 포레스트 이진분류 (11-13)",
-     "situ": "같은 데이터를 랜덤 포레스트로도 분류해 SVM과 비교하려고 한다.",
-     "req": [
-      "트리 10개짜리 랜덤 포레스트로 학습·예측할 것",
-      "정확도와 분류 리포트를 출력할 것"
-     ],
-     "code": "from sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=10)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\n\nprint('Random Forest 알고리즘 분류 정확도:', metrics.accuracy_score(pred_RF,test_Y))\nprint(classification_report(pred_RF,test_Y))",
-     "hints": []
     }
    ]
   },
@@ -1033,14 +908,10 @@
    "title": "Ch11-3① 와인 등급 예측 (다중 선형 회귀 · 랜덤 포레스트)",
    "items": [
     {
-     "desc": "1. 레이블 분포 확인 (11-14)",
-     "situ": "UCI 저장소의 와인 품질 데이터(화이트 4,898개 · 레드 1,599개, 성분 11개 + 등급 quality)를 합쳐 성분으로 와인 등급(quality, 3~9)을 예측하려고 한다. 먼저 등급이 어떻게 분포하는지 봐야 한다.",
-     "req": [
-      "인터랙티브 차트 라이브러리를 가져올 것",
-      "화이트·레드 CSV를 읽어 하나의 표로 이어 붙일 것",
-      "quality 열의 분포를 히스토그램으로 그릴 것"
-     ],
-     "code": "import numpy as np\nimport pandas as pd\nimport [[51]] as [[52]]\ndf_white = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n/wine-quality/winequality-white.csv', sep=';')\ndf_red = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n/wine-quality/winequality-red.csv', sep=';')\ndf_wine_predic = pd.concat([df_white, df_red])\npx.[[53]](df_wine_predic.quality)",
+     "desc": "예제 전체 코드 · 빈칸 18개",
+     "situ": "화이트+레드 와인을 합쳐 특성 11개로 품질(quality, 3~9)을 예측합니다. 레이블 분포(히스토그램)·상관관계(히트맵)를 보고, 다중 선형 회귀(46%)와 랜덤 포레스트(66%)를 비교합니다.",
+     "req": [],
+     "code": "# ━━ 1. 레이블 분포 확인 (11-14) ━━\n# [상황] UCI 저장소의 와인 품질 데이터(화이트 4,898개 · 레드 1,599개, 성분 11개 + 등급 quality)를 합쳐 성분으로 와인 등급(quality, 3~9)을 예측하려고 한다. 먼저 등급이 어떻게 분포하는지 봐야 한다.\n# [요구] ① 인터랙티브 차트 라이브러리를 가져올 것\n#        ② 화이트·레드 CSV를 읽어 하나의 표로 이어 붙일 것\n#        ③ quality 열의 분포를 히스토그램으로 그릴 것\nimport numpy as np\nimport pandas as pd\nimport [[51]] as [[52]]\ndf_white = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n/wine-quality/winequality-white.csv', sep=';')\ndf_red = pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases\\\n/wine-quality/winequality-red.csv', sep=';')\ndf_wine_predic = pd.concat([df_white, df_red])\npx.[[53]](df_wine_predic.quality)\n\n# ━━ 2. 특성 히트맵 (11-15) ━━\n# [상황] 어떤 성분이 등급과 관계가 큰지 알아보려고 한다.\n# [요구] ① 열끼리의 상관계수 표를 구할 것\n#        ② 그 표를 색 지도로 그리되, 칸마다 숫자를 글자 크기 6으로 표시할 것\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\nax = sns.[[54]](df_wine_predic.[[55]](), [[56]]True, [[57]]{'size':6})\nplt.show()\n\n# ━━ 3. 테스트 데이터 분할 (11-16) ━━\n# [상황] 회귀 공식에 열 이름을 그대로 쓰려면 이름에 공백이 없어야 한다. 그다음 학습·테스트로 나눈다.\n# [요구] ① 열 이름의 공백을 밑줄로 바꿀 것\n#        ② 등급 비율을 유지하며 7:3으로 나눌 것 (난수 0)\n#        ③ 앞 11열은 특성, 11번 열(quality)은 레이블로 자를 것\nfrom sklearn.model_selection import train_test_split\n\ndf_wine_predic.columns = df_wine_predic.columns.[[58]].[[59]](' ', '_')\ntrain, test = train_test_split(df_wine_predic, test_size=0.3, random_state=0,\n                               stratify=df_wine_predic['quality'])\n\ntrain_X = train[train.columns[[[60]]]]\ntrain_Y = train[train.columns[[[61]]]]\ntest_X = test[test.columns[:11]]\ntest_Y = test[test.columns[11:]]\n\n# ━━ 4. 다중 선형 회귀 학습 · 예측 (11-17, 11-18) ━━\n# [상황] 등급을 성분 11개의 1차식으로 설명하는 다중 선형 회귀로 예측하려고 한다.\n# [요구] ① 문자열 공식으로 회귀하는 통계 패키지에서 최소자승법 함수를 가져올 것\n#        ② ‘quality를 성분 11개로 설명한다’는 회귀 공식을 문자열로 쓸 것\n#        ③ 학습 데이터로 회귀 모형을 학습할 것\n#        ④ 테스트 데이터의 등급을 예측해 출력한 뒤 정수로 바꿀 것\nfrom [[62]].[[63]].api import [[64]], glm\nreg_form = 'quality [[65]] fixed_acidity + volatile_acidity + citric_acid\\\n            + residual_sugar + chlorides + free_sulfur_dioxide\\\n            + total_sulfur_dioxide + density + pH + sulphates + alcohol'\nreg_result = ols(reg_form, data=train).[[66]]()\nreg_predict = reg_result.[[67]](test)\nprint(reg_predict)\nreg_predict = reg_predict.astype('[[68]]')\n\n# ━━ 5. 정확도 비교 (11-19, 11-20) ━━\n# [상황] 회귀 예측이 얼마나 맞는지 확인하고, 랜덤 포레스트와 비교하려고 한다.\n# [요구] ① 정수로 바꾼 회귀 예측과 실제 등급을 비교해 정확도를 출력할 것\n#        ② 트리 100개짜리 랜덤 포레스트로 같은 등급을 예측해 정확도를 출력할 것\nfrom sklearn import metrics\nprint('다중 선형회귀 알고리즘 예측 정확도:', metrics.accuracy_score(reg_predict,test_Y))\nfrom sklearn.ensemble import RandomForestClassifier\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\nprint('랜덤 포레스트 알고리즘 예측 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
      "hints": [
       [
        51,
@@ -1053,18 +924,7 @@
       [
        53,
        "플롯리 히스토그램 (값별 개수)"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 특성 히트맵 (11-15)",
-     "situ": "어떤 성분이 등급과 관계가 큰지 알아보려고 한다.",
-     "req": [
-      "열끼리의 상관계수 표를 구할 것",
-      "그 표를 색 지도로 그리되, 칸마다 숫자를 글자 크기 6으로 표시할 것"
-     ],
-     "code": "import matplotlib.pyplot as plt\nimport seaborn as sns\n\nax = sns.[[54]](df_wine_predic.[[55]](), [[56]]True, [[57]]{'size':6})\nplt.show()",
-     "hints": [
+      ],
       [
        54,
        "값을 색으로 나타낸 표 (히트맵)"
@@ -1080,19 +940,7 @@
       [
        57,
        "칸 숫자 글자 설정 (크기 6)"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 테스트 데이터 분할 (11-16)",
-     "situ": "회귀 공식에 열 이름을 그대로 쓰려면 이름에 공백이 없어야 한다. 그다음 학습·테스트로 나눈다.",
-     "req": [
-      "열 이름의 공백을 밑줄로 바꿀 것",
-      "등급 비율을 유지하며 7:3으로 나눌 것 (난수 0)",
-      "앞 11열은 특성, 11번 열(quality)은 레이블로 자를 것"
-     ],
-     "code": "from sklearn.model_selection import train_test_split\n\ndf_wine_predic.columns = df_wine_predic.columns.[[58]].[[59]](' ', '_')\ntrain, test = train_test_split(df_wine_predic, test_size=0.3, random_state=0,\n                               stratify=df_wine_predic['quality'])\n\ntrain_X = train[train.columns[[[60]]]]\ntrain_Y = train[train.columns[[[61]]]]\ntest_X = test[test.columns[:11]]\ntest_Y = test[test.columns[11:]]",
-     "hints": [
+      ],
       [
        58,
        "문자열 전용 기능 (열 이름·값 전체에 적용)"
@@ -1108,20 +956,7 @@
       [
        61,
        "11번 열(quality) = 레이블"
-      ]
-     ]
-    },
-    {
-     "desc": "4. 다중 선형 회귀 학습 · 예측 (11-17, 11-18)",
-     "situ": "등급을 성분 11개의 1차식으로 설명하는 다중 선형 회귀로 예측하려고 한다.",
-     "req": [
-      "문자열 공식으로 회귀하는 통계 패키지에서 최소자승법 함수를 가져올 것",
-      "‘quality를 성분 11개로 설명한다’는 회귀 공식을 문자열로 쓸 것",
-      "학습 데이터로 회귀 모형을 학습할 것",
-      "테스트 데이터의 등급을 예측해 출력한 뒤 정수로 바꿀 것"
-     ],
-     "code": "from [[62]].[[63]].api import [[64]], glm\nreg_form = 'quality [[65]] fixed_acidity + volatile_acidity + citric_acid\\\n            + residual_sugar + chlorides + free_sulfur_dioxide\\\n            + total_sulfur_dioxide + density + pH + sulphates + alcohol'\nreg_result = ols(reg_form, data=train).[[66]]()\nreg_predict = reg_result.[[67]](test)\nprint(reg_predict)\nreg_predict = reg_predict.astype('[[68]]')",
-     "hints": [
+      ],
       [
        62,
        "통계 모델 라이브러리"
@@ -1151,16 +986,6 @@
        "정수 (소수점 버림 6.7 → 6)"
       ]
      ]
-    },
-    {
-     "desc": "5. 정확도 비교 (11-19, 11-20)",
-     "situ": "회귀 예측이 얼마나 맞는지 확인하고, 랜덤 포레스트와 비교하려고 한다.",
-     "req": [
-      "정수로 바꾼 회귀 예측과 실제 등급을 비교해 정확도를 출력할 것",
-      "트리 100개짜리 랜덤 포레스트로 같은 등급을 예측해 정확도를 출력할 것"
-     ],
-     "code": "from sklearn import metrics\nprint('다중 선형회귀 알고리즘 예측 정확도:', metrics.accuracy_score(reg_predict,test_Y))\nfrom sklearn.ensemble import RandomForestClassifier\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\nprint('랜덤 포레스트 알고리즘 예측 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
-     "hints": []
     }
    ]
   },
@@ -1169,13 +994,10 @@
    "title": "Ch11-3② 인공신경망 (keras)",
    "items": [
     {
-     "desc": "1. 케라스 라이브러리 (11-21)",
-     "situ": "와인 성분 11개로 등급(3~9, 7종류)을 인공신경망으로 예측하려고 한다. 먼저 케라스에서 신경망 부품을 가져온다.",
-     "req": [
-      "층을 순서대로 쌓는 모형 틀을 가져올 것",
-      "앞뒤 뉴런이 모두 연결된 층을 가져올 것"
-     ],
-     "code": "from [[69]].[[70]] import [[71]]\nfrom keras.[[72]] import [[73]]",
+     "desc": "예제 전체 코드 · 빈칸 28개",
+     "situ": "케라스 Sequential에 Dense 층 5개(입력 64 → 은닉 32 · 16 · 8 → 출력 7)를 쌓고, 레이블을 원핫 인코딩해 500번 학습한 뒤 평가합니다 (테스트 약 55%).",
+     "req": [],
+     "code": "# ━━ 1. 케라스 라이브러리 (11-21) ━━\n# [상황] 와인 성분 11개로 등급(3~9, 7종류)을 인공신경망으로 예측하려고 한다. 먼저 케라스에서 신경망 부품을 가져온다.\n# [요구] ① 층을 순서대로 쌓는 모형 틀을 가져올 것\n#        ② 앞뒤 뉴런이 모두 연결된 층을 가져올 것\nfrom [[69]].[[70]] import [[71]]\nfrom keras.[[72]] import [[73]]\n\n# ━━ 2. 틀 정의와 입력층 (11-22) ━━\n# [상황] 신경망의 틀을 만들고 첫 번째 층(입력층)을 연결한다. 첫 층은 입력 데이터가 특성 몇 개인지 알아야 한다.\n# [요구] ① 빈 모형 틀을 만들 것\n#        ② 뉴런 64개, 특성 11개를 입력받고, 활성화 함수 ReLU인 층을 연결할 것\nmodel = Sequential()\nmodel.[[74]](Dense([[75]], [[76]][[77]], [[78]]'[[79]]'))\n\n# ━━ 3. 은닉층 (11-23) ━━\n# [상황] 입력층 뒤에 은닉층을 쌓는다. 뉴런 수는 입력층보다 작게, 클래스 수보다는 크게 한다.\n# [요구] ① 뉴런 32개, 16개, 8개인 ReLU 층을 차례로 연결할 것\nmodel.add(Dense(32, activation='relu'))\nmodel.add(Dense(16, activation='relu'))\nmodel.add(Dense(8, activation='relu'))\n\n# ━━ 4. 출력층 · 구조 확인 (11-24) ━━\n# [상황] 마지막 층(출력층)은 등급마다 확률을 내야 한다.\n# [요구] ① 등급 수만큼 뉴런을 두고, 확률의 합이 1이 되는 활성화 함수를 쓸 것\n#        ② 모형의 층 구조와 파라미터 수를 출력할 것\nmodel.add(Dense([[80]], activation = '[[81]]'))\nmodel.[[82]]()\n\n# ━━ 5. 컴파일 (11-25) ━━\n# [상황] 설계한 신경망을 실제로 학습할 수 있게 만든다(컴파일).\n# [요구] ① 다중분류용 손실 함수를 쓸 것\n#        ② adam 최적화를 쓸 것\n#        ③ 성능 지표는 정확도로 할 것\nmodel.[[83]]([[84]]'[[85]]', [[86]]'[[87]]', [[88]]['accuracy'])\n\n# ━━ 6. 원핫 인코딩 (11-26) ━━\n# [상황] 출력층이 등급마다 확률을 내므로 정답도 ‘해당 등급만 1, 나머지는 0’인 모양(원핫)으로 바꿔야 한다.\n# [요구] ① 레이블을 0부터 번호로 바꾸는 인코더와 원핫 변환 도구를 가져올 것\n#        ② 학습 레이블로 번호 기준을 만들 것\n#        ③ 학습·테스트 레이블을 같은 기준으로 번호로 바꾼 뒤 원핫 배열로 바꿀 것\nfrom sklearn.[[89]] import [[90]]\nfrom keras.utils import [[91]]\n\n#레이블을 학습 데이터 레이블 모형으로 변환하기\nencoder = LabelEncoder()\nencoder.fit(train_Y)\n\nonehot_train_Y = encoder.[[92]](train_Y)\ntrain_f_Y = np_utils.[[93]](onehot_train_Y)\nonehot_test_Y = encoder.transform(test_Y)\ntest_f_Y = np_utils.to_categorical(onehot_test_Y)\n\nprint(test_f_Y)\n\n# ━━ 7. 학습 · 평가 (11-27, 11-28) ━━\n# [상황] 준비한 데이터로 신경망을 학습하고 테스트 데이터로 평가한다.\n# [요구] ① 데이터를 10개씩 묶어 전체를 500번 반복 학습할 것\n#        ② 테스트 특성과 원핫 레이블로 평가할 것\nmodel.fit(train_X, train_f_Y, [[94]]500, [[95]]10)\nmodel.[[96]](test_X, test_f_Y)",
      "hints": [
       [
        69,
@@ -1196,18 +1018,7 @@
       [
        73,
        "모든 뉴런이 연결된 층 (뉴런 수가 첫 인자)"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 틀 정의와 입력층 (11-22)",
-     "situ": "신경망의 틀을 만들고 첫 번째 층(입력층)을 연결한다. 첫 층은 입력 데이터가 특성 몇 개인지 알아야 한다.",
-     "req": [
-      "빈 모형 틀을 만들 것",
-      "뉴런 64개, 특성 11개를 입력받고, 활성화 함수 ReLU인 층을 연결할 것"
-     ],
-     "code": "model = Sequential()\nmodel.[[74]](Dense([[75]], [[76]][[77]], [[78]]'[[79]]'))",
-     "hints": [
+      ],
       [
        74,
        "층 연결 (층 종류와 상관없이 add)"
@@ -1231,27 +1042,7 @@
       [
        79,
        "ReLU: 0보다 작으면 0, 크면 그대로"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 은닉층 (11-23)",
-     "situ": "입력층 뒤에 은닉층을 쌓는다. 뉴런 수는 입력층보다 작게, 클래스 수보다는 크게 한다.",
-     "req": [
-      "뉴런 32개, 16개, 8개인 ReLU 층을 차례로 연결할 것"
-     ],
-     "code": "model.add(Dense(32, activation='relu'))\nmodel.add(Dense(16, activation='relu'))\nmodel.add(Dense(8, activation='relu'))",
-     "hints": []
-    },
-    {
-     "desc": "4. 출력층 · 구조 확인 (11-24)",
-     "situ": "마지막 층(출력층)은 등급마다 확률을 내야 한다.",
-     "req": [
-      "등급 수만큼 뉴런을 두고, 확률의 합이 1이 되는 활성화 함수를 쓸 것",
-      "모형의 층 구조와 파라미터 수를 출력할 것"
-     ],
-     "code": "model.add(Dense([[80]], activation = '[[81]]'))\nmodel.[[82]]()",
-     "hints": [
+      ],
       [
        80,
        "출력 뉴런 = 클래스 수 (등급 3~9 → 7개)"
@@ -1263,19 +1054,7 @@
       [
        82,
        "층 구조·파라미터 수 출력"
-      ]
-     ]
-    },
-    {
-     "desc": "5. 컴파일 (11-25)",
-     "situ": "설계한 신경망을 실제로 학습할 수 있게 만든다(컴파일).",
-     "req": [
-      "다중분류용 손실 함수를 쓸 것",
-      "adam 최적화를 쓸 것",
-      "성능 지표는 정확도로 할 것"
-     ],
-     "code": "model.[[83]]([[84]]'[[85]]', [[86]]'[[87]]', [[88]]['accuracy'])",
-     "hints": [
+      ],
       [
        83,
        "설계한 모형을 실체화 (학습 준비)"
@@ -1299,19 +1078,7 @@
       [
        88,
        "성능 측정 지표"
-      ]
-     ]
-    },
-    {
-     "desc": "6. 원핫 인코딩 (11-26)",
-     "situ": "출력층이 등급마다 확률을 내므로 정답도 ‘해당 등급만 1, 나머지는 0’인 모양(원핫)으로 바꿔야 한다.",
-     "req": [
-      "레이블을 0부터 번호로 바꾸는 인코더와 원핫 변환 도구를 가져올 것",
-      "학습 레이블로 번호 기준을 만들 것",
-      "학습·테스트 레이블을 같은 기준으로 번호로 바꾼 뒤 원핫 배열로 바꿀 것"
-     ],
-     "code": "from sklearn.[[89]] import [[90]]\nfrom keras.utils import [[91]]\n\n#레이블을 학습 데이터 레이블 모형으로 변환하기\nencoder = LabelEncoder()\nencoder.fit(train_Y)\n\nonehot_train_Y = encoder.[[92]](train_Y)\ntrain_f_Y = np_utils.[[93]](onehot_train_Y)\nonehot_test_Y = encoder.transform(test_Y)\ntest_f_Y = np_utils.to_categorical(onehot_test_Y)\n\nprint(test_f_Y)",
-     "hints": [
+      ],
       [
        89,
        "전처리 모듈"
@@ -1331,18 +1098,7 @@
       [
        93,
        "번호 → 원핫(1과 0) 배열"
-      ]
-     ]
-    },
-    {
-     "desc": "7. 학습 · 평가 (11-27, 11-28)",
-     "situ": "준비한 데이터로 신경망을 학습하고 테스트 데이터로 평가한다.",
-     "req": [
-      "데이터를 10개씩 묶어 전체를 500번 반복 학습할 것",
-      "테스트 특성과 원핫 레이블로 평가할 것"
-     ],
-     "code": "model.fit(train_X, train_f_Y, [[94]]500, [[95]]10)\nmodel.[[96]](test_X, test_f_Y)",
-     "hints": [
+      ],
       [
        94,
        "전체 데이터를 몇 번 반복 학습"
@@ -1364,29 +1120,15 @@
    "title": "Ch11 LAB 심장질환 데이터 (LAB 2 · 3)",
    "items": [
     {
-     "desc": "1. LAB-2 · 데이터 읽기",
-     "situ": "UCI 심장질환(클리블랜드) 데이터로 심장질환 정도를 분류하려고 한다. 이 파일에는 열 이름(머리줄)이 없다.",
-     "req": [
-      "열 이름 14개를 리스트로 만들 것 (마지막은 label)",
-      "판다스로 파일을 읽으면서 그 리스트를 열 이름으로 붙일 것"
-     ],
-     "code": "import pandas as pd\n\ncol_Names = ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach',\\\n             'exang', 'oldpeak', 'slope', 'ca', 'thal', 'label']\ndf_heart = pd.read_csv('http://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data',\\\n                       [[97]]col_Names)\ndf_heart",
+     "desc": "예제 전체 코드 · 빈칸 7개",
+     "situ": "UCI 심장질환 데이터(머리줄 없음)를 열 이름을 붙여 읽고, ?를 NaN으로 바꿔 지운 뒤 7:3 분할(LAB-2) → 레이블 분포·히트맵 확인 후 랜덤 포레스트로 분류(LAB-3, 56.7%)합니다.",
+     "req": [],
+     "code": "# ━━ 1. LAB-2 · 데이터 읽기 ━━\n# [상황] UCI 심장질환(클리블랜드) 데이터로 심장질환 정도를 분류하려고 한다. 이 파일에는 열 이름(머리줄)이 없다.\n# [요구] ① 열 이름 14개를 리스트로 만들 것 (마지막은 label)\n#        ② 판다스로 파일을 읽으면서 그 리스트를 열 이름으로 붙일 것\nimport pandas as pd\n\ncol_Names = ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach',\\\n             'exang', 'oldpeak', 'slope', 'ca', 'thal', 'label']\ndf_heart = pd.read_csv('http://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data',\\\n                       [[97]]col_Names)\ndf_heart\n\n# ━━ 2. LAB-2 · 결측치 지우기 ━━\n# [상황] 데이터에 값 대신 ‘?’가 들어간 칸이 있다. 이런 행은 학습에 쓸 수 없으니 지워야 한다.\n# [요구] ① 표의 '?'를 넘파이의 결측치로 바꾸되 원본 표를 바로 바꿀 것\n#        ② 결측치가 있는 행을 지울 것\nimport numpy as np\n\ndf_heart.[[98]]('?', np.[[99]], [[100]]True)\ndf_heart=df_heart.[[101]]()\ndf_heart\n\n# ━━ 3. LAB-2 · 학습 / 테스트 분할 ━━\n# [상황] 정리된 표를 학습용과 테스트용으로 나눈다.\n# [요구] ① label 비율을 유지하며 7:3으로 나눌 것 (난수 0)\n#        ② 앞 13열은 특성, 나머지는 레이블로 자를 것\nfrom sklearn.model_selection import train_test_split\n\ntrain, test = train_test_split(df_heart, test_size=0.3, random_state=0, \\\n                               stratify=df_heart['label'])\ntrain_X = train[train.columns[:13]]\ntrain_Y = train[train.columns[13:]]\ntest_X = test[test.columns[:13]]\ntest_Y = test[test.columns[13:]]\n\n# ━━ 4. LAB-3 · 분포와 상관관계 ━━\n# [상황] 분류 전에 레이블 분포와 특성끼리의 관계를 그림으로 확인한다.\n# [요구] ① label 열을 구간 4개 히스토그램으로 그릴 것\n#        ② 상관계수 히트맵을 숫자와 함께 그릴 것\nimport matplotlib.pyplot as plt\nplt.[[102]](df_heart.label, [[103]]4)\nimport seaborn as sns\nax = sns.heatmap(df_heart.corr(), annot=True, annot_kws={\"size\":6})\nplt.show()\n\n# ━━ 5. LAB-3 · 랜덤 포레스트 분류 ━━\n# [상황] 랜덤 포레스트로 심장질환 정도를 분류한다.\n# [요구] ① 트리 100개짜리 랜덤 포레스트로 학습·예측할 것\n#        ② 정확도를 출력할 것\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn import metrics\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\n\nprint('랜덤 포레스트 알고리즘 예측 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
      "hints": [
       [
        97,
        "열 이름 지정 (파일에 머리줄이 없을 때)"
-      ]
-     ]
-    },
-    {
-     "desc": "2. LAB-2 · 결측치 지우기",
-     "situ": "데이터에 값 대신 ‘?’가 들어간 칸이 있다. 이런 행은 학습에 쓸 수 없으니 지워야 한다.",
-     "req": [
-      "표의 '?'를 넘파이의 결측치로 바꾸되 원본 표를 바로 바꿀 것",
-      "결측치가 있는 행을 지울 것"
-     ],
-     "code": "import numpy as np\n\ndf_heart.[[98]]('?', np.[[99]], [[100]]True)\ndf_heart=df_heart.[[101]]()\ndf_heart",
-     "hints": [
+      ],
       [
        98,
        "값 바꾸기"
@@ -1402,28 +1144,7 @@
       [
        101,
        "빈 값(NaN)이 있는 행 지우기"
-      ]
-     ]
-    },
-    {
-     "desc": "3. LAB-2 · 학습 / 테스트 분할",
-     "situ": "정리된 표를 학습용과 테스트용으로 나눈다.",
-     "req": [
-      "label 비율을 유지하며 7:3으로 나눌 것 (난수 0)",
-      "앞 13열은 특성, 나머지는 레이블로 자를 것"
-     ],
-     "code": "from sklearn.model_selection import train_test_split\n\ntrain, test = train_test_split(df_heart, test_size=0.3, random_state=0, \\\n                               stratify=df_heart['label'])\ntrain_X = train[train.columns[:13]]\ntrain_Y = train[train.columns[13:]]\ntest_X = test[test.columns[:13]]\ntest_Y = test[test.columns[13:]]",
-     "hints": []
-    },
-    {
-     "desc": "4. LAB-3 · 분포와 상관관계",
-     "situ": "분류 전에 레이블 분포와 특성끼리의 관계를 그림으로 확인한다.",
-     "req": [
-      "label 열을 구간 4개 히스토그램으로 그릴 것",
-      "상관계수 히트맵을 숫자와 함께 그릴 것"
-     ],
-     "code": "import matplotlib.pyplot as plt\nplt.[[102]](df_heart.label, [[103]]4)\nimport seaborn as sns\nax = sns.heatmap(df_heart.corr(), annot=True, annot_kws={\"size\":6})\nplt.show()",
-     "hints": [
+      ],
       [
        102,
        "히스토그램 (구간별 개수 막대)"
@@ -1433,16 +1154,6 @@
        "히스토그램 구간 수"
       ]
      ]
-    },
-    {
-     "desc": "5. LAB-3 · 랜덤 포레스트 분류",
-     "situ": "랜덤 포레스트로 심장질환 정도를 분류한다.",
-     "req": [
-      "트리 100개짜리 랜덤 포레스트로 학습·예측할 것",
-      "정확도를 출력할 것"
-     ],
-     "code": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn import metrics\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.fit(train_X, train_Y)\npred_RF = model.predict(test_X)\n\nprint('랜덤 포레스트 알고리즘 예측 정확도:', metrics.accuracy_score(pred_RF, test_Y))",
-     "hints": []
     }
    ]
   },
@@ -1451,14 +1162,10 @@
    "title": "Ch12-1 데이터 시각화 소개",
    "items": [
     {
-     "desc": "1. 데이터 불러오기",
-     "situ": "평균 같은 통계값은 같은데 그림으로 그리면 전혀 다른 데이터(앤스컴 콰르텟)로 시각화가 왜 필요한지 확인하려고 한다.",
-     "req": [
-      "통계 시각화 라이브러리를 sns라는 이름으로 가져올 것",
-      "라이브러리에 내장된 anscombe 예제 데이터를 불러올 것",
-      "앞 5줄을 확인할 것"
-     ],
-     "code": "import [[104]] as [[105]]\nanscombe=sns.[[106]]('anscombe')\nanscombe.[[107]]()",
+     "desc": "예제 전체 코드 · 빈칸 12개",
+     "situ": "평균 같은 숫자(통계)는 똑같은데 그림으로 그리면 전혀 다른 네 데이터(앤스컴 콰르텟)로 시각화가 왜 필요한지 확인합니다.",
+     "req": [],
+     "code": "# ━━ 1. 데이터 불러오기 ━━\n# [상황] 평균 같은 통계값은 같은데 그림으로 그리면 전혀 다른 데이터(앤스컴 콰르텟)로 시각화가 왜 필요한지 확인하려고 한다.\n# [요구] ① 통계 시각화 라이브러리를 sns라는 이름으로 가져올 것\n#        ② 라이브러리에 내장된 anscombe 예제 데이터를 불러올 것\n#        ③ 앞 5줄을 확인할 것\nimport [[104]] as [[105]]\nanscombe=sns.[[106]]('anscombe')\nanscombe.[[107]]()\n\n# ━━ 2. 통계값 비교 ━━\n# [상황] 네 데이터(I~IV)의 통계값이 정말 같은지 숫자로 비교한다.\n# [요구] ① dataset 열이 'I'인 행만 골라 x 열의 평균을 출력할 것\n#        ② II, III, IV도 똑같이 출력할 것\nprint(anscombe[anscombe['dataset'][[108]]'I']['x'].[[109]]())\nprint(anscombe[anscombe['dataset']=='II']['x'].mean())\nprint(anscombe[anscombe['dataset']=='III']['x'].mean())\nprint(anscombe[anscombe['dataset']=='IV']['x'].mean())\n\n# ━━ 3. 그래프로 그려 보기 ━━\n# [상황] 통계는 같아도 그림은 다르다는 것을 보이려고 네 데이터를 각각 그린다.\n# [요구] ① 그래프 스타일을 ticks로 정할 것\n#        ② 산점도와 회귀선을 함께 그리는 함수를 쓸 것\n#        ③ dataset마다 그림을 따로(한 줄에 2개씩), 색도 dataset마다 다르게 할 것\n#        ④ 신뢰구간 그림자는 그리지 말 것\nimport seaborn as sns\nsns.[[110]](style='ticks')\ndf_anscombe=sns.load_dataset('anscombe')\n\nsns.[[111]](\n    data=df_anscombe, x='x', y='y', [[112]]'dataset', [[113]]'dataset',\n    [[114]]2, palette='muted', [[115]]None,\n    height=4, scatter_kws={'s': 50, 'alpha': 1})",
      "hints": [
       [
        104,
@@ -1475,18 +1182,7 @@
       [
        107,
        "앞 5줄 보기"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 통계값 비교",
-     "situ": "네 데이터(I~IV)의 통계값이 정말 같은지 숫자로 비교한다.",
-     "req": [
-      "dataset 열이 'I'인 행만 골라 x 열의 평균을 출력할 것",
-      "II, III, IV도 똑같이 출력할 것"
-     ],
-     "code": "print(anscombe[anscombe['dataset'][[108]]'I']['x'].[[109]]())\nprint(anscombe[anscombe['dataset']=='II']['x'].mean())\nprint(anscombe[anscombe['dataset']=='III']['x'].mean())\nprint(anscombe[anscombe['dataset']=='IV']['x'].mean())",
-     "hints": [
+      ],
       [
        108,
        "같은가 (조건으로 행 고르기)"
@@ -1494,20 +1190,7 @@
       [
        109,
        "평균"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 그래프로 그려 보기",
-     "situ": "통계는 같아도 그림은 다르다는 것을 보이려고 네 데이터를 각각 그린다.",
-     "req": [
-      "그래프 스타일을 ticks로 정할 것",
-      "산점도와 회귀선을 함께 그리는 함수를 쓸 것",
-      "dataset마다 그림을 따로(한 줄에 2개씩), 색도 dataset마다 다르게 할 것",
-      "신뢰구간 그림자는 그리지 말 것"
-     ],
-     "code": "import seaborn as sns\nsns.[[110]](style='ticks')\ndf_anscombe=sns.load_dataset('anscombe')\n\nsns.[[111]](\n    data=df_anscombe, x='x', y='y', [[112]]'dataset', [[113]]'dataset',\n    [[114]]2, palette='muted', [[115]]None,\n    height=4, scatter_kws={'s': 50, 'alpha': 1})",
-     "hints": [
+      ],
       [
        110,
        "그래프 전체 스타일 설정"
@@ -1541,15 +1224,10 @@
    "title": "Ch12-2① 맷플롯립 · 선형 차트",
    "items": [
     {
-     "desc": "1. 기본 선형 차트",
-     "situ": "연도별 GDP 변화를 선 그래프로 그려 보고 저장하려고 한다.",
-     "req": [
-      "맷플롯립의 그리기 모듈을 plt로 가져올 것",
-      "연도와 GDP 리스트를 만들 것",
-      "선을 초록색, 동그라미 마커, 실선으로 그릴 것",
-      "제목과 y축 이름을 달고, 화면에 보여 준 뒤 그림 파일로 저장할 것"
-     ],
-     "code": "from [[116]] import [[117]] as plt\nyears=[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]\ngdp=[300, 543, 1075, 2862, 5979, 10289, 14958, 18320]\nplt.[[118]](years, gdp, [[119]]'green', [[120]]'o', [[121]]'solid')\nplt.[[122]]('GDP')\nplt.[[123]]('$')\nplt.[[124]]()\nplt.[[125]]('viz_gdp.png')",
+     "desc": "예제 전체 코드 · 빈칸 34개",
+     "situ": "맷플롯립의 기본 선형 차트부터 옵션(색·마커·선 종류), 계열 여러 개, 그리드, 구간 확대·축소, 데이터 강조(화살표), 하위 차트·크기 설정까지.",
+     "req": [],
+     "code": "# ━━ 1. 기본 선형 차트 ━━\n# [상황] 연도별 GDP 변화를 선 그래프로 그려 보고 저장하려고 한다.\n# [요구] ① 맷플롯립의 그리기 모듈을 plt로 가져올 것\n#        ② 연도와 GDP 리스트를 만들 것\n#        ③ 선을 초록색, 동그라미 마커, 실선으로 그릴 것\n#        ④ 제목과 y축 이름을 달고, 화면에 보여 준 뒤 그림 파일로 저장할 것\nfrom [[116]] import [[117]] as plt\nyears=[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]\ngdp=[300, 543, 1075, 2862, 5979, 10289, 14958, 18320]\nplt.[[118]](years, gdp, [[119]]'green', [[120]]'o', [[121]]'solid')\nplt.[[122]]('GDP')\nplt.[[123]]('$')\nplt.[[124]]()\nplt.[[125]]('viz_gdp.png')\n\n# ━━ 2. 계열별 선형 차트 ━━\n# [상황] 아파트 평수별 실제 전력량과 예측 전력량, 그 오차를 한 차트에 선 3개로 비교하려고 한다.\n# [요구] ① [평수, 전력량] 짝에서 전력량만 모아 실제값을 만들 것\n#        ② 실제값과 예측값을 같은 위치끼리 짝지어 오차(실제 − 예측)를 구할 것\n#        ③ 오차 개수만큼 0부터 번호를 만들어 x축으로 쓸 것\n#        ④ 실제는 초록 실선, 예측은 빨간 점-선, 오차는 파란 선으로 그리고 범례를 위 가운데에 표시할 것\ndataset=[[25, 100], [52, 256], [38, 152], [32, 140], [25, 150], [45, 183], [40, 175], [55, 203],\n[28, 152], [42, 198]]\nactual=[j[1] for j in dataset]\npredicted=[115, 242, 176, 148, 115, 209, 185, 256, 129, 195]\nerror=[(x - y) for x, y in [[126]](actual, predicted)]\nxs=[i for i, _ in [[127]](error)]\nplt.plot(xs, actual, '[[128]]', [[129]]'x') # 녹색 실선\nplt.plot(xs, predicted, '[[130]]', label='y') # 빨간색 점선\nplt.plot(xs, error, '[[131]]', label='error') # 파란색 점선\nplt.[[132]]([[133]]9) # 범례 표시: loc 숫자로 위치 설정\nplt.[[134]]('mode')\nplt.title('actual vs predicted')\nplt.show()\n\n# ━━ 3. 그리드 표시 ━━\n# [상황] 평수와 전력량의 관계를 점 그래프로 보고 눈금을 읽기 쉽게 격자를 넣으려고 한다.\n# [요구] ① 짝에서 평수와 마지막 값(전력량)을 각각 모아 넘파이 배열로 바꿀 것\n#        ② 축 이름과 제목을 달 것\n#        ③ 산포도를 그리고 격자를 표시할 것\nimport matplotlib.pyplot as plt\nimport numpy as np\ndataset=[[25, 100], [52, 256], [38, 152], [32, 140], [25, 150], [45, 183], [40, 175], [55, 203],\n[28, 152], [42, 198]]\napt=[i[0] for i in dataset]\nkw=[i[[[135]]] for i in dataset]\nxpoints=np.[[136]](apt)\nypoints=np.array(kw)\nplt.xlabel('apt')\nplt.ylabel('kw')\nplt.title('apt vs kw')\nplt.[[137]](xpoints, ypoints)\nplt.[[138]]()\nplt.show()\n\n# ━━ 4. 구간 확대 및 축소 ━━\n# [상황] 보고 싶은 구간만 확대해서 보려고 한다.\n# [요구] ① x축은 10~70, y축은 0~300만 보이게 할 것\nplt.scatter(xpoints, ypoints)\nplt.[[139]](10, 70) # x축은 10부터 70까지 표시\nplt.[[140]](0, 300) # y축은 0부터 300까지 표시\nplt.grid()\nplt.show()\n\n# ━━ 5. 데이터 강조 ━━\n# [상황] 그래프에서 특정 지점을 화살표와 글자로 강조하려고 한다.\n# [요구] ① 1부터 10 전까지 0.1 간격 배열을 만들 것\n#        ② 직선(× 0.2)과 사인 곡선을 그릴 것\n#        ③ (2, 1)을 가리키는 초록 화살표를 달고 글자는 (4, 1.5)에 적을 것\nxpoints=np.[[141]](1, 10, 0.1)\nypoints1=xpoints*0.2\nypoints2=np.[[142]](xpoints)\nplt.plot(xpoints, ypoints1, label='first')\nplt.plot(xpoints, ypoints2, label='second')\nplt.[[143]]('annotate', [[144]](2, 1), [[145]](4, 1.5), [[146]]{'color':'green'})\nplt.show()\n\n# ━━ 6. 하위 차트 · 차트 크기 ━━\n# [상황] 한 그림판에 차트 4개를 나눠 그리려고 한다.\n# [요구] ① 가로 20, 세로 5 크기의 그림판을 만들 것\n#        ② 2행 2열로 나눠 1~4번 칸에 기울기가 다른 직선을 하나씩 그릴 것\nx=np.arange(1, 10)\ny1=x*5\ny2=x*1\ny3=x*0.3\ny4=x*0.2\nplt.[[147]]([[148]](20,5))\n# 왼쪽 위에 표시\nplt.[[149]](2, 2, 1)\nplt.plot(x, y1)\n# 오른쪽 위에 표시\nplt.subplot(2, 2, 2)\nplt.plot(x, y2)\n# 왼쪽 아래 표시\nplt.subplot(2, 2, 3)\nplt.plot(x, y3)\n# 오른쪽 아래 표시\nplt.subplot(2, 2, 4)\nplt.plot(x, y4)\nplt.show()",
      "hints": [
       [
        116,
@@ -1590,20 +1268,7 @@
       [
        125,
        "그림 파일로 저장 (show 전에 해야 함)"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 계열별 선형 차트",
-     "situ": "아파트 평수별 실제 전력량과 예측 전력량, 그 오차를 한 차트에 선 3개로 비교하려고 한다.",
-     "req": [
-      "[평수, 전력량] 짝에서 전력량만 모아 실제값을 만들 것",
-      "실제값과 예측값을 같은 위치끼리 짝지어 오차(실제 − 예측)를 구할 것",
-      "오차 개수만큼 0부터 번호를 만들어 x축으로 쓸 것",
-      "실제는 초록 실선, 예측은 빨간 점-선, 오차는 파란 선으로 그리고 범례를 위 가운데에 표시할 것"
-     ],
-     "code": "dataset=[[25, 100], [52, 256], [38, 152], [32, 140], [25, 150], [45, 183], [40, 175], [55, 203],\n[28, 152], [42, 198]]\nactual=[j[1] for j in dataset]\npredicted=[115, 242, 176, 148, 115, 209, 185, 256, 129, 195]\nerror=[(x - y) for x, y in [[126]](actual, predicted)]\nxs=[i for i, _ in [[127]](error)]\nplt.plot(xs, actual, '[[128]]', [[129]]'x') # 녹색 실선\nplt.plot(xs, predicted, '[[130]]', label='y') # 빨간색 점선\nplt.plot(xs, error, '[[131]]', label='error') # 파란색 점선\nplt.[[132]]([[133]]9) # 범례 표시: loc 숫자로 위치 설정\nplt.[[134]]('mode')\nplt.title('actual vs predicted')\nplt.show()",
-     "hints": [
+      ],
       [
        126,
        "같은 위치끼리 짝짓기"
@@ -1639,19 +1304,7 @@
       [
        134,
        "x축 이름"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 그리드 표시",
-     "situ": "평수와 전력량의 관계를 점 그래프로 보고 눈금을 읽기 쉽게 격자를 넣으려고 한다.",
-     "req": [
-      "짝에서 평수와 마지막 값(전력량)을 각각 모아 넘파이 배열로 바꿀 것",
-      "축 이름과 제목을 달 것",
-      "산포도를 그리고 격자를 표시할 것"
-     ],
-     "code": "import matplotlib.pyplot as plt\nimport numpy as np\ndataset=[[25, 100], [52, 256], [38, 152], [32, 140], [25, 150], [45, 183], [40, 175], [55, 203],\n[28, 152], [42, 198]]\napt=[i[0] for i in dataset]\nkw=[i[[[135]]] for i in dataset]\nxpoints=np.[[136]](apt)\nypoints=np.array(kw)\nplt.xlabel('apt')\nplt.ylabel('kw')\nplt.title('apt vs kw')\nplt.[[137]](xpoints, ypoints)\nplt.[[138]]()\nplt.show()",
-     "hints": [
+      ],
       [
        135,
        "맨 마지막 값"
@@ -1667,17 +1320,7 @@
       [
        138,
        "격자(그리드) 표시"
-      ]
-     ]
-    },
-    {
-     "desc": "4. 구간 확대 및 축소",
-     "situ": "보고 싶은 구간만 확대해서 보려고 한다.",
-     "req": [
-      "x축은 10~70, y축은 0~300만 보이게 할 것"
-     ],
-     "code": "plt.scatter(xpoints, ypoints)\nplt.[[139]](10, 70) # x축은 10부터 70까지 표시\nplt.[[140]](0, 300) # y축은 0부터 300까지 표시\nplt.grid()\nplt.show()",
-     "hints": [
+      ],
       [
        139,
        "x축 표시 범위"
@@ -1685,19 +1328,7 @@
       [
        140,
        "y축 표시 범위"
-      ]
-     ]
-    },
-    {
-     "desc": "5. 데이터 강조",
-     "situ": "그래프에서 특정 지점을 화살표와 글자로 강조하려고 한다.",
-     "req": [
-      "1부터 10 전까지 0.1 간격 배열을 만들 것",
-      "직선(× 0.2)과 사인 곡선을 그릴 것",
-      "(2, 1)을 가리키는 초록 화살표를 달고 글자는 (4, 1.5)에 적을 것"
-     ],
-     "code": "xpoints=np.[[141]](1, 10, 0.1)\nypoints1=xpoints*0.2\nypoints2=np.[[142]](xpoints)\nplt.plot(xpoints, ypoints1, label='first')\nplt.plot(xpoints, ypoints2, label='second')\nplt.[[143]]('annotate', [[144]](2, 1), [[145]](4, 1.5), [[146]]{'color':'green'})\nplt.show()",
-     "hints": [
+      ],
       [
        141,
        "시작~끝 전까지 간격만큼 배열 (소수 간격 가능)"
@@ -1721,18 +1352,7 @@
       [
        146,
        "화살표 설정 (딕셔너리)"
-      ]
-     ]
-    },
-    {
-     "desc": "6. 하위 차트 · 차트 크기",
-     "situ": "한 그림판에 차트 4개를 나눠 그리려고 한다.",
-     "req": [
-      "가로 20, 세로 5 크기의 그림판을 만들 것",
-      "2행 2열로 나눠 1~4번 칸에 기울기가 다른 직선을 하나씩 그릴 것"
-     ],
-     "code": "x=np.arange(1, 10)\ny1=x*5\ny2=x*1\ny3=x*0.3\ny4=x*0.2\nplt.[[147]]([[148]](20,5))\n# 왼쪽 위에 표시\nplt.[[149]](2, 2, 1)\nplt.plot(x, y1)\n# 오른쪽 위에 표시\nplt.subplot(2, 2, 2)\nplt.plot(x, y2)\n# 왼쪽 아래 표시\nplt.subplot(2, 2, 3)\nplt.plot(x, y3)\n# 오른쪽 아래 표시\nplt.subplot(2, 2, 4)\nplt.plot(x, y4)\nplt.show()",
-     "hints": [
+      ],
       [
        147,
        "새 그림판 만들기"
@@ -1754,13 +1374,10 @@
    "title": "Ch12-2② 막대 · 히스토그램 · 산포도 · 원형",
    "items": [
     {
-     "desc": "1. 막대형 차트",
-     "situ": "영화별 점수를 막대 길이로 비교하려고 한다.",
-     "req": [
-      "영화별 점수를 세로 막대로 그릴 것",
-      "x축 눈금을 0.1, 1.1, 2.1 … 위치에 영화 이름으로 달 것"
-     ],
-     "code": "from matplotlib import pyplot as plt\nmovies=['cinema', 'avengers', 'squid game', '007', 'iron man']\nscore=[5, 10, 3, 8, 9]\nplt.[[150]](movies, score)\nplt.ylabel('score')\nplt.title('Movies')\nplt.[[151]]([i+0.1 for i, _ in enumerate(movies)], movies) # 0.1에서 막대형 차트 그리기 시작\nplt.show()",
+     "desc": "예제 전체 코드 · 빈칸 20개",
+     "situ": "차트 종류별 쓰는 상황과 함수. 히스토그램은 Counter로 10점 구간별 학생 수를 직접 세어 막대로 그립니다.",
+     "req": [],
+     "code": "# ━━ 1. 막대형 차트 ━━\n# [상황] 영화별 점수를 막대 길이로 비교하려고 한다.\n# [요구] ① 영화별 점수를 세로 막대로 그릴 것\n#        ② x축 눈금을 0.1, 1.1, 2.1 … 위치에 영화 이름으로 달 것\nfrom matplotlib import pyplot as plt\nmovies=['cinema', 'avengers', 'squid game', '007', 'iron man']\nscore=[5, 10, 3, 8, 9]\nplt.[[150]](movies, score)\nplt.ylabel('score')\nplt.title('Movies')\nplt.[[151]]([i+0.1 for i, _ in enumerate(movies)], movies) # 0.1에서 막대형 차트 그리기 시작\nplt.show()\n\n# ━━ 2. 가로 막대 · 색과 폭 ━━\n# [상황] 같은 데이터를 가로 막대로 그리고, 막대 모양도 바꿔 본다.\n# [요구] ① 가로 막대로 그리고 y축 눈금에 영화 이름을 달 것\n#        ② 세로 막대를 빨간색, 폭 0.3으로 다시 그릴 것\nplt.[[152]](movies,score)\nplt.ylabel('Movies')\nplt.title('score')\nplt.[[153]]([i + 0.1 for i, _ in enumerate(movies)], movies) # 0.1부터 y축 그리기 시작\nplt.show()\nplt.bar(movies, score, color='red', [[154]]0.3)\nplt.ylabel('score')\nplt.title('Movies')\nplt.xticks([i + 0.1 for i, _ in enumerate(movies)], movies)\nplt.show()\n\n# ━━ 3. 히스토그램 (Counter로 직접) ━━\n# [상황] 시험 점수를 10점 구간으로 나눠 구간마다 학생이 몇 명인지 히스토그램처럼 그리려고 한다.\n# [요구] ① 점수마다 10점 구간 시작값을 구하되 100점은 90 구간에 넣을 것\n#        ② 개수를 세어 주는 도구로 구간별 학생 수를 셀 것\n#        ③ 구간 가운데(+5)에 폭 10, 검은 테두리 막대를 그릴 것\n#        ④ x축 −5~105, y축 0~5로 정하고 0, 10, …, 100 눈금을 단 뒤 그림 파일로 저장할 것\nfrom [[155]] import [[156]]\ngrades=[83, 95, 91, 87, 70, 0, 85, 82, 100, 67, 73, 77, 0]\nhistogram=Counter([[157]](grade [[158]] 10 * 10, 90) for grade in grades)\nplt.bar([x+5 for x in histogram.[[159]]()], # 오른쪽으로 5만큼 이동해서 그리기 시작\nhistogram.[[160]](),\n10,\n[[161]](0, 0, 0))\nplt.[[162]]([-5, 105, 0, 5]) # x축 범위와 y축 범위 지정\nplt.xticks([10 * i for i in range(11)]) # x축 라벨 표시\nplt.xlabel('Decile')\nplt.ylabel('# of Students')\nplt.title('Distribution of Exam 1 Grades')\nplt.savefig('viz_grades.png') # 그림 파일 저장\n\n# ━━ 4. 산포도 ━━\n# [상황] 키와 몸무게의 관계를 점으로 그리고, 점마다 누구인지 이름을 적으려고 한다.\n# [요구] ① 키-몸무게 산포도를 그릴 것\n#        ② 이름·키·몸무게를 같은 순서끼리 하나씩 꺼낼 것\n#        ③ 점마다 이름을 점에서 오른쪽 5, 아래 5포인트 떨어진 곳에 적을 것\nfrom matplotlib import pyplot as plt\nheight=[175, 170, 162, 171, 186, 175, 166, 169, 189, 178] # x 독립변수\nweight=[70, 65, 61, 63, 78, 64, 60, 64, 88, 76] # y 종속변수\nlabels=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'I', 'j']\nplt.scatter(height, weight)\nfor i, j, k in zip(labels, height, weight):\n  plt.annotate(i,\n               xy=(j, k), # 레이블 표시\n               xytext=(5, -5), # 텍스트 위치\n  [[163]]'offset points')\nplt.title('height vs. weight')\nplt.xlabel('height')\nplt.ylabel('weight')\nplt.show()\n\n# ━━ 5. 원형 차트 ━━\n# [상황] 곤충 비율을 원형 차트로 나타내려고 한다.\n# [요구] ① 조각마다 곤충 이름과 소수 둘째 자리 % 값을 표시할 것\n#        ② 조각 색을 지정하고, 모든 조각을 0.07만큼 떼어 내고, 그림자를 넣을 것\nimport matplotlib.pyplot as plt\nrat=[55, 15, 14, 16]\ninsect=['butterflies', 'dragonflies', 'spiders', 'bees']\nplt.[[164]](rat, [[165]]insect, [[166]]'%.2f%%')\nplt.show()\ncolors=['lightpink', 'silver', 'lightblue', 'lightgray']\nexplode=[0.07, 0.07, 0.07, 0.07]\nplt.pie(rat, labels=insect, autopct='%.2f%%', [[167]]colors, [[168]]explode, [[169]]True)\nplt.show()",
      "hints": [
       [
        150,
@@ -1769,18 +1386,7 @@
       [
        151,
        "x축 눈금 위치·이름"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 가로 막대 · 색과 폭",
-     "situ": "같은 데이터를 가로 막대로 그리고, 막대 모양도 바꿔 본다.",
-     "req": [
-      "가로 막대로 그리고 y축 눈금에 영화 이름을 달 것",
-      "세로 막대를 빨간색, 폭 0.3으로 다시 그릴 것"
-     ],
-     "code": "plt.[[152]](movies,score)\nplt.ylabel('Movies')\nplt.title('score')\nplt.[[153]]([i + 0.1 for i, _ in enumerate(movies)], movies) # 0.1부터 y축 그리기 시작\nplt.show()\nplt.bar(movies, score, color='red', [[154]]0.3)\nplt.ylabel('score')\nplt.title('Movies')\nplt.xticks([i + 0.1 for i, _ in enumerate(movies)], movies)\nplt.show()",
-     "hints": [
+      ],
       [
        152,
        "가로 막대형 차트"
@@ -1792,20 +1398,7 @@
       [
        154,
        "막대 폭 (기본 0.8)"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 히스토그램 (Counter로 직접)",
-     "situ": "시험 점수를 10점 구간으로 나눠 구간마다 학생이 몇 명인지 히스토그램처럼 그리려고 한다.",
-     "req": [
-      "점수마다 10점 구간 시작값을 구하되 100점은 90 구간에 넣을 것",
-      "개수를 세어 주는 도구로 구간별 학생 수를 셀 것",
-      "구간 가운데(+5)에 폭 10, 검은 테두리 막대를 그릴 것",
-      "x축 −5~105, y축 0~5로 정하고 0, 10, …, 100 눈금을 단 뒤 그림 파일로 저장할 것"
-     ],
-     "code": "from [[155]] import [[156]]\ngrades=[83, 95, 91, 87, 70, 0, 85, 82, 100, 67, 73, 77, 0]\nhistogram=Counter([[157]](grade [[158]] 10 * 10, 90) for grade in grades)\nplt.bar([x+5 for x in histogram.[[159]]()], # 오른쪽으로 5만큼 이동해서 그리기 시작\nhistogram.[[160]](),\n10,\n[[161]](0, 0, 0))\nplt.[[162]]([-5, 105, 0, 5]) # x축 범위와 y축 범위 지정\nplt.xticks([10 * i for i in range(11)]) # x축 라벨 표시\nplt.xlabel('Decile')\nplt.ylabel('# of Students')\nplt.title('Distribution of Exam 1 Grades')\nplt.savefig('viz_grades.png') # 그림 파일 저장",
-     "hints": [
+      ],
       [
        155,
        "Counter가 들어 있는 파이썬 기본 모듈"
@@ -1837,34 +1430,11 @@
       [
        162,
        "[x최소, x최대, y최소, y최대] 범위 지정 · 'off'면 축 숨김"
-      ]
-     ]
-    },
-    {
-     "desc": "4. 산포도",
-     "situ": "키와 몸무게의 관계를 점으로 그리고, 점마다 누구인지 이름을 적으려고 한다.",
-     "req": [
-      "키-몸무게 산포도를 그릴 것",
-      "이름·키·몸무게를 같은 순서끼리 하나씩 꺼낼 것",
-      "점마다 이름을 점에서 오른쪽 5, 아래 5포인트 떨어진 곳에 적을 것"
-     ],
-     "code": "from matplotlib import pyplot as plt\nheight=[175, 170, 162, 171, 186, 175, 166, 169, 189, 178] # x 독립변수\nweight=[70, 65, 61, 63, 78, 64, 60, 64, 88, 76] # y 종속변수\nlabels=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'I', 'j']\nplt.scatter(height, weight)\nfor i, j, k in zip(labels, height, weight):\n  plt.annotate(i,\n               xy=(j, k), # 레이블 표시\n               xytext=(5, -5), # 텍스트 위치\n  [[163]]'offset points')\nplt.title('height vs. weight')\nplt.xlabel('height')\nplt.ylabel('weight')\nplt.show()",
-     "hints": [
+      ],
       [
        163,
        "xytext를 점에서 몇 포인트 떨어진 값으로 해석"
-      ]
-     ]
-    },
-    {
-     "desc": "5. 원형 차트",
-     "situ": "곤충 비율을 원형 차트로 나타내려고 한다.",
-     "req": [
-      "조각마다 곤충 이름과 소수 둘째 자리 % 값을 표시할 것",
-      "조각 색을 지정하고, 모든 조각을 0.07만큼 떼어 내고, 그림자를 넣을 것"
-     ],
-     "code": "import matplotlib.pyplot as plt\nrat=[55, 15, 14, 16]\ninsect=['butterflies', 'dragonflies', 'spiders', 'bees']\nplt.[[164]](rat, [[165]]insect, [[166]]'%.2f%%')\nplt.show()\ncolors=['lightpink', 'silver', 'lightblue', 'lightgray']\nexplode=[0.07, 0.07, 0.07, 0.07]\nplt.pie(rat, labels=insect, autopct='%.2f%%', [[167]]colors, [[168]]explode, [[169]]True)\nplt.show()",
-     "hints": [
+      ],
       [
        164,
        "원형 차트"
@@ -1898,14 +1468,10 @@
    "title": "Ch12-3 워드 클라우드",
    "items": [
     {
-     "desc": "1. 텍스트 파일 만들기",
-     "situ": "워드 클라우드를 만들 글감으로 텍스트 파일 3개를 직접 만든다.",
-     "req": [
-      "여러 줄 문장을 담아 proverb.txt를 새로 쓰기 모드로 열어 쓰고 닫을 것",
-      "hello.txt를 이어 쓰기 모드로 열고, 빈 줄이 입력될 때까지 입력받은 줄을 덧붙일 것",
-      "과일 10개를 마지막 것 전까지는 탭으로, 마지막은 줄바꿈으로 이어 fruits.txt에 덧붙일 것"
-     ],
-     "code": "# proverb.txt\ncontents=\"\"\" 작은 일에 성실한 사람은 큰일에도 성실하고,\n작은 일에 정직하지 못한 사람은 큰일에도 정직하지 못하다.\n누가복음 16:10\n변함없이 서로 사랑하는 이가 친구이며\n위급할 때 서로 돕는 이가 형제다.\n잠언 17:17\"\"\"\nfile=[[170]](\"./proverb.txt\", '[[171]]') #mode w\nfile.[[172]](contents)\nfile.[[173]]()\n# hello.txt\nfile=open(\"./hello.txt\",'[[174]]')\nwhile 1:\n  content=[[175]]()\n  if not content: [[176]]\n  file.write(content+ '\\n')\n  print(content)\nfile.close()\n# fruits.txt\nfruits=[\"apple\",\"apple\",\"apple\",\"banana\",\"banana\",\"orange\",\"mango\",\"orange\",\"orange\",\"orange\"]\nindex=len(fruits)\nfile=open(\"./fruits.txt\",'a')\nfor i in range(len(fruits)):\n  if i < (index-1):\n    file.write(fruits[i]+'[[177]]')\n  else:\n    file.write(fruits[i]+'[[178]]')\nfile.close()",
+     "desc": "예제 전체 코드 · 빈칸 38개",
+     "situ": "텍스트 파일 3개를 만들어 읽고 → 단어로 자르고 불필요한 글자를 지운 뒤 → Counter로 빈도를 세서 → 워드 클라우드로 그립니다 (기본 · 색 · 하트 모양 마스크).",
+     "req": [],
+     "code": "# ━━ 1. 텍스트 파일 만들기 ━━\n# [상황] 워드 클라우드를 만들 글감으로 텍스트 파일 3개를 직접 만든다.\n# [요구] ① 여러 줄 문장을 담아 proverb.txt를 새로 쓰기 모드로 열어 쓰고 닫을 것\n#        ② hello.txt를 이어 쓰기 모드로 열고, 빈 줄이 입력될 때까지 입력받은 줄을 덧붙일 것\n#        ③ 과일 10개를 마지막 것 전까지는 탭으로, 마지막은 줄바꿈으로 이어 fruits.txt에 덧붙일 것\n# proverb.txt\ncontents=\"\"\" 작은 일에 성실한 사람은 큰일에도 성실하고,\n작은 일에 정직하지 못한 사람은 큰일에도 정직하지 못하다.\n누가복음 16:10\n변함없이 서로 사랑하는 이가 친구이며\n위급할 때 서로 돕는 이가 형제다.\n잠언 17:17\"\"\"\nfile=[[170]](\"./proverb.txt\", '[[171]]') #mode w\nfile.[[172]](contents)\nfile.[[173]]()\n# hello.txt\nfile=open(\"./hello.txt\",'[[174]]')\nwhile 1:\n  content=[[175]]()\n  if not content: [[176]]\n  file.write(content+ '\\n')\n  print(content)\nfile.close()\n# fruits.txt\nfruits=[\"apple\",\"apple\",\"apple\",\"banana\",\"banana\",\"orange\",\"mango\",\"orange\",\"orange\",\"orange\"]\nindex=len(fruits)\nfile=open(\"./fruits.txt\",'a')\nfor i in range(len(fruits)):\n  if i < (index-1):\n    file.write(fruits[i]+'[[177]]')\n  else:\n    file.write(fruits[i]+'[[178]]')\nfile.close()\n\n# ━━ 2. 파일 읽어 단어로 자르기 ━━\n# [상황] 폴더의 텍스트 파일을 모두 읽어 단어 단위로 모으려고 한다.\n# [요구] ① 파일 이름 패턴으로 폴더의 모든 txt 파일을 찾을 것\n#        ② 파일마다 읽기 모드로 열어 한 줄씩 읽을 것\n#        ③ 줄을 공백으로 잘라 단어마다 양 끝의 마침표·쉼표를 떼고 리스트에 모을 것\nimport os\nimport [[179]]\nf1=[]\nfor file in glob.glob('*.txt'):\n  with open(file, '[[180]]', newline='') as filereader:\n    for row in filereader:\n      contents=row.[[181]]()\n      for i in contents:\n        contents=i.[[182]]('.').strip(',').strip('')\n        f1.[[183]](contents)\nf1\n\n# ━━ 3. 불용어 · 조사 지우기 ━━\n# [상황] 모은 단어에 조사와 어미가 붙어 있어 같은 단어가 다르게 세어진다. 불필요한 글자를 더 떼어 낸다.\n# [요구] ① 양 끝의 ‘를’·‘을’과 따옴표를 뗄 것\n#        ② ‘합니다’·‘하세요’와 ‘에’까지 뗄 것\nf1=[]\nfor file in glob.glob('*.txt'):\n  with open(file, 'r', newline='') as filereader:\n    for row in filereader:\n      contents=row.split()\n      for i in contents:\n        contents=i.strip('.').strip(',').strip('').strip('를').strip('을').strip(\"''\")\n        contents=contents.strip('합니다').strip('하세요')\n        contents=contents.strip('에')\n        f1.append(contents)\nf1\n\n# ━━ 4. 단어 빈도수 구하기 ━━\n# [상황] 단어마다 몇 번 나왔는지 세어 많이 나온 순서로 표를 만든다.\n# [요구] ① 단어별 개수를 셀 것\n#        ② (단어, 개수) 쌍을 개수가 큰 순서로 정렬할 것\n#        ③ 정렬 결과를 표로 바꾸고 열 이름을 word, freq로 붙인 뒤 word를 인덱스로 만들 것\nfrom collections import Counter\nword_counts=[[184]](f1)\ndict(word_counts)\nwc=[[185]](word_counts.[[186]](),[[187]][[188]] count:count[1], [[189]]True)\nwc\nimport pandas as pd\nwcdf=pd.[[190]](wc)\nwcdf.[[191]]=['word', 'freq']\nwcdf1=wcdf.[[192]]('word')\nwcdf1.head()\n\n# ━━ 5. 설치 · 한글 글꼴 ━━\n# [상황] 워드 클라우드에 한글이 깨지지 않게 패키지와 한글 글꼴을 준비한다.\n# [요구] ① 워드 클라우드 패키지와 한국어 처리 패키지를 설치할 것\n#        ② 나눔 글꼴을 설치하고, 글꼴 관리 모듈로 글꼴 파일 경로의 글꼴 설정을 만들 것\n!pip install wordcloud\n!pip install konlpy\nimport pandas as pd\nimport numpy as np\nimport re\n# 한글 표현을 위해 폰트 설치\n%config InlineBackend.figure_format ='retina'\n!apt -qq -y install fonts-nanum > /dev/null\nimport matplotlib.[[193]] as [[194]]\n# 나눔바른고딕 사용\nfontpath='C:/Windows/Fonts/NanumGothic.ttf'\nfont=fm.[[195]](fname=fontpath, size=9)\n\n# ━━ 6. 워드 클라우드 그리기 ━━\n# [상황] 단어 빈도로 워드 클라우드를 그린다.\n# [요구] ① 빈도 열을 {단어: 빈도} 딕셔너리로 바꿀 것\n#        ② 나눔고딕 글꼴, 1000 × 1000 크기 워드 클라우드를 빈도로 만들어 그릴 것\n#        ③ 배경 흰색, 글자 색 묶음 autumn으로 다시 만들고 제목을 붙일 것\nimport matplotlib.pyplot as plt\nfrom [[196]] import [[197]]\n\nword_freq=wcdf1['freq'].[[198]]()\nwordcloud=WordCloud([[199]]'NanumGothic.ttf', width=1000, height=1000).[[200]](word_freq)\nplt.[[201]](wordcloud)\nplt.show()\nwordcloud=WordCloud(font_path='NanumGothic.ttf', [[202]]'white', [[203]]'autumn').generate_from_frequencies(word_freq)\nplt.imshow(wordcloud)\nplt.title('Word Frequency', size=13) # 제목 지정\nplt.show()\n\n# ━━ 7. 모양(마스크) 넣기 ━━\n# [상황] 워드 클라우드를 하트 모양 안에만 채우려고 한다.\n# [요구] ① 이미지 처리 라이브러리로 하트 그림을 열어 픽셀 배열로 바꿀 것\n#        ② 그 배열을 모양 틀로 넣어 워드 클라우드를 만들 것\n#        ③ 6 × 6 크기로 축 없이 그릴 것\nfrom [[204]] import [[205]]\nimport numpy as np\nim=Image.open('heart.png') # 이미지 파일 읽어오기\nmask_arr=np.array(im) # 픽셀 값 배열 형태 변환\nwordcloud=WordCloud(font_path='NanumGothic.ttf', background_color='white', colormap='autumn',width=700,height=700,random_state=43,[[206]]mask_arr,prefer_horizontal=True).generate_from_frequencies(word_freq)\nplt.figure(figsize=(6, 6))\nplt.imshow(wordcloud)\nplt.title('Word Frequency', size=13)\nplt.[[207]]('off')\nplt.show()",
      "hints": [
       [
        170,
@@ -1942,19 +1508,7 @@
       [
        178,
        "줄바꿈 문자"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 파일 읽어 단어로 자르기",
-     "situ": "폴더의 텍스트 파일을 모두 읽어 단어 단위로 모으려고 한다.",
-     "req": [
-      "파일 이름 패턴으로 폴더의 모든 txt 파일을 찾을 것",
-      "파일마다 읽기 모드로 열어 한 줄씩 읽을 것",
-      "줄을 공백으로 잘라 단어마다 양 끝의 마침표·쉼표를 떼고 리스트에 모을 것"
-     ],
-     "code": "import os\nimport [[179]]\nf1=[]\nfor file in glob.glob('*.txt'):\n  with open(file, '[[180]]', newline='') as filereader:\n    for row in filereader:\n      contents=row.[[181]]()\n      for i in contents:\n        contents=i.[[182]]('.').strip(',').strip('')\n        f1.[[183]](contents)\nf1",
-     "hints": [
+      ],
       [
        179,
        "패턴에 맞는 파일 이름 목록 (*.txt = 모든 txt)"
@@ -1974,29 +1528,7 @@
       [
        183,
        "리스트 끝에 값 추가"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 불용어 · 조사 지우기",
-     "situ": "모은 단어에 조사와 어미가 붙어 있어 같은 단어가 다르게 세어진다. 불필요한 글자를 더 떼어 낸다.",
-     "req": [
-      "양 끝의 ‘를’·‘을’과 따옴표를 뗄 것",
-      "‘합니다’·‘하세요’와 ‘에’까지 뗄 것"
-     ],
-     "code": "f1=[]\nfor file in glob.glob('*.txt'):\n  with open(file, 'r', newline='') as filereader:\n    for row in filereader:\n      contents=row.split()\n      for i in contents:\n        contents=i.strip('.').strip(',').strip('').strip('를').strip('을').strip(\"''\")\n        contents=contents.strip('합니다').strip('하세요')\n        contents=contents.strip('에')\n        f1.append(contents)\nf1",
-     "hints": []
-    },
-    {
-     "desc": "4. 단어 빈도수 구하기",
-     "situ": "단어마다 몇 번 나왔는지 세어 많이 나온 순서로 표를 만든다.",
-     "req": [
-      "단어별 개수를 셀 것",
-      "(단어, 개수) 쌍을 개수가 큰 순서로 정렬할 것",
-      "정렬 결과를 표로 바꾸고 열 이름을 word, freq로 붙인 뒤 word를 인덱스로 만들 것"
-     ],
-     "code": "from collections import Counter\nword_counts=[[184]](f1)\ndict(word_counts)\nwc=[[185]](word_counts.[[186]](),[[187]][[188]] count:count[1], [[189]]True)\nwc\nimport pandas as pd\nwcdf=pd.[[190]](wc)\nwcdf.[[191]]=['word', 'freq']\nwcdf1=wcdf.[[192]]('word')\nwcdf1.head()",
-     "hints": [
+      ],
       [
        184,
        "값마다 개수를 세는 딕셔너리"
@@ -2032,18 +1564,7 @@
       [
        192,
        "그 열을 행 이름(인덱스)으로"
-      ]
-     ]
-    },
-    {
-     "desc": "5. 설치 · 한글 글꼴",
-     "situ": "워드 클라우드에 한글이 깨지지 않게 패키지와 한글 글꼴을 준비한다.",
-     "req": [
-      "워드 클라우드 패키지와 한국어 처리 패키지를 설치할 것",
-      "나눔 글꼴을 설치하고, 글꼴 관리 모듈로 글꼴 파일 경로의 글꼴 설정을 만들 것"
-     ],
-     "code": "!pip install wordcloud\n!pip install konlpy\nimport pandas as pd\nimport numpy as np\nimport re\n# 한글 표현을 위해 폰트 설치\n%config InlineBackend.figure_format ='retina'\n!apt -qq -y install fonts-nanum > /dev/null\nimport matplotlib.[[193]] as [[194]]\n# 나눔바른고딕 사용\nfontpath='C:/Windows/Fonts/NanumGothic.ttf'\nfont=fm.[[195]](fname=fontpath, size=9)",
-     "hints": [
+      ],
       [
        193,
        "글꼴 관리 모듈"
@@ -2055,19 +1576,7 @@
       [
        195,
        "글꼴 파일로 글꼴 설정 만들기"
-      ]
-     ]
-    },
-    {
-     "desc": "6. 워드 클라우드 그리기",
-     "situ": "단어 빈도로 워드 클라우드를 그린다.",
-     "req": [
-      "빈도 열을 {단어: 빈도} 딕셔너리로 바꿀 것",
-      "나눔고딕 글꼴, 1000 × 1000 크기 워드 클라우드를 빈도로 만들어 그릴 것",
-      "배경 흰색, 글자 색 묶음 autumn으로 다시 만들고 제목을 붙일 것"
-     ],
-     "code": "import matplotlib.pyplot as plt\nfrom [[196]] import [[197]]\n\nword_freq=wcdf1['freq'].[[198]]()\nwordcloud=WordCloud([[199]]'NanumGothic.ttf', width=1000, height=1000).[[200]](word_freq)\nplt.[[201]](wordcloud)\nplt.show()\nwordcloud=WordCloud(font_path='NanumGothic.ttf', [[202]]'white', [[203]]'autumn').generate_from_frequencies(word_freq)\nplt.imshow(wordcloud)\nplt.title('Word Frequency', size=13) # 제목 지정\nplt.show()",
-     "hints": [
+      ],
       [
        196,
        "워드 클라우드 라이브러리 (소문자)"
@@ -2099,19 +1608,7 @@
       [
        203,
        "글자 색 묶음(팔레트)"
-      ]
-     ]
-    },
-    {
-     "desc": "7. 모양(마스크) 넣기",
-     "situ": "워드 클라우드를 하트 모양 안에만 채우려고 한다.",
-     "req": [
-      "이미지 처리 라이브러리로 하트 그림을 열어 픽셀 배열로 바꿀 것",
-      "그 배열을 모양 틀로 넣어 워드 클라우드를 만들 것",
-      "6 × 6 크기로 축 없이 그릴 것"
-     ],
-     "code": "from [[204]] import [[205]]\nimport numpy as np\nim=Image.open('heart.png') # 이미지 파일 읽어오기\nmask_arr=np.array(im) # 픽셀 값 배열 형태 변환\nwordcloud=WordCloud(font_path='NanumGothic.ttf', background_color='white', colormap='autumn',width=700,height=700,random_state=43,[[206]]mask_arr,prefer_horizontal=True).generate_from_frequencies(word_freq)\nplt.figure(figsize=(6, 6))\nplt.imshow(wordcloud)\nplt.title('Word Frequency', size=13)\nplt.[[207]]('off')\nplt.show()",
-     "hints": [
+      ],
       [
        204,
        "이미지 처리 라이브러리 (Pillow)"
@@ -2137,15 +1634,10 @@
    "title": "Ch12-4 지도 시각화 · 폴리엄",
    "items": [
     {
-     "desc": "1. 지도 띄우고 마커 표시",
-     "situ": "폴리엄으로 서울시청을 가운데로 한 지도를 띄우고 위치를 표시하려고 한다.",
-     "req": [
-      "지도 시각화 패키지를 설치하고 가져올 것",
-      "서울시청 좌표 [위도, 경도]를 가운데로, 확대 16인 지도를 만들 것",
-      "그 위치에 마커를 붙이고, 말풍선이 달린 마커를 하나 더 붙일 것",
-      "지도를 HTML 파일로 저장하고 화면에 보여 줄 것"
-     ],
-     "code": "!pip install folium\nimport [[208]]\n# 서울시청 지도 좌표인 위도 37.5662952, 경도 126.9779451인 지점을 location에 추가\nfoliumMap=folium.[[209]]([[210]][37.5662952, 126.9779451], [[211]]16)\n# 지도에서 마커를 표시할 위치를 location 옵션에 위도와 경도로 추가\nfolium.[[212]](location=[37.5662952, 126.9779451]).[[213]](foliumMap)\npopup=folium.[[214]]('서울시청위치.', [[215]]300)\nfolium.Marker(location=[37.5662952, 126.9779451], [[216]]popup).add_to(foliumMap)\nfoliumMap.[[217]]('./foliumMap.html')\nfoliumMap",
+     "desc": "예제 전체 코드 · 빈칸 17개",
+     "situ": "폴리엄으로 지도를 띄우고(초기 화면) 마커·팝업을 표시한 뒤, 스타벅스 매장 위치를 웹에서 받아(JSON) 표로 바꾸고 지도에 매장을 찍습니다.",
+     "req": [],
+     "code": "# ━━ 1. 지도 띄우고 마커 표시 ━━\n# [상황] 폴리엄으로 서울시청을 가운데로 한 지도를 띄우고 위치를 표시하려고 한다.\n# [요구] ① 지도 시각화 패키지를 설치하고 가져올 것\n#        ② 서울시청 좌표 [위도, 경도]를 가운데로, 확대 16인 지도를 만들 것\n#        ③ 그 위치에 마커를 붙이고, 말풍선이 달린 마커를 하나 더 붙일 것\n#        ④ 지도를 HTML 파일로 저장하고 화면에 보여 줄 것\n!pip install folium\nimport [[208]]\n# 서울시청 지도 좌표인 위도 37.5662952, 경도 126.9779451인 지점을 location에 추가\nfoliumMap=folium.[[209]]([[210]][37.5662952, 126.9779451], [[211]]16)\n# 지도에서 마커를 표시할 위치를 location 옵션에 위도와 경도로 추가\nfolium.[[212]](location=[37.5662952, 126.9779451]).[[213]](foliumMap)\npopup=folium.[[214]]('서울시청위치.', [[215]]300)\nfolium.Marker(location=[37.5662952, 126.9779451], [[216]]popup).add_to(foliumMap)\nfoliumMap.[[217]]('./foliumMap.html')\nfoliumMap\n\n# ━━ 2. 매장 위치 데이터 받기 ━━\n# [상황] 스타벅스 서울 매장 위치를 웹에서 받아 오려고 한다. 매장 찾기 주소에 조건을 담아 요청하면 JSON으로 답이 온다.\n# [요구] ① 웹 요청 라이브러리와 JSON → 표 변환 함수를 가져올 것\n#        ② 매장 찾기 주소에 서울(시도 코드 01) 조건을 담아 POST 방식으로 요청할 것\n#        ③ 응답 JSON을 딕셔너리로 바꾸고 자료형을 출력할 것\nimport [[218]]\nimport folium\nfrom pandas.io.json import [[219]]\ntargetSite='https://www.starbucks.co.kr/store/getStore.do?r=8K3XF06R9Q'\nreq=requests.[[220]](targetSite, [[221]]{\n'ins_lat': 37.563398,\n'ins_lng': 126.9863309,\n'p_sido_cd': '01',\n'p_gugun_cd': '',\n'in_biz_cd': '',\n'iend': 600,\n'set_date': ''\n})\nstarbucks=req.[[222]]()\nprint(type(starbucks))\n\n# ━━ 3. 표로 바꾸고 필요한 열만 ━━\n# [상황] 받은 딕셔너리를 표로 바꾸고, 지도에 쓸 열만 남긴다.\n# [요구] ① 딕셔너리의 'list' 키에 든 매장 목록을 표로 펼 것\n#        ② 매장명·시도·구군·도로명 주소·위도·경도 열만 고를 것\n#        ③ 위도·경도를 실수로 바꿀 것\nstarbucks_df=json_normalize(starbucks, '[[223]]')\nstarbucks_df\nstarbucks_df_map=starbucks_df[['s_name','sido_code','sido_name','gugun_code','gugun_name',\n'doro_address','lat','lot']]\nstarbucks_df_map\nstarbucks_df_map['lat']=starbucks_df_map['lat'].[[224]](float)\nstarbucks_df_map['lot']=starbucks_df_map['lot'].astype(float)\n\n# ━━ 4. 매장 마커 찍기 ━━\n# [상황] 종각 근처 매장 세 곳을 지도에 표시한다.\n# [요구] ① 종각 근처를 가운데로 확대 17인 지도를 만들 것\n#        ② 종각점·종로관철점·종로구청점 위치에 이름 말풍선이 달린 마커를 붙일 것\n#        ③ 지도를 HTML 파일로 저장할 것\nstarbucksMap=folium.Map(location=[37.5700249, 126.9836398], zoom_start=17)\npopup=folium.Popup('종각점', max_width=300)\nfolium.Marker(location=[37.569918, 126.984528], popup=popup).add_to(starbucksMap)\npopup=folium.Popup('종로관철점', max_width=300)\nfolium.Marker(location=[37.569058, 126.986013], popup=popup).add_to(starbucksMap)\npopup=folium.Popup('종로구청점', max_width=300)\nfolium.Marker(location=[37.572662, 126.981138], popup=popup).add_to(starbucksMap)\nstarbucksMap.save('./starMap1.html')\nstarbucksMap",
      "hints": [
       [
        208,
@@ -2186,19 +1678,7 @@
       [
        217,
        "지도를 HTML 파일로 저장"
-      ]
-     ]
-    },
-    {
-     "desc": "2. 매장 위치 데이터 받기",
-     "situ": "스타벅스 서울 매장 위치를 웹에서 받아 오려고 한다. 매장 찾기 주소에 조건을 담아 요청하면 JSON으로 답이 온다.",
-     "req": [
-      "웹 요청 라이브러리와 JSON → 표 변환 함수를 가져올 것",
-      "매장 찾기 주소에 서울(시도 코드 01) 조건을 담아 POST 방식으로 요청할 것",
-      "응답 JSON을 딕셔너리로 바꾸고 자료형을 출력할 것"
-     ],
-     "code": "import [[218]]\nimport folium\nfrom pandas.io.json import [[219]]\ntargetSite='https://www.starbucks.co.kr/store/getStore.do?r=8K3XF06R9Q'\nreq=requests.[[220]](targetSite, [[221]]{\n'ins_lat': 37.563398,\n'ins_lng': 126.9863309,\n'p_sido_cd': '01',\n'p_gugun_cd': '',\n'in_biz_cd': '',\n'iend': 600,\n'set_date': ''\n})\nstarbucks=req.[[222]]()\nprint(type(starbucks))",
-     "hints": [
+      ],
       [
        218,
        "웹 서버에 요청을 보내는 라이브러리"
@@ -2218,19 +1698,7 @@
       [
        222,
        "응답(JSON 글자)을 파이썬 딕셔너리로"
-      ]
-     ]
-    },
-    {
-     "desc": "3. 표로 바꾸고 필요한 열만",
-     "situ": "받은 딕셔너리를 표로 바꾸고, 지도에 쓸 열만 남긴다.",
-     "req": [
-      "딕셔너리의 'list' 키에 든 매장 목록을 표로 펼 것",
-      "매장명·시도·구군·도로명 주소·위도·경도 열만 고를 것",
-      "위도·경도를 실수로 바꿀 것"
-     ],
-     "code": "starbucks_df=json_normalize(starbucks, '[[223]]')\nstarbucks_df\nstarbucks_df_map=starbucks_df[['s_name','sido_code','sido_name','gugun_code','gugun_name',\n'doro_address','lat','lot']]\nstarbucks_df_map\nstarbucks_df_map['lat']=starbucks_df_map['lat'].[[224]](float)\nstarbucks_df_map['lot']=starbucks_df_map['lot'].astype(float)",
-     "hints": [
+      ],
       [
        223,
        "JSON 안에서 매장 목록이 들어 있는 키 이름"
@@ -2240,17 +1708,6 @@
        "자료형 바꾸기"
       ]
      ]
-    },
-    {
-     "desc": "4. 매장 마커 찍기",
-     "situ": "종각 근처 매장 세 곳을 지도에 표시한다.",
-     "req": [
-      "종각 근처를 가운데로 확대 17인 지도를 만들 것",
-      "종각점·종로관철점·종로구청점 위치에 이름 말풍선이 달린 마커를 붙일 것",
-      "지도를 HTML 파일로 저장할 것"
-     ],
-     "code": "starbucksMap=folium.Map(location=[37.5700249, 126.9836398], zoom_start=17)\npopup=folium.Popup('종각점', max_width=300)\nfolium.Marker(location=[37.569918, 126.984528], popup=popup).add_to(starbucksMap)\npopup=folium.Popup('종로관철점', max_width=300)\nfolium.Marker(location=[37.569058, 126.986013], popup=popup).add_to(starbucksMap)\npopup=folium.Popup('종로구청점', max_width=300)\nfolium.Marker(location=[37.572662, 126.981138], popup=popup).add_to(starbucksMap)\nstarbucksMap.save('./starMap1.html')\nstarbucksMap",
-     "hints": []
     }
    ]
   }
