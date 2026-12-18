@@ -131,6 +131,28 @@ def commented_html(code):
 GAP = '<span class="row gap"></span>'
 
 
+def fig_row(name, alt):
+    """코드 바로 아래 '실행 결과' 차트 (build_bigdata_figs.py가 만든 파일이 있을 때만).
+    이론 페이지 주소가 /bigdata/theory/라서 ../../ 상대 경로로 assets를 가리킨다."""
+    png = os.path.join(ROOT, 'assets', 'img', 'bigdata', name + '.png')
+    htm = os.path.join(ROOT, 'assets', 'bigdata', name + '.html')
+    if os.path.exists(png):
+        from struct import unpack
+        with open(png, 'rb') as f: w, h = unpack('>II', f.read(24)[16:24])
+        body = (f'<img src="../../assets/img/bigdata/{name}.png" width="{w}" height="{h}" '
+                f'loading="lazy" decoding="async" alt="{escape(alt)} 실행 결과">')
+    elif os.path.exists(htm):
+        body = (f'<iframe src="../../assets/bigdata/{name}.html" loading="lazy" '
+                f'title="{escape(alt)} 실행 결과 지도"></iframe>')
+    else:
+        return None
+    FIGS.append(name)
+    return f'<span class="row fig"><span class="fh"># ▼ 실행 결과</span><span class="fb">{body}</span></span>'
+
+
+FIGS = []
+
+
 def chapter_html(ch):
     """장 하나 = 예제 프로그램 하나: 단계별 코드를 한 블록으로 잇고, 단계 제목은 구분 주석으로 넣는다.
     포인트는 블록 아래에 단계 번호를 붙여 모은다."""
@@ -144,6 +166,8 @@ def chapter_html(ch):
             nmark += count_marks(code)
             if ii: parts.append(GAP)
             parts += commented_html(code)
+            fr = fig_row(f'{ch["id"]}-{si}-{ii + 1}', title)
+            if fr: parts.append(fr)
             notes.append(f'<li><span class="sn">{si}</span>{exp}</li>')
     h.append('<div class="card">')
     h.append(f'<pre class="code study"><code>{"".join(parts)}</code></pre>')
@@ -248,6 +272,7 @@ def main():
     with open(os.path.join(ROOT, '_data', 'bigdata', 'quiz.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(quiz, f, ensure_ascii=False, indent=1)
     nlines = sum(1 for _ in USED_LINES)
+    print(f'차트 {len(FIGS)}개:', ' '.join(FIGS))
     print(f'theory: 형광 {total}곳 · 해석 {len(LINE_KO)}줄 / quiz: 빈칸 {blanks.n}개, 문제 {sum(len(s["items"]) for s in sections)}개, 문법 카드 {len(syn)}개')
     for s in sections: print(' ', s['id'], s['title'], sum(len(i['hints']) for i in s['items']))
 
