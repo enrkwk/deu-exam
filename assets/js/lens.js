@@ -1,9 +1,9 @@
 // 이론 페이지 보기 필터와 용어 사전.
-// 본문 항목의 data-k: m = ★ 출제, e = 출제 예상, x = 참고. data-term = 용어 이해(함께 붙음). <dfn>은 용어 사전에 모읍니다.
+// 본문 항목의 data-k: m = 시험 안내(교수님 시험 안내에서 짚은 주제), e = 강의(강의에서만 강조). data-term = 용어 이해(함께 붙음). <dfn>은 용어 사전에 모읍니다.
 (function(){
 const main=document.getElementById('main'); if(!main) return;
 const KEY='lens-'+location.pathname;
-const MODES={all:null,m:e=>e.dataset.k==='m',me:e=>e.dataset.k==='m'||e.dataset.k==='e',t:e=>e.hasAttribute('data-term')};
+const MODES={all:null,m:e=>e.dataset.k==='m',e:e=>e.dataset.k==='e',t:e=>e.hasAttribute('data-term')};
 const items=[...main.querySelectorAll('[data-k]')].filter(e=>!e.closest('.keep'));
 
 // 용어 사전: 각 <dfn>이 들어 있는 문장(" / "로 나뉜 조각)을 정의로 씀

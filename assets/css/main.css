@@ -388,9 +388,12 @@ details.guide[open] .chev{transform:rotate(180deg)}
 .chip.m,[data-k="m"]::before{color:var(--m-ink);background:var(--m-bg)}
 .chip.e,[data-k="e"]::before{color:var(--e-ink);background:var(--e-bg)}
 .chip.t,[data-k="t"]::before{color:var(--t-ink);background:var(--t-bg)}
+.qa .qtag{display:inline-block;margin-right:8px;padding:0 7px;border-radius:6px;font-size:.7rem;font-weight:700;font-style:normal;line-height:1.75;vertical-align:.12em}
+.qa .qtag.m{color:var(--m-ink);background:var(--m-bg)}
+.qa .qtag.e{color:var(--e-ink);background:var(--e-bg)}
 .chip.x,[data-k="x"]::before{color:var(--x-ink);background:var(--x-bg);border:1px solid var(--line)}
-[data-k="m"]::before{content:"★ 출제"}
-[data-k="e"]::before{content:"출제 예상"}
+[data-k="m"]::before{content:"시험 안내"}
+[data-k="e"]::before{content:"강의"}
 [data-k="t"]::before{content:"용어 이해"}
 [data-k="x"]::before{content:"참고"}
 [data-term]::after{content:"용어 이해";display:inline-block;margin-left:8px;padding:0 8px;border-radius:6px;font-size:.72rem;font-weight:700;line-height:1.75;white-space:nowrap;vertical-align:.1em;color:var(--t-ink);background:var(--t-bg)}

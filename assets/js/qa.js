@@ -31,12 +31,14 @@ let qn=0;
 Q.sections.forEach(sec=>{
   const s=document.createElement('section'); s.id=sec.id;
   s.innerHTML=`<h2>${esc(sec.title)}</h2>`;
-  sec.items.forEach(({q,a,choices,answer,fields,base,graph,steps})=>{
+  sec.items.forEach(({q,a,choices,answer,fields,base,graph,steps,src})=>{
     const n=++qn;
+    // src: m = 시험 안내에서 짚은 주제, e = 강의에서만 강조한 것
+    const tag=src?`<i class="qtag ${src}">${src==='e'?'강의':'시험 안내'}</i>`:'';
     const d=document.createElement('div'); d.className='q qa'; d.dataset.n=n;
     if(fields){
       d.classList.add('calc'); const v=saved.calc[n]||[];
-      d.innerHTML=`<p><span>${n}</span>${esc(q)}</p>
+      d.innerHTML=`<p><span>${n}</span>${tag}${esc(q)}</p>
 <div class="qa-body">
   <div class="calc-fields">${fields.map((f,i)=>`<label><span>${esc(f.l)} =</span><input inputmode="decimal" autocomplete="off" spellcheck="false" data-i="${i}" data-v="${f.v}" value="${esc(v[i]||'')}" aria-label="${n}번 ${esc(f.l)}"><em>${esc(String(f.v).replace('-','−'))}</em></label>`).join('')}</div>
   <div class="qa-row"><button type="button" class="check primary">확인</button><button type="button" class="steps-btn" aria-expanded="false" hidden>풀이 보기</button></div>
@@ -46,7 +48,7 @@ Q.sections.forEach(sec=>{
     }
     if(choices){
       d.classList.add('mc'); d.dataset.answer=answer;
-      d.innerHTML=`<p><span>${n}</span>${esc(q)}</p>
+      d.innerHTML=`<p><span>${n}</span>${tag}${esc(q)}</p>
 <div class="qa-body">
   <ol class="mc-opts">${choices.map((c,i)=>`<li><button type="button" data-i="${i}"><b>${'①②③④⑤'[i]}</b>${esc(c)}</button></li>`).join('')}</ol>
   <div class="qa-ans" hidden><b>해설</b> ${esc(a)}</div>
@@ -54,7 +56,7 @@ Q.sections.forEach(sec=>{
 </div>`;
       s.appendChild(d); return;
     }
-    d.innerHTML=`<p><span>${n}</span>${esc(q)}</p>
+    d.innerHTML=`<p><span>${n}</span>${tag}${esc(q)}</p>
 <div class="qa-body">
   <textarea rows="2" placeholder="내 답 (선택)" aria-label="${n}번 내 답" spellcheck="false">${esc(saved.notes[n]||'')}</textarea>
   <div class="qa-row">
