@@ -11,7 +11,7 @@ _data/ml/quiz.json       머신러닝 문제 (객관식 + 계산 문제, type: q
 _layouts/                공통 헤더 · 이론 · 문제 레이아웃
 _includes/ml/fig/        머신러닝 이론 그림 (SVG)
 assets/css, assets/js    스타일 · 문제 엔진(qa.js, blank.js) · 이론 보기 필터(lens.js)
-ml/theory.html           머신러닝 이론 1~7장 겹치는 것 + 8~16장 (교수님 시험 안내 기준 ★ 출제 / 출제 예상 / 용어 이해 / 참고) → /ml/theory/
+ml/theory.html           머신러닝 이론 1~7장 겹치는 것 + 8~16장 (교수님 시험 안내 기준 ★ 출제 / 출제 예상 / 용어 이해 · 참고 설명과 몰라도 되는 내용은 뺌) → /ml/theory/
 ml/quiz.html             머신러닝 객관식 예상 문제 + 계산 문제 → /ml/quiz/
 _data/bigdata/quiz.json  빅데이터 코드 빈칸 문제 (build_bigdata.py가 생성)
 bigdata/theory.html      빅데이터 예제 해석: Ch11 인공지능 분석 → Ch12 데이터 시각화, 코드 줄마다 위에 # 해석 주석 (build_bigdata.py가 생성) → /bigdata/theory/
@@ -27,8 +27,7 @@ scripts/                 빅데이터 페이지 생성 스크립트 (build_bigda
 
 - ★ 출제: 교수님 시험 안내에서 짚은 것, 또는 강의에서 "시험 나올 수 있으니까 · 알아두십시오"라고 직접 말한 것
 - 출제 예상: 강의에서 설명·강조했거나 숫자를 짚어 준 예제
-- 참고: 이해용 설명·코드
-- 교수님이 "몰라도 된다 · 가볍게 · 크게 중요하지 않다"고 한 것은 장 끝 **몰라도 되는 것**에만 적음
+- 참고 설명 · 강의 인용 · "몰라도 되는 것"과, 시험 안내와 관계없는 데이터 개수 · 코드 세부는 2026-12-18에 모두 뺌
 - 7·8장은 중간고사 사이트(deug3middleexam)의 정리와 그림을 옮겨 옴
 
 ## 빅데이터 고치는 법
