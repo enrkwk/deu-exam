@@ -136,7 +136,7 @@ permalink: /ml/theory/
 <li data-k="m">경사하강법 = 기울기의 반대 방향으로 조금씩 이동하며 <b>오차가 최소(기울기 0)</b>인 곳을 찾는 방법 → 9장 오차 역전파·고급 경사하강법의 바탕</li>
 <li data-k="m">시그모이드 = 0 ~ 1 사이 S자 함수, 로지스틱 회귀(참/거짓)에 씀 → 9장 기울기 소실의 원인 · 이항 분류 출력층</li>
 <li data-k="m" data-term><dfn>퍼셉트론</dfn> = 입력값 여러 개에 <b>가중치를 곱해 더하고(가중합)</b> 활성화 함수로 출력을 정하는, 최초로 ‘학습’을 하게 한 인공 신경망의 기본 단위 (로젠블랫, 1957). 뇌의 뉴런을 본뜸</li>
-<li data-k="m" data-term><dfn>가중합</dfn> = 입력과 가중치를 모두 곱한 뒤 <b>바이어스를 더한 값</b>: y = x₁w₁ + x₂w₂ + b → <a href="#calc11">풀이 ⑪</a></li>
+<li data-k="m" data-term><dfn>가중합</dfn> = 입력과 가중치를 모두 곱한 뒤 <b>바이어스를 더한 값</b>: y = x₁w₁ + x₂w₂ + b → <a href="#calc8">풀이 ⑧</a></li>
 </ul>
 <figure class="fig">{% include ml/fig/perceptron.svg %}<figcaption>퍼셉트론: 입력 × 가중치의 합 + 바이어스 → 활성화 함수 → 출력</figcaption></figure>
 </div>
@@ -159,9 +159,9 @@ permalink: /ml/theory/
 <h3>해결 1: 다층 퍼셉트론 (은닉층)</h3>
 <ul>
 <li data-k="m" data-term><dfn>다층 퍼셉트론</dfn> = 단일 퍼셉트론으로 풀 수 없는 XOR을 풀려고, 입력층과 출력층 사이에 <b>은닉층</b>을 두어 <b>퍼셉트론 두 개를 한 번에 계산</b>하게 한 것 (종이를 휘어 선 두 개를 동시에 긋기)</li>
-<li data-k="m">은닉층에서 <b>NAND</b>와 <b>OR</b>을 동시에 계산하고, 두 결과를 <b>AND</b>로 합치면 XOR → <a href="#calc12">풀이 ⑫</a></li>
+<li data-k="m">은닉층에서 <b>NAND</b>와 <b>OR</b>을 동시에 계산하고, 두 결과를 <b>AND</b>로 합치면 XOR → <a href="#calc9">풀이 ⑨</a></li>
 <li data-k="m" data-term><dfn>은닉층</dfn> = 입력층과 출력층 사이에 숨어 있는 층 / <dfn>노드</dfn> = 은닉층에서 값이 모이는 중간 정거장(n₁, n₂). 노드마다 가중합 → 활성화 함수(시그모이드) → 다음 층으로</li>
-<li data-k="m">입력 2 → 은닉 노드 2 → 출력 1이면 <b>가중치 6개 + 바이어스 3개</b>가 필요 → <a href="#calc13">풀이 ⑬</a> (가중치 계산의 시작: 10장 이후 모든 모델에 같은 방법)</li>
+<li data-k="m">입력 2 → 은닉 노드 2 → 출력 1이면 <b>가중치 6개 + 바이어스 3개</b>가 필요 → <a href="#calc1">풀이 ①</a> (가중치 계산의 시작: 10장 이후 모든 모델에 같은 방법)</li>
 </ul>
 <figure class="fig">{% include ml/fig/mlp.svg %}<figcaption>입력 2 · 은닉 노드 2 · 출력 1인 다층 퍼셉트론</figcaption></figure>
 </div>
@@ -194,7 +194,7 @@ permalink: /ml/theory/
 <h3>기울기 소실 문제</h3>
 <ul>
 <li data-k="m" data-term><dfn>기울기 소실</dfn> = 층을 깊게 쌓으면 역전파가 진행될수록 기울기가 점점 0에 가까워져, 출력층에서 시작한 가중치 업데이트가 <b>처음 층까지 전달되지 않는</b> 현상 (사람으로 치면 “치매”)</li>
-<li data-k="m">원인 = 활성화 함수로 쓴 <b>시그모이드</b>. 시그모이드를 미분하면 <b>최댓값이 0.25</b> → 층을 지날 때마다 25% 이하만 남아 곱할수록 0에 가까워짐 → <a href="#calc5">풀이 ⑤</a></li>
+<li data-k="m">원인 = 활성화 함수로 쓴 <b>시그모이드</b>. 시그모이드를 미분하면 <b>최댓값이 0.25</b> → 층을 지날 때마다 25% 이하만 남아 곱할수록 0에 가까워짐 → <a href="#calc2">풀이 ②</a></li>
 <li data-k="m">은닉층을 두껍게 쌓으면 정확도가 오를 것 같지만, 너무 깊으면 기울기 소실 + 비용 증가 → <b>적절한 은닉층 개수</b>가 필요 (정수기 필터 100층에서는 물이 안 나옴)</li>
 </ul>
 <figure class="fig">{% include ml/fig/vanish.svg %}<figcaption>시그모이드의 미분은 가장 커도 0.25, 렐루의 미분은 x &gt; 0이면 1</figcaption></figure>
@@ -334,7 +334,7 @@ history = model.fit(X, y, epochs=100, batch_size=5)</code></pre>
 <ul>
 <li data-k="m">코드 읽는 법: <code>Dense(노드 수, input_dim=입력 수, activation=…)</code>. <b>첫 Dense에만 input_dim</b>이 있고(입력층은 따로 add하지 않음), 다음 Dense의 입력은 앞 층의 노드 수. 마지막 Dense가 출력층</li>
 <li data-k="m">→ 입력 <b>8</b> → 은닉1 <b>12</b>(렐루) → 은닉2 <b>8</b>(렐루) → 출력 <b>1</b>(시그모이드, 당뇨/정상 이항 분류) = Dense 층 3개(은닉 2 + 출력 1)</li>
-<li data-k="m">가중치 개수 = 앞 층 노드 × 뒤 층 노드 + <b>바이어스(뒤 층 노드 수)</b> → 108 + 104 + 9 = <b>221개</b> = 학습하며 수정해야 할 파라미터 → <a href="#calc2">풀이 ②</a></li>
+<li data-k="m">가중치 개수 = 앞 층 노드 × 뒤 층 노드 + <b>바이어스(뒤 층 노드 수)</b> → 108 + 104 + 9 = <b>221개</b> = 학습하며 수정해야 할 파라미터 → <a href="#calc1">풀이 ①</a></li>
 </ul>
 <div class="tbl"><table>
 <tr><th><code>model.summary()</code> Layer</th><th>Output Shape</th><th>Param #</th><th>계산</th></tr>
@@ -368,9 +368,9 @@ history = model.fit(X, y, epochs=100, batch_size=5)</code></pre>
 <div class="card">
 <h3>소프트맥스와 카테고리컬 크로스 엔트로피</h3>
 <ul>
-<li data-k="m" data-term><dfn>소프트맥스</dfn> = 다중 분류의 <b>출력층</b>에 쓰는 활성화 함수. 각 클래스일 확률을 내고, <b>모두 더하면 1</b> (예: A 0.1, B 0.3, C 0.6 → C일 확률이 가장 높음) → <a href="#calc6">풀이 ⑥</a></li>
+<li data-k="m" data-term><dfn>소프트맥스</dfn> = 다중 분류의 <b>출력층</b>에 쓰는 활성화 함수. 각 클래스일 확률을 내고, <b>모두 더하면 1</b> (예: A 0.1, B 0.3, C 0.6 → C일 확률이 가장 높음) → <a href="#calc3">풀이 ③</a></li>
 <li data-k="m">이항 분류는 출력 1개(시그모이드, 0.5 이상이면 1), 다중 분류는 <b>출력 노드 = 클래스 수</b>(소프트맥스) + 손실 함수 <code>categorical_crossentropy</code></li>
-<li data-k="m">구조: 입력 4 → 은닉 12 → 은닉 8 → 출력 <b>3</b>(소프트맥스), 파라미터 60 + 104 + 27 = <b>191개</b>. 에포크 50, 배치 5 → 정확도 약 <b>96%</b>(150개 중 144개) → <a href="#calc3">풀이 ③</a></li>
+<li data-k="m">구조: 입력 4 → 은닉 12 → 은닉 8 → 출력 <b>3</b>(소프트맥스), 파라미터 60 + 104 + 27 = <b>191개</b>. 에포크 50, 배치 5 → 정확도 약 <b>96%</b>(150개 중 144개) → <a href="#calc1">풀이 ①</a></li>
 </ul>
 <pre class="code"><code>y = pd.get_dummies(y)                                  # 원-핫 인코딩
 model = Sequential()
@@ -396,7 +396,7 @@ history = model.fit(X, y, epochs=50, batch_size=5)</code></pre>
 <div class="card">
 <h3>학습셋과 테스트셋 나누기</h3>
 <ul>
-<li data-k="m" data-term>과적합을 막는 가장 간단한 방법 = <dfn>학습셋</dfn>(공부용)과 <dfn>테스트셋</dfn>(시험용)을 <b>분리</b>. 보통 <b>7 : 3</b>(또는 8 : 2, 85 : 15), 랜덤으로 나눔 → <a href="#calc7">풀이 ⑦</a></li>
+<li data-k="m" data-term>과적합을 막는 가장 간단한 방법 = <dfn>학습셋</dfn>(공부용)과 <dfn>테스트셋</dfn>(시험용)을 <b>분리</b>. 보통 <b>7 : 3</b>(또는 8 : 2, 85 : 15), 랜덤으로 나눔 → <a href="#calc4">풀이 ④</a></li>
 </ul>
 <pre class="code"><code>from sklearn.model_selection import train_test_split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, shuffle=True)
@@ -424,7 +424,7 @@ print('Test accuracy:', score[1])</code></pre>
 <ul>
 <li data-k="m">7 : 3으로 나누면 <b>테스트셋 30%는 학습에 쓸 수 없다</b>는 단점. 데이터를 모으기 어렵거나 비용이 큰 경우가 많음 (큰 IT 회사가 좋은 AI를 만드는 이유 = 데이터)</li>
 <li data-k="m" data-term><dfn>K겹 교차 검증</dfn> = 데이터를 <b>k개로 나눠 하나씩 테스트셋</b>으로 쓰고 나머지를 모두 학습셋으로 써서 k번 반복 → 정확도의 <b>평균</b>을 냄. 모든 데이터를 학습과 테스트에 쓰므로 <b>더 신뢰성 있는</b> 정확도</li>
-<li data-k="m">사이킷런 <code>KFold(n_splits=5, shuffle=True)</code>. 강의 예: 5번 정확도 74%, 81%, 88%, 90%, 73% → 평균 약 81% → <a href="#calc8">풀이 ⑧</a></li>
+<li data-k="m">사이킷런 <code>KFold(n_splits=5, shuffle=True)</code>. 강의 예: 5번 정확도 74%, 81%, 88%, 90%, 73% → 평균 약 81% → <a href="#calc5">풀이 ⑤</a></li>
 </ul>
 <figure class="fig">{% include ml/fig/split.svg %}<figcaption>학습 · 검증 · 테스트셋 나누기(14장)와 5겹 교차 검증</figcaption></figure>
 </div>
@@ -437,7 +437,7 @@ print('Test accuracy:', score[1])</code></pre>
 <h3>검증셋</h3>
 <ul>
 <li data-k="m" data-term><dfn>테스트셋</dfn>의 목적 = 학습이 <b>끝난 모델을 테스트</b> / <dfn>검증셋</dfn>의 목적 = <b>최적의 학습 파라미터</b>(에포크, 배치 사이즈 등)를 찾는 것. 검증 결과를 추적하며 최적 모델을 만듦</li>
-<li data-k="m"><code>train_test_split(test_size=0.2)</code>로 테스트 20%를 떼고, <code>fit(..., validation_split=0.25)</code>로 남은 80%의 25% = 전체의 20%를 검증셋으로 → <b>학습 : 검증 : 테스트 = 6 : 2 : 2</b>(통상 많이 쓰는 비율) → <a href="#calc7">풀이 ⑦</a></li>
+<li data-k="m"><code>train_test_split(test_size=0.2)</code>로 테스트 20%를 떼고, <code>fit(..., validation_split=0.25)</code>로 남은 80%의 25% = 전체의 20%를 검증셋으로 → <b>학습 : 검증 : 테스트 = 6 : 2 : 2</b>(통상 많이 쓰는 비율) → <a href="#calc4">풀이 ④</a></li>
 </ul>
 <pre class="code"><code>X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, shuffle=True)
 history = model.fit(X_train, y_train, epochs=50, batch_size=500,
@@ -497,7 +497,7 @@ model.add(Dense(30, activation='relu'))
 model.add(Dense(40, activation='relu'))
 model.add(Dense(1))                                    # 활성화 함수 없음 = 숫자 그대로
 model.compile(optimizer='adam', loss='mean_squared_error')</code></pre>
-<p class="note">교재 코드는 집값과 상관도가 높은 속성 5개(+ 집값 1개 = 6열)를 씀 → 가중치 1,671개 → <a href="#calc4">풀이 ④</a></p>
+<p class="note">교재 코드는 집값과 상관도가 높은 속성 5개(+ 집값 1개 = 6열)를 씀 → 가중치 1,671개 → <a href="#calc1">풀이 ①</a></p>
 </div>
 </section>
 
@@ -514,7 +514,7 @@ model.compile(optimizer='adam', loss='mean_squared_error')</code></pre>
 <div class="card">
 <h3>데이터 전처리: 1차원 변환 · 정규화 · 원-핫</h3>
 <ul>
-<li data-k="e" data-term><dfn>정규화</dfn>(노멀라이제이션) = 데이터의 폭이 클 때 적절한 범위로 바꾸는 것. 케라스는 <b>0 ~ 1 사이 값</b>일 때 최적 → 0 ~ 255를 <b>255로 나눔</b> (먼저 정수 → 실수 <code>astype('float32')</code>로 형 변환) → <a href="#calc12">풀이 ⑫</a></li>
+<li data-k="e" data-term><dfn>정규화</dfn>(노멀라이제이션) = 데이터의 폭이 클 때 적절한 범위로 바꾸는 것. 케라스는 <b>0 ~ 1 사이 값</b>일 때 최적 → 0 ~ 255를 <b>255로 나눔</b> (먼저 정수 → 실수 <code>astype('float32')</code>로 형 변환)</li>
 <li data-k="m">기본 딥러닝(입력 784 → 은닉 512 → 소프트맥스 10) → 정확도 약 <b>98.16%</b>. 파라미터만 784 × 512 + 512 + 512 × 10 + 10 = <b>407,050개</b> → 이미지가 크면 일반 신경망은 파라미터가 폭발 → CNN이 필요한 이유</li>
 </ul>
 <pre class="code"><code>(X_train, y_train), (X_test, y_test) = mnist.load_data()       # 6만 / 1만
@@ -525,7 +525,7 @@ y_train = to_categorical(y_train, 10)                            # 원-핫 인�
 <h3>컨볼루션 층: 커널(필터)과 특징 맵</h3>
 <ul>
 <li data-k="m" data-term><dfn>커널</dfn>(필터) = 입력 데이터 위를 한 칸씩 움직이며 곱하고 더해서 <b>특징을 추출</b>하는 작은 행렬 / <dfn>특징 맵</dfn>(피처 맵) = 커널을 적용해 얻은 결과 (컨볼루션 층 = 특징 맵, 같은 의미)</li>
-<li data-k="m">커널을 적용하면 데이터가 줄어듦: 4 × 4 입력 + 2 × 2 커널 → <b>3 × 3</b> 특징 맵 → <a href="#calc9">풀이 ⑨</a></li>
+<li data-k="m">커널을 적용하면 데이터가 줄어듦: 4 × 4 입력 + 2 × 2 커널 → <b>3 × 3</b> 특징 맵 → <a href="#calc6">풀이 ⑥</a></li>
 <li data-k="m"><code>Conv2D(32, kernel_size=(3, 3), input_shape=(28, 28, 1), activation='relu')</code> = 커널 32개, 크기 3 × 3, 입력 28 × 28 × <b>채널</b>(1 = 흑백, 3 = 컬러)</li>
 </ul>
 <figure class="fig">{% include ml/fig/cnn.svg %}<figcaption>커널을 적용해 특징 맵을 만들고(왼쪽), 맥스 풀링으로 축소(오른쪽)</figcaption></figure>
@@ -533,9 +533,9 @@ y_train = to_categorical(y_train, 10)                            # 원-핫 인�
 <div class="card">
 <h3>맥스 풀링 · 드롭아웃 · 플래튼</h3>
 <ul>
-<li data-k="m" data-term><dfn>풀링</dfn>(서브 샘플링) = 컨볼루션 결과가 여전히 크고 복잡할 때 <b>한 번 더 축소</b>하는 것 / <dfn>맥스 풀링</dfn> = 영역에서 <b>가장 큰 값</b>만 남김 (주로 씀) / <dfn>평균 풀링</dfn> = 영역의 <b>평균값</b>을 남김 → <a href="#calc10">풀이 ⑩</a></li>
+<li data-k="m" data-term><dfn>풀링</dfn>(서브 샘플링) = 컨볼루션 결과가 여전히 크고 복잡할 때 <b>한 번 더 축소</b>하는 것 / <dfn>맥스 풀링</dfn> = 영역에서 <b>가장 큰 값</b>만 남김 (주로 씀) / <dfn>평균 풀링</dfn> = 영역의 <b>평균값</b>을 남김 → <a href="#calc7">풀이 ⑦</a></li>
 <li data-k="m"><code>MaxPooling2D(pool_size=2)</code> → 가로·세로가 <b>절반</b> (4 × 4 → 2 × 2)</li>
-<li data-k="m" data-term><dfn>드롭아웃</dfn> = 노드나 층이 많으면 과적합이 생기므로, <b>은닉층의 노드 일부를 랜덤하게 꺼서</b> 과적합을 효과적으로 방지하는 기법. <code>Dropout(0.25)</code> = 노드의 <b>25%</b>를 끔 → <a href="#calc13">풀이 ⑬</a></li>
+<li data-k="m" data-term><dfn>드롭아웃</dfn> = 노드나 층이 많으면 과적합이 생기므로, <b>은닉층의 노드 일부를 랜덤하게 꺼서</b> 과적합을 효과적으로 방지하는 기법. <code>Dropout(0.25)</code> = 노드의 <b>25%</b>를 끔</li>
 <li data-k="m" data-term><dfn>플래튼</dfn>(Flatten) = 컨볼루션 층·맥스 풀링은 이미지를 <b>2차원 배열</b>로 다루므로, 이를 <b>1차원 배열로 펼쳐</b> 기본 층(<code>Dense</code>)에 넣을 수 있게 하는 함수</li>
 <li data-k="m">CNN 순서: 컨볼루션 → 컨볼루션 → 맥스 풀링 → 드롭아웃 → 플래튼 → Dense(128) → 드롭아웃 → 소프트맥스 10 → 정확도 약 <b>99.17%</b>, 학습도 더 빨리 끝남(23번째 에포크에서 중단)</li>
 </ul>
@@ -556,81 +556,59 @@ model.add(Dense(10, activation='softmax'))</code></pre>
 <div class="card">
 <p>강의에서 숫자를 짚어 준 계산을 모았습니다. 시험에서는 숫자만 바꿔 나올 수 있으니 순서를 외우고 연습 문제를 직접 풀어 보세요. 숫자를 바꾼 문제는 <a href="{{ '/ml/quiz/#calc' | relative_url }}">문제 → 계산 문제 풀어보기</a>에서 적고 채점할 수 있습니다.</p>
 <div class="formula">층 하나의 가중치 개수 = 앞 층 노드 수 × 뒤 층 노드 수 + 뒤 층 노드 수(바이어스)</div>
-<p class="note">교수님이 시험 안내에서 “가중치 계산법, 수정해야 될 가중치 파라미터 개수”를 직접 짚었으므로 ①~④와 ⑬은 손으로 빠르게 풀 수 있게 연습하세요.</p>
+<p class="note">교수님이 시험 안내에서 “가중치 계산법, 수정해야 될 가중치 파라미터 개수”를 직접 짚었으므로 모든 모델(2→2→1 = 9, 폐암 541, 피마 221, 아이리스 191, 집값 1,671, MNIST 407,050)이 <b>풀이 ①의 계산법 하나</b>로 나옵니다. 숫자만 바꿔 손으로 빠르게 풀 수 있게 연습하세요.</p>
 </div>
 <div class="card" id="calc1">
-<h3 data-k="m">풀이 ① 폐암 모델 가중치 개수 (10장)</h3>
-<p>구조: 입력 16 → 은닉 30 → 출력 1</p>
-<ol><li>입력 → 은닉: 16 × 30 = 480 + 바이어스 30 = <b>510</b></li><li>은닉 → 출력: 30 × 1 = 30 + 바이어스 1 = <b>31</b></li><li>합: 510 + 31 = <b>541개</b></li></ol>
-<p class="practice"><b>연습</b> 입력 10 → 은닉 20 → 출력 1 → (10 × 20 + 20) + (20 × 1 + 1) = 220 + 21 = 241</p>
-</div>
-<div class="card" id="calc2">
-<h3 data-k="m">풀이 ② 피마 인디언 모델 가중치 개수 (11장)</h3>
+<h3 data-k="m">풀이 ① 피마 인디언 모델 가중치 개수 (11장)</h3>
 <p>구조: 입력 8 → 은닉 12 → 은닉 8 → 출력 1</p>
 <ol><li>8 × 12 + 12 = <b>108</b></li><li>12 × 8 + 8 = <b>104</b></li><li>8 × 1 + 1 = <b>9</b></li><li>합: 108 + 104 + 9 = <b>221개</b> (강의: “학습에 사용되는 파라미터가 221개”)</li></ol>
 </div>
-<div class="card" id="calc3">
-<h3 data-k="m">풀이 ③ 아이리스 모델 가중치 개수 (12장)</h3>
-<p>구조: 입력 4 → 은닉 12 → 은닉 8 → 출력 3</p>
-<ol><li>4 × 12 + 12 = <b>60</b></li><li>12 × 8 + 8 = <b>104</b></li><li>8 × 3 + 3 = <b>27</b> (출력 노드가 3개라 바이어스도 3개)</li><li>합: 60 + 104 + 27 = <b>191개</b></li></ol>
-</div>
-<div class="card" id="calc4">
-<h3 data-k="m">풀이 ④ 집값 모델 가중치 개수 (15장)</h3>
-<p>구조: 입력 5 → 10 → 30 → 40 → 출력 1</p>
-<ol><li>5 × 10 + 10 = 60</li><li>10 × 30 + 30 = 330</li><li>30 × 40 + 40 = 1,240</li><li>40 × 1 + 1 = 41</li><li>합: <b>1,671개</b></li></ol>
-</div>
-<div class="card" id="calc5">
-<h3 data-k="m">풀이 ⑤ 기울기 소실: 시그모이드 미분값 곱하기 (9장)</h3>
+<div class="card" id="calc2">
+<h3 data-k="m">풀이 ② 기울기 소실: 시그모이드 미분값 곱하기 (9장)</h3>
 <p>시그모이드 미분의 최댓값 = 0.25. 층을 지날 때마다 곱해진다고 하면 (가장 좋은 경우)</p>
 <ol><li>1층: 0.25</li><li>2층: 0.25 × 0.25 = <b>0.0625</b></li><li>3층: 0.0625 × 0.25 = <b>0.015625</b> (약 1.6%)</li></ol>
 <p>렐루는 x &gt; 0이면 미분값 1 → 1 × 1 × 1 = 1 (그대로 전달)</p>
 </div>
-<div class="card" id="calc6">
-<h3 data-k="m">풀이 ⑥ 소프트맥스 확률 (12장)</h3>
+<div class="card" id="calc3">
+<h3 data-k="m">풀이 ③ 소프트맥스 확률 (12장)</h3>
 <p>소프트맥스 출력은 <b>모두 더하면 1</b> → 세토사 0.1, 버지컬러 0.3이면 버지니카 = 1 − 0.1 − 0.3 = <b>0.6</b> → 가장 큰 버지니카로 예측</p>
 </div>
-<div class="card" id="calc7">
-<h3 data-k="m">풀이 ⑦ 데이터 나누기 (13 · 14장)</h3>
+<div class="card" id="calc4">
+<h3 data-k="m">풀이 ④ 데이터 나누기 (13 · 14장)</h3>
 <p><b>13장</b> 샘플 100개, <code>test_size=0.3</code> → 테스트 30개, 학습 70개</p>
 <p><b>14장</b> 샘플 1,000개</p>
 <ol><li><code>test_size=0.2</code> → 테스트 1,000 × 0.2 = <b>200개</b>, 남은 학습용 800개</li><li><code>validation_split=0.25</code> → 검증 800 × 0.25 = <b>200개</b></li><li>실제 학습 800 − 200 = <b>600개</b> → 6 : 2 : 2</li></ol>
 </div>
-<div class="card" id="calc8">
-<h3 data-k="m">풀이 ⑧ K겹 교차 검증 평균 (13장)</h3>
+<div class="card" id="calc5">
+<h3 data-k="m">풀이 ⑤ K겹 교차 검증 평균 (13장)</h3>
 <p>5겹 정확도: 74%, 81%, 88%, 90%, 73%</p>
 <ol><li>합: 74 + 81 + 88 + 90 + 73 = 406</li><li>평균: 406 ÷ 5 = <b>81.2%</b> (강의: “81% 정도”)</li></ol>
 </div>
-<div class="card" id="calc9">
-<h3 data-k="m">풀이 ⑨ 컨볼루션 결과 크기 (16장)</h3>
+<div class="card" id="calc6">
+<h3 data-k="m">풀이 ⑥ 컨볼루션 결과 크기 (16장)</h3>
 <p>커널을 한 칸씩 옮길 때(여백 없음) 결과 한 변 = <b>입력 − 커널 + 1</b></p>
 <ol><li>4 × 4 입력, 2 × 2 커널 → 4 − 2 + 1 = <b>3 × 3</b></li><li>28 × 28 입력, 3 × 3 커널 → 28 − 3 + 1 = <b>26 × 26</b></li><li>한 번 더 3 × 3 → 26 − 3 + 1 = <b>24 × 24</b>, 맥스 풀링(2) → <b>12 × 12</b></li></ol>
 <p>값 계산: 커널과 겹치는 칸끼리 곱해서 더함. 그림 예: 1×1 + 0×0 + 0×0 + 1×1 = <b>2</b></p>
 <p class="practice"><b>연습</b> 6 × 6 입력, 3 × 3 커널 → 4 × 4, 맥스 풀링(2) → 2 × 2</p>
 </div>
-<div class="card" id="calc10">
-<h3 data-k="m">풀이 ⑩ 맥스 풀링 값 (16장)</h3>
+<div class="card" id="calc7">
+<h3 data-k="m">풀이 ⑦ 맥스 풀링 값 (16장)</h3>
 <p>4 × 4 입력을 2 × 2 영역 4개로 나눠 각 영역의 <b>가장 큰 값</b></p>
 <div class="tbl"><table><tr><td>1</td><td>0</td><td>2</td><td>3</td></tr><tr><td>4</td><td>6</td><td>6</td><td>8</td></tr><tr><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>2</td><td>2</td><td>4</td></tr></table></div>
 <ol><li>왼쪽 위 {1, 0, 4, 6} → <b>6</b> · 오른쪽 위 {2, 3, 6, 8} → <b>8</b></li><li>왼쪽 아래 {3, 1, 1, 2} → <b>3</b> · 오른쪽 아래 {1, 0, 2, 4} → <b>4</b></li></ol>
 <p>평균 풀링이면: 왼쪽 위 (1 + 0 + 4 + 6) ÷ 4 = 2.75</p>
 </div>
-<div class="card" id="calc11">
-<h3 data-k="m">풀이 ⑪ 퍼셉트론 가중합 (7·8장)</h3>
+<div class="card" id="calc8">
+<h3 data-k="m">풀이 ⑧ 퍼셉트론 가중합 (7·8장)</h3>
 <p>문제: x₁ = 1, x₂ = 0, w₁ = 0.6, w₂ = 0.4, b = −0.5, 계단 함수(0보다 크면 1)</p>
 <ol><li>가중합 = x₁w₁ + x₂w₂ + b = 1 × 0.6 + 0 × 0.4 + (−0.5) = <b>0.1</b></li><li>0.1 &gt; 0 → <b>출력 1</b></li></ol>
 <p class="practice"><b>연습</b> x₁ = 1, x₂ = 1, w₁ = 0.5, w₂ = 0.5, b = −0.7 → 0.5 + 0.5 − 0.7 = 0.3 → 출력 1</p>
 </div>
-<div class="card" id="calc12">
-<h3 data-k="m">풀이 ⑫ XOR을 다층 퍼셉트론으로 (8장)</h3>
+<div class="card" id="calc9">
+<h3 data-k="m">풀이 ⑨ XOR을 다층 퍼셉트론으로 (8장)</h3>
 <p>은닉층 n₁ = NAND(w = −2, −2, b = 3), n₂ = OR(w = 2, 2, b = −1), 출력 y = AND(n₁, n₂)(w = 1, 1, b = −1). 활성화: 가중합 &gt; 0 이면 1, 아니면 0</p>
 <div class="tbl"><table><tr><th>x₁</th><th>x₂</th><th>n₁ 가중합 → 출력</th><th>n₂ 가중합 → 출력</th><th>y = AND(n₁, n₂)</th></tr><tr><td>0</td><td>0</td><td>3 → 1</td><td>−1 → 0</td><td>1 + 0 − 1 = 0 → <b>0</b></td></tr><tr><td>0</td><td>1</td><td>1 → 1</td><td>1 → 1</td><td>1 + 1 − 1 = 1 → <b>1</b></td></tr><tr><td>1</td><td>0</td><td>1 → 1</td><td>1 → 1</td><td>1 → <b>1</b></td></tr><tr><td>1</td><td>1</td><td>−1 → 0</td><td>3 → 1</td><td>0 → <b>0</b></td></tr></table></div>
 <p>출력이 0, 1, 1, 0 → <b>XOR 완성</b> (교재는 시그모이드를 써서 ≈ 0, ≈ 1로 나옴. 가중치 조합은 무수히 많음)</p>
-</div>
-<div class="card" id="calc13">
-<h3 data-k="m">풀이 ⑬ 다층 퍼셉트론 가중치·바이어스 개수 (8장)</h3>
-<p>구조: 입력 2 → 은닉 노드 2 → 출력 1 (교안: “은닉층을 포함해 가중치 여섯 개와 바이어스 세 개가 필요”)</p>
-<ol><li>가중치 = 연결선 수: 입력 → 은닉 2 × 2 = 4 + 은닉 → 출력 2 × 1 = 2 → <b>6개</b></li><li>바이어스 = 입력층을 뺀 노드 수: 은닉 2 + 출력 1 → <b>3개</b></li><li>파라미터 합 = <b>9개</b> (10장 이후 공식과 같음: (2 × 2 + 2) + (2 × 1 + 1) = 6 + 3 = 9)</li></ol>
-<p class="practice"><b>연습</b> 입력 3 → 은닉 4 → 출력 1 → 가중치 3 × 4 + 4 × 1 = 16개, 바이어스 4 + 1 = 5개, 합 21개</p>
 </div>
 </section>
 
